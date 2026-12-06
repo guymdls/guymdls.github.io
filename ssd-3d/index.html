@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVMe eSSD · Full 3D Hardware Model | Guy Medalsi</title>
+  <meta name="description" content="Interactive 3D WebGL engineering cutaway and exploded hardware model of an Enterprise NVMe Gen5/Gen6 eSSD (E3.S / U.2 15.36 TB) with live 4KB Read, PLP Power-Loss Flush, and Thermal telemetry simulations." />
+  <link rel="stylesheet" href="css/ssd3d.css" />
+</head>
+<body>
+  <!-- Top Engineering Header Bar -->
+  <header class="cad-header">
+    <div class="header-left">
+      <nav class="nav-links" aria-label="Site navigation">
+        <a class="nav-link" href="../index.html">← Guy Medalsi</a>
+        <a class="nav-link" href="../siliconstack/index.html">SiliconStack ↗</a>
+      </nav>
+      <div class="header-divider" aria-hidden="true"></div>
+      <div class="brand-title-wrap">
+        <h1 class="brand-title">NVMe eSSD · Full 3D Hardware Model</h1>
+        <span class="brand-badge">E3.S / U.2 · Gen5/6 · 15.36 TB</span>
+      </div>
+    </div>
+
+    <div class="camera-presets" role="group" aria-label="Camera presets">
+      <span class="preset-label">View</span>
+      <button type="button" class="cam-btn active" data-cam="iso">Iso Hero</button>
+      <button type="button" class="cam-btn" data-cam="top">Top PCB</button>
+      <button type="button" class="cam-btn" data-cam="pcie">PCIe Connector</button>
+      <button type="button" class="cam-btn" data-cam="nand">NAND Die Stack</button>
+      <button type="button" class="cam-btn" data-cam="plp">PLP &amp; Power</button>
+      <button type="button" class="cam-btn" data-cam="side">Exploded Side</button>
+    </div>
+  </header>
+
+  <!-- Main 100vh Split CAD Workspace -->
+  <main class="cad-workspace">
+    <!-- Left / Center 3D WebGL Viewport -->
+    <section class="viewport-pane" aria-label="Interactive 3D NVMe SSD Viewport">
+      <div id="ssd-canvas-container"></div>
+
+      <!-- Subtle Interaction Hint (auto-hides when simulation banner is visible) -->
+      <div id="viewport-hint" class="viewport-hint">
+        Drag to orbit 360° · Scroll to zoom · Right-drag to pan · Click any part to inspect
+      </div>
+
+      <!-- Live 1-Line Simulation Status Banner -->
+      <div id="sim-banner" class="sim-banner" role="status" aria-live="polite">
+        <span class="sim-banner-dot" aria-hidden="true"></span>
+        <span id="sim-banner-text"></span>
+      </div>
+
+      <!-- Floating Thermal Scale Legend (Thermal Mode Only) -->
+      <div id="thermal-legend" class="thermal-legend" aria-label="Thermal scale legend">
+        <div class="thermal-legend-title">
+          <span>Thermal Map</span>
+          <span class="thermal-legend-unit">25W · °C</span>
+        </div>
+        <div class="thermal-bar"></div>
+        <div class="thermal-ticks">
+          <span>40°C</span>
+          <span>55°C</span>
+          <span>68°C</span>
+          <span>80°C</span>
+        </div>
+      </div>
+
+      <!-- 3D-to-2D Projected Numbered Hardware Callout Pins -->
+      <div id="callout-layer" class="callout-layer" aria-label="Hardware callout pins"></div>
+
+      <!-- Dynamic Mesh Hover Tooltip -->
+      <div id="hover-tooltip" class="hover-tooltip" aria-hidden="true">
+        <span id="hover-tooltip-num" class="hover-tooltip-num"></span>
+        <span id="hover-tooltip-name"></span>
+      </div>
+
+      <!-- Floating Bottom CAD Control Dock -->
+      <div class="cad-dock" role="toolbar" aria-label="3D assembly and simulation controls">
+        <div class="dock-group">
+          <label class="dock-label" for="explode-slider">Explode</label>
+          <div class="explode-wrap">
+            <input id="explode-slider" type="range" min="0" max="100" step="1" value="0" aria-label="Exploded assembly percentage" />
+            <span id="explode-val" class="explode-val">0%</span>
+          </div>
+        </div>
+
+        <div class="dock-sep" aria-hidden="true"></div>
+
+        <div class="dock-group">
+          <span class="dock-label">Housing</span>
+          <div class="seg-control" role="group" aria-label="Housing visibility mode">
+            <button type="button" class="seg-btn active" data-housing="cutaway">Cutaway</button>
+            <button type="button" class="seg-btn" data-housing="solid">Solid</button>
+            <button type="button" class="seg-btn" data-housing="xray">X-Ray</button>
+            <button type="button" class="seg-btn" data-housing="bare">Bare PCB</button>
+          </div>
+        </div>
+
+        <div class="dock-sep" aria-hidden="true"></div>
+
+        <div class="dock-group">
+          <span class="dock-label">Sim</span>
+          <div class="seg-control" role="group" aria-label="Hardware simulation mode">
+            <button type="button" class="seg-btn active" data-sim="inspect">Inspect</button>
+            <button type="button" class="seg-btn" data-sim="read">4KB Read</button>
+            <button type="button" class="seg-btn" data-sim="plp">PLP Flush</button>
+            <button type="button" class="seg-btn" data-sim="thermal">Thermal °C</button>
+          </div>
+        </div>
+
+        <div class="dock-sep" aria-hidden="true"></div>
+
+        <div class="dock-group">
+          <button type="button" id="btn-labels" class="dock-toggle active" title="Toggle 3D callout pins">Labels</button>
+          <button type="button" id="btn-rotate" class="dock-toggle" title="Toggle smooth auto-orbit">Rotate</button>
+          <button type="button" id="btn-reset" class="dock-toggle" title="Reset camera & view">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Engineering Inspector Panel -->
+    <aside class="inspector-pane" aria-label="Component Engineering Inspector">
+      <div class="bom-section">
+        <div class="section-kicker">
+          <span>Hardware Bill of Materials</span>
+          <span class="bom-count">12 Assemblies</span>
+        </div>
+        <div id="bom-grid" class="bom-grid"></div>
+      </div>
+
+      <div id="inspector-body" class="inspector-body">
+        <div class="part-header">
+          <div class="part-title-row">
+            <span id="part-badge-num" class="part-badge-num">6</span>
+            <h2 id="part-name" class="part-name">Multi-Core Enterprise NVMe Controller ASIC</h2>
+          </div>
+          <div class="part-meta-row">
+            <span id="part-category" class="meta-chip">Compute, FTL &amp; Security</span>
+            <span id="part-interface" class="meta-chip iface">5nm FinFET · 16-Core ARM</span>
+            <span id="part-temp" class="meta-chip temp">78°C Peak</span>
+          </div>
+        </div>
+
+        <div id="part-specs" class="spec-grid"></div>
+
+        <div class="detail-block">
+          <h3 class="detail-heading">Architectural Role</h3>
+          <p id="part-role" class="role-text"></p>
+        </div>
+
+        <div class="detail-block">
+          <h3 class="detail-heading">Validation &amp; Performance Engineering Notes</h3>
+          <ul id="part-validation" class="val-list"></ul>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Classic Vendor & Application Scripts (Zero External Dependencies) -->
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/vendor/OrbitControls.js"></script>
+  <script src="js/ssd-components-data.js"></script>
+  <script src="js/ssd-scene.js"></script>
+</body>
+</html>

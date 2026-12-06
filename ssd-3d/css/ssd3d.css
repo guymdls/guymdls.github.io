@@ -1,0 +1,927 @@
+/* ============================================================================
+ * Enterprise NVMe eSSD — Interactive 3D Hardware CAD Stylesheet
+ * Swiss Hardware Engineering Aesthetic · Zero-Scroll 100vh Desktop Layout
+ * ========================================================================== */
+
+:root {
+  --bg-studio-center: #f7f9fc;
+  --bg-studio-edge: #e4ebf3;
+  --surface: #ffffff;
+  --surface-subtle: #f8fafc;
+  --surface-glass: rgba(255, 255, 255, 0.90);
+  --border: #dce3ec;
+  --border-strong: #c4cfdd;
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #64748b;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --accent-ink: #0369a1;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --emerald: #059669;
+  --crimson: #dc2626;
+  --pin-bg: #0f172a;
+  --pin-ring: #38bdf8;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-dock: 0 10px 30px -8px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-pin: 0 3px 10px rgba(15, 23, 42, 0.28);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--bg-studio-edge);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Top Engineering Header Bar ---------- */
+.cad-header {
+  height: 52px;
+  width: 100%;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  gap: 12px;
+  position: relative;
+  z-index: 30;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.header-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.brand-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.brand-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.brand-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border: 1px solid #bae6fd;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.camera-presets {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.preset-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-right: 4px;
+}
+
+.cam-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 550;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.cam-btn:hover {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.cam-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+/* ---------- Main Split CAD Workspace ---------- */
+.cad-workspace {
+  display: flex;
+  width: 100%;
+  height: calc(100vh - 52px);
+  overflow: hidden;
+}
+
+/* ---------- Left/Center 3D WebGL Viewport ---------- */
+.viewport-pane {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  background: radial-gradient(ellipse at 50% 44%, var(--bg-studio-center) 0%, #eef2f7 56%, var(--bg-studio-edge) 100%);
+  overflow: hidden;
+  user-select: none;
+}
+
+#ssd-canvas-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#ssd-canvas-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+/* Subtle Top-Left Simulation Banner */
+.sim-banner {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 220px;
+  max-width: 780px;
+  display: none;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 13px;
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  z-index: 15;
+  pointer-events: none;
+}
+
+.sim-banner.visible {
+  display: flex;
+}
+
+.sim-banner-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+  animation: pulseDot 1.3s ease-in-out infinite;
+}
+
+.sim-banner.sim-plp .sim-banner-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 10px #f59e0b;
+}
+
+.sim-banner.sim-thermal .sim-banner-dot {
+  background: #ef4444;
+  box-shadow: 0 0 10px #ef4444;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.65; }
+}
+
+/* Floating Thermal Scale Legend (Top-Right of Viewport) */
+.thermal-legend {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 192px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-dock);
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 16;
+  pointer-events: none;
+}
+
+.thermal-legend.visible {
+  display: flex;
+}
+
+.thermal-legend-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.thermal-legend-unit {
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+}
+
+.thermal-bar {
+  height: 10px;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb 0%, #0d9488 35%, #f59e0b 68%, #dc2626 100%);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.thermal-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+/* Hover Quick Tag inside Viewport */
+.hover-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-9999px, -9999px);
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.92);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 22;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.hover-tooltip.visible {
+  opacity: 1;
+}
+
+.hover-tooltip-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #0284c7;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* 3D-to-2D Projected Numbered Callout Pins */
+.callout-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 12;
+}
+
+.callout-layer.labels-hidden .callout-pin {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.callout-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 50%;
+  background: var(--pin-bg);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: var(--shadow-pin);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, opacity 0.18s ease;
+  will-change: transform;
+}
+
+.callout-pin::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 26px;
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  background: rgba(15, 23, 42, 0.92);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 5px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+}
+
+.callout-pin:hover,
+.callout-pin.hovered {
+  background: var(--accent);
+  transform: scale(1.16);
+  z-index: 18;
+}
+
+.callout-pin:hover::after,
+.callout-pin.hovered::after,
+.callout-pin.active::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.callout-pin.active {
+  background: var(--accent);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.35), var(--shadow-pin);
+  transform: scale(1.14);
+  z-index: 17;
+}
+
+.callout-pin.occluded {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Subtle Viewport Hint Pill (Bottom-Left above Dock on wide viewports) */
+.viewport-hint {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(203, 213, 225, 0.7);
+  backdrop-filter: blur(6px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.18s ease;
+}
+
+.viewport-hint.hidden {
+  opacity: 0;
+}
+
+/* ---------- Floating Bottom CAD Control Dock ---------- */
+.cad-dock {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 20px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-dock);
+  z-index: 20;
+  flex-wrap: nowrap;
+}
+
+.dock-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.dock-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.dock-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* Explode Slider */
+.explode-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#explode-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 72px;
+  height: 5px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  outline: none;
+  cursor: pointer;
+}
+
+#explode-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 5px rgba(15, 23, 42, 0.35);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+#explode-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  background: var(--accent);
+}
+
+.explode-val {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink);
+  width: 31px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Segmented Controls */
+.seg-control {
+  display: inline-flex;
+  background: #edf2f7;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.seg-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 4px 7px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.seg-btn:hover {
+  color: var(--ink);
+}
+
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.seg-btn.active[data-sim="read"] {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.seg-btn.active[data-sim="plp"] {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.seg-btn.active[data-sim="thermal"] {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* Utility Toggle Buttons */
+.dock-toggle {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 4px 7px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.dock-toggle:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.dock-toggle.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+/* ---------- Right Engineering Inspector Panel ---------- */
+.inspector-pane {
+  width: 28%;
+  min-width: 344px;
+  max-width: 416px;
+  height: 100%;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.bom-section {
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+  flex-shrink: 0;
+}
+
+.section-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.bom-count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-secondary);
+}
+
+.bom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.bom-pill {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 7px;
+  padding: 5px 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  min-width: 0;
+}
+
+.bom-pill:hover {
+  border-color: var(--accent);
+  background: #f0f9ff;
+}
+
+.bom-pill.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+.bom-num {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bom-pill.active .bom-num {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.bom-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bom-pill.active .bom-name {
+  color: #ffffff;
+}
+
+/* Scrollable Component Detail Area */
+.inspector-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 15px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.inspector-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.inspector-body::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+.part-header {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.part-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.part-badge-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.part-name {
+  font-size: 15.5px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.part-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.meta-chip {
+  font-size: 10.5px;
+  font-weight: 650;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+}
+
+.meta-chip.iface {
+  font-family: var(--font-mono);
+  background: var(--accent-soft);
+  border-color: #bae6fd;
+  color: var(--accent-ink);
+}
+
+.meta-chip.temp {
+  font-family: var(--font-mono);
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #c2410c;
+}
+
+/* 2x2 Quantitative Spec Grid */
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.spec-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.spec-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: var(--ink-muted);
+}
+
+.spec-value {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--ink);
+  line-height: 1.28;
+}
+
+/* Detail Text Blocks */
+.detail-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail-heading {
+  font-size: 10.5px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.detail-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.role-text {
+  font-size: 12.5px;
+  line-height: 1.54;
+  color: var(--ink-secondary);
+}
+
+.val-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.val-list li {
+  position: relative;
+  padding: 8px 10px 8px 13px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 7px 7px 0;
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+/* Compact Dock Responsive Adjustments for Narrower Laptops */
+@media (max-width: 1320px) {
+  .preset-label { display: none; }
+  .cam-btn { padding: 4px 7px; font-size: 11px; }
+  .cad-dock { gap: 8px; padding: 7px 10px; }
+  #explode-slider { width: 74px; }
+  .seg-btn { padding: 4px 6px; font-size: 10.5px; }
+  .inspector-pane { min-width: 316px; }
+}
+
+@media (max-width: 1040px) {
+  .cad-workspace { flex-direction: column; }
+  .viewport-pane { height: 60%; flex: none; }
+  .inspector-pane { width: 100%; max-width: none; height: 40%; border-left: none; border-top: 1px solid var(--border); }
+  .camera-presets { display: none; }
+}

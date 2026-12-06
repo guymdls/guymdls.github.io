@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guy Medalsi (@guymdls) — Enterprise Storage, NVMe eSSD &amp; Interactive Engineering Labs</title>
+  <meta name="description" content="Guy Medalsi's personal engineering platform: Enterprise NVMe eSSD validation, PCIe/CXL interconnects, analytical roofline modeling, SiliconStack architecture explorer, and 3D NVMe SSD hardware lab.">
+  <meta name="author" content="Guy Medalsi">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230F172A'/%3E%3Crect x='48' y='10' width='8' height='8' rx='2' fill='%23DC2626'/%3E%3Ctext x='30' y='41' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='25' fill='%23FFFFFF'%3EGM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <!-- Top Sticky Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#overview" class="brand" data-tab-link="overview" aria-label="Guy Medalsi Home">
+        <span class="brand-monogram" aria-hidden="true">GM</span>
+        <span class="brand-text">
+          <span class="brand-name">Guy Medalsi</span>
+          <span class="brand-handle">@guymdls · guymdls.github.io</span>
+        </span>
+      </a>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Workspace Sections">
+        <button type="button" class="nav-tab" role="tab" id="tab-btn-overview" aria-selected="true" aria-controls="panel-overview" data-tab="overview">
+          Overview
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-btn-labs" aria-selected="false" aria-controls="panel-labs" data-tab="labs">
+          Interactive Labs
+          <span class="nav-tab-count" id="nav-count-labs">4</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-btn-projects" aria-selected="false" aria-controls="panel-projects" data-tab="projects">
+          GitHub Projects
+          <span class="nav-tab-count" id="nav-count-projects">4</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-btn-about" aria-selected="false" aria-controls="panel-about" data-tab="about">
+          About &amp; Background
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <a href="https://github.com/guymdls" class="ext-pill" target="_blank" rel="noopener noreferrer" aria-label="Guy Medalsi GitHub Profile">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.37-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/guy-medalsi-a78334125/" class="ext-pill" target="_blank" rel="noopener noreferrer" aria-label="Guy Medalsi LinkedIn Profile">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Tabbed Workspace -->
+  <main class="workspace">
+    <!-- TAB 1: OVERVIEW -->
+    <section id="panel-overview" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-overview">
+      <div class="hero-grid">
+        <!-- Left Hero: Who I Am -->
+        <div class="hero-card">
+          <div>
+            <div class="hero-kicker">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>Israel · Storage Validation, NVMe eSSD &amp; Systems Platform</span>
+            </div>
+            <h1 class="hero-title">
+              Guy Medalsi<span class="hero-title-accent">@guymdls</span>
+            </h1>
+            <p class="hero-subtitle" id="hero-headline">
+              Enterprise Storage, NVMe eSSD &amp; Systems Engineering
+            </p>
+            <p class="hero-bio" id="hero-bio">
+              I work at the intersection of enterprise NVMe storage hardware, high-speed PCIe/CXL interconnects, and host-to-media systems software. This platform brings together my live interactive architecture visualizers, 3D hardware labs, performance simulators, and open-source engineering tools in one modular workspace.
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="./siliconstack/index.html" class="btn btn-primary">
+              <span>Launch SiliconStack</span>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 15L15 5M15 5H7.5M15 5V12.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="./ssd-3d/index.html" class="btn btn-crimson">
+              <span>Launch 3D SSD Lab</span>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M10 2.5L16.5 6.25V13.75L10 17.5L3.5 13.75V6.25L10 2.5Z" stroke-linejoin="round"/>
+                <path d="M10 17.5V10M10 10L16.5 6.25M10 10L3.5 6.25" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <button type="button" class="btn btn-secondary" data-tab-link="labs">
+              All Labs &amp; Tools
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Hero: Interactive SVG Hardware Data-Path Schematic -->
+        <aside class="schematic-card" aria-label="Interactive Host-to-Flash Hardware Data Path">
+          <div class="schematic-header">
+            <span class="schematic-title">FIG. 01 · HOST-TO-FLASH DATA PATH</span>
+            <span class="schematic-hint">Select block to inspect</span>
+          </div>
+
+          <div class="schematic-canvas-wrap">
+            <svg class="hero-svg" viewBox="0 0 540 162" role="img" aria-label="Interactive hardware architecture diagram spanning Host I/O, PCIe/CXL Interconnects, NVMe eSSD Controller, and 3D NAND Flash">
+              <defs>
+                <marker id="arrow-cobalt" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M0,1 L8,5 L0,9 Z" fill="#2563EB"/>
+                </marker>
+                <marker id="arrow-crimson" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M0,1 L8,5 L0,9 Z" fill="#DC2626"/>
+                </marker>
+              </defs>
+
+              <!-- Top coordinate ruler ticks -->
+              <text x="12" y="15" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#64748B">LAYER 01..04</text>
+              <text x="415" y="15" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#64748B">ROOFLINE · WIRE · MEDIA</text>
+
+              <!-- Connecting Buses -->
+              <line x1="122" y1="78" x2="146" y2="78" stroke="#CBD5E1" stroke-width="3"/>
+              <line x1="122" y1="78" x2="146" y2="78" stroke="#2563EB" stroke-width="1.6" class="bus-flow-line" marker-end="url(#arrow-cobalt)"/>
+
+              <line x1="258" y1="78" x2="282" y2="78" stroke="#CBD5E1" stroke-width="3"/>
+              <line x1="258" y1="78" x2="282" y2="78" stroke="#2563EB" stroke-width="1.6" class="bus-flow-line" marker-end="url(#arrow-cobalt)"/>
+
+              <line x1="394" y1="78" x2="418" y2="78" stroke="#CBD5E1" stroke-width="3"/>
+              <line x1="394" y1="78" x2="418" y2="78" stroke="#DC2626" stroke-width="1.6" class="bus-flow-line" marker-end="url(#arrow-crimson)"/>
+
+              <!-- Return / Completion telemetry rail -->
+              <path d="M474,122 L474,143 L66,143 L66,122" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <text x="270" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#64748B">CQ COMPLETION · TAIL LATENCY · OBSERVABILITY LOOP</text>
+
+              <!-- Stage 1: Host I/O -->
+              <g class="schematic-node is-selected" data-stage="host" data-accent="cobalt" tabindex="0" role="button" aria-label="Inspect Host I/O and OS stage">
+                <rect class="node-box" x="12" y="34" width="110" height="88" rx="6"/>
+                <rect x="12" y="34" width="110" height="5" rx="2" fill="#2563EB"/>
+                <text x="21" y="54" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#2563EB">STG-01</text>
+                <text x="21" y="72" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Host I/O</text>
+                <text x="21" y="88" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#475569">io_uring · SPDK</text>
+                <text x="21" y="102" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#475569">KMDF · SQ/CQ</text>
+              </g>
+
+              <!-- Stage 2: Interconnects -->
+              <g class="schematic-node" data-stage="bus" data-accent="cobalt" tabindex="0" role="button" aria-label="Inspect PCIe and CXL Interconnects stage">
+                <rect class="node-box" x="148" y="34" width="110" height="88" rx="6"/>
+                <rect x="148" y="34" width="110" height="5" rx="2" fill="#2563EB"/>
+                <text x="157" y="54" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#2563EB">STG-02</text>
+                <text x="157" y="72" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Interconnect</text>
+                <text x="157" y="88" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#475569">PCIe 3–7 · FLIT</text>
+                <text x="157" y="102" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#475569">CXL 3.1 · GDS</text>
+              </g>
+
+              <!-- Stage 3: NVMe eSSD Controller -->
+              <g class="schematic-node" data-stage="ctrl" data-accent="crimson" tabindex="0" role="button" aria-label="Inspect NVMe eSSD Controller stage">
+                <rect class="node-box" x="284" y="34" width="110" height="88" rx="6"/>
+                <rect x="284" y="34" width="110" height="5" rx="2" fill="#DC2626"/>
+                <text x="293" y="54" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#DC2626">STG-03</text>
+                <text x="293" y="72" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#0F172A">NVMe Ctrl</text>
+                <text x="293" y="88" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#475569">FTL · DRAM · PLP</text>
+                <text x="293" y="102" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#475569">SR-IOV · ZNS/FDP</text>
+              </g>
+
+              <!-- Stage 4: 3D NAND & AI Media -->
+              <g class="schematic-node" data-stage="media" data-accent="crimson" tabindex="0" role="button" aria-label="Inspect 3D NAND and AI Media stage">
+                <rect class="node-box" x="420" y="34" width="108" height="88" rx="6"/>
+                <rect x="420" y="34" width="108" height="5" rx="2" fill="#DC2626"/>
+                <text x="429" y="54" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#DC2626">STG-04</text>
+                <text x="429" y="72" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Flash / AI</text>
+                <text x="429" y="88" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#475569">3D NAND · ONFI 6</text>
+                <text x="429" y="102" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#475569">HBF · KV-Cache</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="schematic-readout" id="schematic-readout" aria-live="polite">
+            <span class="readout-code" id="readout-code">STG-01</span>
+            <div class="readout-text" id="readout-text">
+              <strong>Host I/O &amp; OS:</strong> Linux io_uring, SPDK poll-mode user-space drivers, Windows KMDF RawNVMe, per-core submission/completion queue scaling.
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 4 Engineering Domain Telemetry Cards -->
+      <div class="domain-strip" id="domain-strip" aria-label="Core Engineering Domains"></div>
+
+      <!-- Featured Interactive Labs Launcher Deck -->
+      <div class="section-bar">
+        <div>
+          <div class="section-kicker">Featured Built-In Modules</div>
+          <h2 class="section-title">Interactive Engineering Labs</h2>
+        </div>
+        <button type="button" class="text-link-btn" data-tab-link="labs">
+          View all labs &amp; plugin architecture →
+        </button>
+      </div>
+
+      <div class="featured-grid" id="featured-labs-grid"></div>
+
+      <!-- Compact Cross-Navigation Platform Rail -->
+      <div class="platform-rail">
+        <div class="rail-left">
+          <span class="rail-tag">Also on Platform</span>
+          <span>Live curriculum, TypeScript roofline solver &amp; verified background</span>
+        </div>
+        <div class="rail-links">
+          <a href="https://guymdls.github.io/learning-topics/" class="rail-pill" target="_blank" rel="noopener noreferrer">
+            Storage &amp; Validation Hub ↗
+          </a>
+          <a href="https://github.com/guymdls/nvme-kiops-simulator" class="rail-pill" target="_blank" rel="noopener noreferrer">
+            KIOPS Roofline Simulator ↗
+          </a>
+          <button type="button" class="rail-pill" data-tab-link="projects">
+            4 Public Repos →
+          </button>
+          <button type="button" class="rail-pill" data-tab-link="about">
+            Stack &amp; Background →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INTERACTIVE LABS -->
+    <section id="panel-labs" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-labs">
+      <div class="section-bar">
+        <div>
+          <div class="section-kicker">Modular Web App Platform</div>
+          <h2 class="section-title">Interactive Labs &amp; Engineering Tools</h2>
+          <p class="section-subtitle">Built-in architecture visualizers, 3D hardware labs, simulators, and structured NVMe learning apps.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter Interactive Labs" id="labs-filter-bar">
+          <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="visualizers">3D &amp; Visualizers</button>
+          <button type="button" class="filter-pill" data-filter="simulators">Simulators</button>
+          <button type="button" class="filter-pill" data-filter="learning">Learning</button>
+        </div>
+      </div>
+
+      <div class="labs-grid" id="labs-grid"></div>
+    </section>
+
+    <!-- TAB 3: GITHUB PROJECTS -->
+    <section id="panel-projects" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-projects">
+      <div class="section-bar">
+        <div>
+          <div class="section-kicker">Open-Source Engineering · @guymdls</div>
+          <h2 class="section-title">Verified Public GitHub Repositories</h2>
+          <p class="section-subtitle">Analytical storage simulators, silicon architecture visualizers, validation curricula, and Rust systems tooling.</p>
+        </div>
+        <a href="https://github.com/guymdls" class="btn btn-dark btn-sm" target="_blank" rel="noopener noreferrer">
+          <span>Open github.com/guymdls</span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M5 15L15 5M15 5H7.5M15 5V12.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="projects-grid" id="projects-grid"></div>
+
+      <div class="platform-rail">
+        <div class="rail-left">
+          <span class="rail-tag">Platform Module</span>
+          <span>Looking for the built-in interactive 3D WebGL NVMe SSD explorer?</span>
+        </div>
+        <div class="rail-links">
+          <a href="./ssd-3d/index.html" class="btn btn-crimson btn-sm">Launch NVMe eSSD 3D Lab ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ABOUT & BACKGROUND -->
+    <section id="panel-about" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-about">
+      <div class="section-bar">
+        <div>
+          <div class="section-kicker">Profile &amp; Verified Record</div>
+          <h2 class="section-title">About Guy Medalsi</h2>
+          <p class="section-subtitle">Engineering focus, technical stack matrix, and verified background &amp; education record.</p>
+        </div>
+        <a href="https://www.linkedin.com/in/guy-medalsi-a78334125/" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+          <span>View Full LinkedIn Profile</span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M5 15L15 5M15 5H7.5M15 5V12.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="about-layout">
+        <div class="about-top-grid">
+          <!-- Top Left: Who I Am & Engineering Philosophy -->
+          <article class="panel-card">
+            <div class="panel-card-header">
+              <h3 class="panel-card-title">Who I Am &amp; Engineering Philosophy</h3>
+              <span class="badge badge-cobalt">Israel · @guymdls</span>
+            </div>
+            <div class="about-prose" id="about-philosophy"></div>
+            <div class="quick-facts-grid" aria-label="Verified Profile Summary">
+              <div class="quick-fact">
+                <span class="quick-fact-label">Primary Domain</span>
+                <span class="quick-fact-value">NVMe eSSD &amp; Storage Systems</span>
+              </div>
+              <div class="quick-fact">
+                <span class="quick-fact-label">Location</span>
+                <span class="quick-fact-value">Israel</span>
+              </div>
+              <div class="quick-fact">
+                <span class="quick-fact-label">Education</span>
+                <span class="quick-fact-value">Afeka College of Engineering</span>
+              </div>
+              <div class="quick-fact">
+                <span class="quick-fact-label">Industry Record</span>
+                <span class="quick-fact-value">Odem Scientific Applications</span>
+              </div>
+            </div>
+            <div class="hero-actions">
+              <a href="https://www.linkedin.com/in/guy-medalsi-a78334125/" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+                LinkedIn Profile ↗
+              </a>
+              <a href="https://github.com/guymdls" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                GitHub (@guymdls) ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Top Right: Verified Background & Education Timeline -->
+          <article class="panel-card">
+            <div class="panel-card-header">
+              <h3 class="panel-card-title">Verified Background &amp; Education</h3>
+              <span class="badge badge-slate">Verified Records</span>
+            </div>
+            <div class="timeline" id="background-timeline"></div>
+            <div class="timeline-footer-note">
+              <span>Additional role details and career updates are maintained on LinkedIn.</span>
+              <a href="https://www.linkedin.com/in/guy-medalsi-a78334125/" class="text-link-btn" target="_blank" rel="noopener noreferrer">
+                Open LinkedIn ↗
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bottom Full-Width Row: 4-Column Technical Stack Matrix -->
+        <article class="panel-card">
+          <div class="panel-card-header">
+            <h3 class="panel-card-title">Technical Stack Matrix</h3>
+            <span class="badge badge-crimson">Host → Wire → Silicon → AI</span>
+          </div>
+          <div class="stack-matrix" id="stack-matrix"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Architectural Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <span class="mono" style="font-weight: 600; color: #0F172A;">Guy Medalsi</span>
+        <span> · @guymdls · Modular Engineering Labs Platform</span>
+      </div>
+      <div class="footer-links">
+        <a href="./siliconstack/index.html">SiliconStack</a>
+        <a href="./ssd-3d/index.html">NVMe 3D Lab</a>
+        <a href="https://guymdls.github.io/learning-topics/" target="_blank" rel="noopener noreferrer">Learning Hub</a>
+        <a href="https://github.com/guymdls" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/guy-medalsi-a78334125/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/profile-data.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
