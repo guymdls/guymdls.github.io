@@ -21,6 +21,7 @@
     meta: {
       name: 'Guy Medalsi',
       monogram: 'GM',
+      avatarUrl: './assets/profile.jpg',
       handle: '@guymdls',
       location: 'Israel',
       domain: 'guymdls.github.io',
@@ -29,10 +30,10 @@
       tagline:
         'Designing analytical performance models, hardware validation methodologies, and interactive silicon-to-AI architecture visualizers.',
       intro:
-        'I work at the intersection of enterprise NVMe storage hardware, high-speed PCIe/CXL interconnects, and host-to-media systems software. This platform brings together my live interactive architecture visualizers, 3D hardware labs, performance simulators, and open-source engineering tools in one modular workspace.',
+        'I work at the intersection of enterprise NVMe storage hardware, high-speed PCIe/CXL interconnects, and host-to-media systems software. This platform brings together my live interactive architecture visualizers, industry specification explorers, and 3D hardware labs in one modular workspace.',
       philosophy: [
         'Complex storage and compute systems are easiest to validate and optimize when every layer — from Linux io_uring, SPDK, and Windows KMDF drivers across PCIe/CXL framing down to NVMe controllers, DRAM caches, and 3D NAND channels — can be modeled analytically and inspected visually.',
-        'Every tool hosted here starts from real protocol and silicon mechanics: roofline bandwidth ceilings, wire-level packet framing, power-loss protection flushes, and modern AI data-path tiering across GPUDirect Storage, KV-cache, and Vector DB workloads.'
+        'Every tool hosted here starts from real protocol and silicon mechanics: specification-accurate NVMe and OCP HBF architectures, wire-level packet framing, power-loss protection flushes, and modern AI data-path tiering across GPUDirect Storage, KV-cache, and Vector DB workloads.'
       ],
       links: {
         linkedin: 'https://www.linkedin.com/in/guy-medalsi-a78334125/',
@@ -122,7 +123,7 @@
      * Modular Interactive Labs & Features Registry
      * ------------------------------------------------------------------------
      * To plug a new app into the site, add a single object to this array.
-     * Categories supported by filter pills: 'visualizers' | 'simulators' | 'learning'
+     * Categories supported by filter pills: 'architecture' | 'specs' | '3d'
      */
     features: [
       {
@@ -137,17 +138,41 @@
         badge: 'Live App · Built-In Feature',
         badgeTone: 'cobalt',
         statTag: '29 Interactive Plates',
-        categories: ['visualizers', 'learning'],
+        categories: ['architecture'],
         previewType: 'siliconstack',
         ctaLabel: 'Launch SiliconStack',
         description:
-          'Interactive 29-plate computer architecture and data-center systems explorer featuring labeled hardware cutaways and animated step-by-step block diagrams across Silicon, Interconnects, OS Kernel, NVMe Topologies, and AI Workloads.',
+          'Interactive 29-plate computer architecture and data-center systems explorer with labeled hardware cutaways and animated block diagrams spanning Silicon, Interconnects, OS Kernel, NVMe Topologies, and AI Workloads.',
         highlights: [
           'Silicon, Interconnects & OS Kernel architecture cutaways',
           'Full NVMe topologies: SR-IOV, Dual-Port HA, NVMe-oF, GDS, ZNS & FDP',
           'AI pipelines: Training, Prefill/Decode, RAG, Vector DB & RLHF'
         ],
         tags: ['29 Plates', 'NVMe Topologies', 'AI Workloads', 'Animated Diagrams']
+      },
+      {
+        id: 'siliconspec',
+        title: 'SiliconSpec',
+        subtitle: 'NVMe Base Rev. 2.4 & OCP HBF v0.7.0 Industry Specification 3D Explorer',
+        href: 'https://guymdls.github.io/siliconspec/',
+        external: true,
+        repoUrl: 'https://github.com/guymdls/siliconspec',
+        featured: true,
+        featuredRank: 2,
+        badge: 'Live App · Industry Specs',
+        badgeTone: 'emerald',
+        statTag: '16 3D Spec Models',
+        categories: ['specs', '3d'],
+        previewType: 'siliconspec',
+        ctaLabel: 'Launch SiliconSpec',
+        description:
+          'Separate industry specification 3D explorer strictly organized into NVM Express Base Specification Rev. 2.4 (Ratified July 2026) and OCP HBF Architecture Specification v0.7.0 with 16 labeled 3D isometric cutaway models.',
+        highlights: [
+          'Strictly separated NVM Express Base Spec Rev. 2.4 (July 2026) & OCP HBF v0.7.0 tracks',
+          '16 labeled 3D isometric cutaway models covering principles, topologies & queues',
+          'Detailed command formats, submission/completion rings & binary/MMIO layouts'
+        ],
+        tags: ['NVMe Rev. 2.4', 'OCP HBF v0.7.0', '16 3D Models', 'Binary / MMIO']
       },
       {
         id: 'ssd-3d-lab',
@@ -157,11 +182,11 @@
         external: false,
         repoUrl: null,
         featured: true,
-        featuredRank: 2,
-        badge: 'Live 3D WebGL · Built-In Feature',
+        featuredRank: 3,
+        badge: 'Live 3D WebGL · Built-In',
         badgeTone: 'crimson',
         statTag: '360° Exploded 3D',
-        categories: ['visualizers'],
+        categories: ['architecture', '3d'],
         previewType: 'ssd3d',
         ctaLabel: 'Launch 3D SSD Lab',
         description:
@@ -172,57 +197,11 @@
           'Animated 4KB Read, ONFI channel traffic, PLP flush & thermal heatmap'
         ],
         tags: ['3D WebGL', 'Exploded Assembly', 'PLP Flush Sim', 'Thermal Map']
-      },
-      {
-        id: 'learning-topics',
-        title: 'Storage & Validation Engineering Hub',
-        subtitle: '4-Phase Curriculum, 24-Week Roadmap & 102-Concept NVMe Tutor',
-        href: 'https://guymdls.github.io/learning-topics/',
-        external: true,
-        repoUrl: 'https://github.com/guymdls/learning-topics',
-        featured: false,
-        badge: 'Live Web App · GitHub Pages',
-        badgeTone: 'emerald',
-        statTag: '102 Concepts · 24 Weeks',
-        categories: ['learning'],
-        previewType: 'learning',
-        ctaLabel: 'Open Engineering Hub',
-        description:
-          'Structured 4-phase engineering mastery curriculum, 24-week study roadmap, and 102-concept interactive NVMe systems tutor covering protocols, PCIe 6.0 SI, 3D NAND, fault injection/PLP/TLA+, liquid cooling, and AI tiering.',
-        highlights: [
-          '4-phase mastery progression & 24-week structured engineering roadmap',
-          '102-concept interactive NVMe & storage systems tutor',
-          'Covers PCIe 6.0 SI, 3D NAND, fault injection, PLP, TLA+ & liquid cooling'
-        ],
-        tags: ['102 Concepts', 'PCIe 6.0 SI', 'PLP & TLA+', 'AI Tiering']
-      },
-      {
-        id: 'nvme-kiops-simulator',
-        title: 'Host-to-NVMe KIOPS Performance Simulator',
-        subtitle: '4-Ceiling Analytical Roofline & Tail Latency Solver',
-        href: 'https://github.com/guymdls/nvme-kiops-simulator',
-        external: true,
-        repoUrl: 'https://github.com/guymdls/nvme-kiops-simulator',
-        featured: false,
-        badge: 'Open Source · TypeScript',
-        badgeTone: 'slate',
-        statTag: '4-Ceiling Roofline',
-        categories: ['simulators'],
-        previewType: 'kiops',
-        ctaLabel: 'Explore Simulator Repo',
-        description:
-          '4-ceiling analytical roofline solver modeling PCIe Gen 3–7 wire framing (128b/130b & 256B FLIT), DDR5 memory ceilings, per-core SPDK/io_uring/KMDF utilization, Little\'s Law tail latency, multi-DUT topologies, and live host hardware auto-probe.',
-        highlights: [
-          'Models PCIe Gen 3–7 wire framing (128b/130b & 256B FLIT) + DDR5 ceilings',
-          'Per-core SPDK, Linux io_uring & Windows KMDF RawNVMe utilization',
-          'Little\'s Law tail latency, multi-DUT topologies & live host auto-probe'
-        ],
-        tags: ['TypeScript', 'PCIe Gen 3–7', 'SPDK / io_uring', 'Roofline Model']
       }
     ],
 
     /**
-     * Verified Public GitHub Repositories
+     * Curated Public GitHub Repositories
      */
     repositories: [
       {
@@ -232,7 +211,7 @@
         repoUrl: 'https://github.com/guymdls/computing-architecture-atlas',
         liveUrl: './siliconstack/index.html',
         liveExternal: false,
-        liveLabel: 'Launch Built-In App',
+        liveLabel: 'Launch SiliconStack',
         language: 'HTML · SVG · JavaScript',
         langColor: '#2563EB',
         category: 'architecture',
@@ -247,67 +226,25 @@
         stack: ['HTML5', 'SVG Schematics', 'Vanilla JS', '29 Plates']
       },
       {
-        id: 'repo-kiops',
-        name: 'nvme-kiops-simulator',
-        displayTitle: 'nvme-kiops-simulator',
-        repoUrl: 'https://github.com/guymdls/nvme-kiops-simulator',
-        liveUrl: null,
+        id: 'repo-siliconspec',
+        name: 'siliconspec',
+        displayTitle: 'siliconspec / SiliconSpec',
+        repoUrl: 'https://github.com/guymdls/siliconspec',
+        liveUrl: 'https://guymdls.github.io/siliconspec/',
         liveExternal: true,
-        liveLabel: null,
-        language: 'TypeScript',
-        langColor: '#3178C6',
-        category: 'performance',
-        status: 'Open Source',
-        description:
-          'Analytical 4-ceiling Host-to-NVMe KIOPS roofline performance simulator quantifying interconnect, memory, CPU core, and device limits across enterprise storage topologies.',
-        highlights: [
-          'PCIe Gen 3–7 wire framing (128b/130b & 256B FLIT) and DDR5 memory ceilings',
-          'Per-core SPDK, Linux io_uring, and Windows KMDF RawNVMe utilization models',
-          'Little\'s Law tail latency, multi-DUT topologies, and live host hardware auto-probe'
-        ],
-        stack: ['TypeScript', 'Roofline Solver', 'PCIe 3–7', 'SPDK / io_uring / KMDF']
-      },
-      {
-        id: 'repo-learning',
-        name: 'learning-topics',
-        displayTitle: 'learning-topics',
-        repoUrl: 'https://github.com/guymdls/learning-topics',
-        liveUrl: 'https://guymdls.github.io/learning-topics/',
-        liveExternal: true,
-        liveLabel: 'Open Live Hub',
-        language: 'Web App · Curriculum',
+        liveLabel: 'Launch SiliconSpec',
+        language: 'HTML · 3D Isometric · Specs',
         langColor: '#059669',
-        category: 'curriculum',
-        status: 'Live on GitHub Pages',
+        category: 'specs',
+        status: 'Featured · Industry Specs',
         description:
-          'Storage & Validation Engineering Hub featuring a 4-phase mastery curriculum, 24-week engineering study roadmap, and a 102-concept interactive NVMe systems tutor.',
+          'Separate industry specification 3D explorer strictly separated into NVM Express Base Specification Rev. 2.4 (Ratified July 2026) and OCP HBF Architecture Specification v0.7.0 — 16 labeled 3D isometric cutaway models covering principles, topologies, commands, queues, and binary/MMIO layouts.',
         highlights: [
-          'Deep technical coverage of NVMe protocols, PCIe 6.0 signal integrity & 3D NAND',
-          'Fault injection, Power-Loss Protection (PLP), and TLA+ formal validation concepts',
-          'Modern data-center liquid cooling and AI storage tiering tracks'
+          'Dedicated separate spec explorer built cleanly alongside SiliconStack',
+          'NVM Express Base Specification Rev. 2.4 (Ratified July 2026) & OCP HBF v0.7.0',
+          '16 labeled 3D isometric cutaway models for principles, topologies, commands, queues & binary/MMIO layouts'
         ],
-        stack: ['GitHub Pages', '102 Concepts', '24-Week Roadmap', 'NVMe / PCIe 6.0']
-      },
-      {
-        id: 'repo-rust',
-        name: 'rust-mini-projects',
-        displayTitle: 'rust-mini-projects',
-        repoUrl: 'https://github.com/guymdls/rust-mini-projects',
-        liveUrl: null,
-        liveExternal: true,
-        liveLabel: null,
-        language: 'Rust',
-        langColor: '#DC2626',
-        category: 'systems',
-        status: 'Open Source',
-        description:
-          'Collection of low-level systems tooling and memory-safe engineering experiments implemented in Rust.',
-        highlights: [
-          'Focused on deterministic performance and zero-cost abstractions',
-          'Memory-safe low-level systems utilities and exploration exercises',
-          'Complements C/C++ and host-to-storage systems software workflows'
-        ],
-        stack: ['Rust', 'Systems Tooling', 'Memory Safety', 'Low-Level']
+        stack: ['NVMe Rev. 2.4', 'OCP HBF v0.7.0', '16 3D Isometric Models', 'Binary / MMIO']
       }
     ],
 
@@ -402,11 +339,11 @@
         location: 'Israel',
         sourceTag: 'Active Focus',
         summary:
-          'Building analytical NVMe/PCIe performance simulators, interactive hardware architecture visualizers, validation methodologies, and host-to-media observability tools.',
+          'Building analytical NVMe/PCIe performance simulators, interactive hardware architecture & industry specification visualizers, validation methodologies, and host-to-media observability tools.',
         highlights: [
-          'Analytical 4-ceiling KIOPS roofline modeling across PCIe Gen 3–7, DDR5 & host drivers',
-          'Interactive silicon, NVMe topology & 3D eSSD hardware inspection labs',
-          'Validation methodology & NVMe mastery curriculum covering PLP, fault injection & AI tiering'
+          'SiliconStack 29-plate architecture explorer & NVMe eSSD 3D WebGL hardware lab',
+          'SiliconSpec 3D specification explorer for NVMe Base Rev. 2.4 & OCP HBF v0.7.0',
+          'Host-to-media validation methodologies across PCIe, CXL, 3D NAND, PLP & AI tiering'
         ]
       },
       {
@@ -444,7 +381,7 @@
   href: "./pcie-flit/index.html",
   featured: true,
   badge: "Live App · Built-In Feature",
-  categories: ["simulators", "visualizers"],
+  categories: ["specs", "3d"],
   tags: ["PCIe 6.0", "256B FLIT", "FEC"]
 }`
   };

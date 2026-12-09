@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Guy Medalsi (@guymdls) — Enterprise Storage, NVMe eSSD &amp; Interactive Engineering Labs</title>
-  <meta name="description" content="Guy Medalsi's personal engineering platform: Enterprise NVMe eSSD validation, PCIe/CXL interconnects, analytical roofline modeling, SiliconStack architecture explorer, and 3D NVMe SSD hardware lab.">
+  <meta name="description" content="Guy Medalsi's personal engineering platform: Enterprise NVMe eSSD validation, PCIe/CXL interconnects, SiliconStack architecture explorer, SiliconSpec NVMe 2.4 &amp; OCP HBF explorer, and 3D NVMe SSD hardware lab.">
   <meta name="author" content="Guy Medalsi">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230F172A'/%3E%3Crect x='48' y='10' width='8' height='8' rx='2' fill='%23DC2626'/%3E%3Ctext x='30' y='41' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='25' fill='%23FFFFFF'%3EGM%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,10 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a href="#overview" class="brand" data-tab-link="overview" aria-label="Guy Medalsi Home">
-        <span class="brand-monogram" aria-hidden="true">GM</span>
+        <span class="avatar-shell avatar-nav" data-avatar-shell>
+          <img src="./assets/profile.jpg" alt="Guy Medalsi" class="avatar-img" data-profile-avatar>
+          <span class="avatar-fallback" aria-hidden="true">GM</span>
+        </span>
         <span class="brand-text">
           <span class="brand-name">Guy Medalsi</span>
           <span class="brand-handle">@guymdls · guymdls.github.io</span>
@@ -30,11 +33,11 @@
         </button>
         <button type="button" class="nav-tab" role="tab" id="tab-btn-labs" aria-selected="false" aria-controls="panel-labs" data-tab="labs">
           Interactive Labs
-          <span class="nav-tab-count" id="nav-count-labs">4</span>
+          <span class="nav-tab-count" id="nav-count-labs">3</span>
         </button>
         <button type="button" class="nav-tab" role="tab" id="tab-btn-projects" aria-selected="false" aria-controls="panel-projects" data-tab="projects">
           GitHub Projects
-          <span class="nav-tab-count" id="nav-count-projects">4</span>
+          <span class="nav-tab-count" id="nav-count-projects">2</span>
         </button>
         <button type="button" class="nav-tab" role="tab" id="tab-btn-about" aria-selected="false" aria-controls="panel-about" data-tab="about">
           About &amp; Background
@@ -70,34 +73,45 @@
               <span class="live-dot" aria-hidden="true"></span>
               <span>Israel · Storage Validation, NVMe eSSD &amp; Systems Platform</span>
             </div>
-            <h1 class="hero-title">
-              Guy Medalsi<span class="hero-title-accent">@guymdls</span>
-            </h1>
-            <p class="hero-subtitle" id="hero-headline">
-              Enterprise Storage, NVMe eSSD &amp; Systems Engineering
-            </p>
+            <div class="hero-identity">
+              <span class="avatar-shell avatar-hero" data-avatar-shell>
+                <img src="./assets/profile.jpg" alt="Guy Medalsi" class="avatar-img" data-profile-avatar>
+                <span class="avatar-fallback" aria-hidden="true">GM</span>
+              </span>
+              <div class="hero-identity-text">
+                <h1 class="hero-title">
+                  Guy Medalsi<span class="hero-title-accent">@guymdls</span>
+                </h1>
+                <p class="hero-subtitle" id="hero-headline">
+                  Enterprise Storage, NVMe eSSD &amp; Systems Engineering
+                </p>
+              </div>
+            </div>
             <p class="hero-bio" id="hero-bio">
-              I work at the intersection of enterprise NVMe storage hardware, high-speed PCIe/CXL interconnects, and host-to-media systems software. This platform brings together my live interactive architecture visualizers, 3D hardware labs, performance simulators, and open-source engineering tools in one modular workspace.
+              I work at the intersection of enterprise NVMe storage hardware, high-speed PCIe/CXL interconnects, and host-to-media systems software. This platform brings together my live interactive architecture visualizers, industry specification explorers, and 3D hardware labs in one modular workspace.
             </p>
           </div>
 
           <div class="hero-actions">
-            <a href="./siliconstack/index.html" class="btn btn-primary">
+            <a href="./siliconstack/index.html" class="btn btn-primary btn-sm">
               <span>Launch SiliconStack</span>
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <path d="M5 15L15 5M15 5H7.5M15 5V12.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <a href="./ssd-3d/index.html" class="btn btn-crimson">
+            <a href="https://guymdls.github.io/siliconspec/" class="btn btn-emerald btn-sm" target="_blank" rel="noopener noreferrer">
+              <span>Launch SiliconSpec</span>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 15L15 5M15 5H7.5M15 5V12.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="./ssd-3d/index.html" class="btn btn-crimson btn-sm">
               <span>Launch 3D SSD Lab</span>
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <path d="M10 2.5L16.5 6.25V13.75L10 17.5L3.5 13.75V6.25L10 2.5Z" stroke-linejoin="round"/>
                 <path d="M10 17.5V10M10 10L16.5 6.25M10 10L3.5 6.25" stroke-linejoin="round"/>
               </svg>
             </a>
-            <button type="button" class="btn btn-secondary" data-tab-link="labs">
-              All Labs &amp; Tools
-            </button>
           </div>
         </div>
 
@@ -191,34 +205,37 @@
       <!-- 4 Engineering Domain Telemetry Cards -->
       <div class="domain-strip" id="domain-strip" aria-label="Core Engineering Domains"></div>
 
-      <!-- Featured Interactive Labs Launcher Deck -->
+      <!-- Featured Interactive Labs Launcher Deck (3 Flagship Apps) -->
       <div class="section-bar">
         <div>
-          <div class="section-kicker">Featured Built-In Modules</div>
-          <h2 class="section-title">Interactive Engineering Labs</h2>
+          <div class="section-kicker">Featured Interactive Modules</div>
+          <h2 class="section-title">Interactive Engineering Labs &amp; Spec Explorers</h2>
         </div>
         <button type="button" class="text-link-btn" data-tab-link="labs">
-          View all labs &amp; plugin architecture →
+          View lab details &amp; plugin architecture →
         </button>
       </div>
 
-      <div class="featured-grid" id="featured-labs-grid"></div>
+      <div class="featured-grid featured-grid-3" id="featured-labs-grid"></div>
 
       <!-- Compact Cross-Navigation Platform Rail -->
       <div class="platform-rail">
         <div class="rail-left">
           <span class="rail-tag">Also on Platform</span>
-          <span>Live curriculum, TypeScript roofline solver &amp; verified background</span>
+          <span>SiliconStack architecture, NVMe 2.4 / OCP HBF specs, 3D hardware lab &amp; verified background</span>
         </div>
         <div class="rail-links">
-          <a href="https://guymdls.github.io/learning-topics/" class="rail-pill" target="_blank" rel="noopener noreferrer">
-            Storage &amp; Validation Hub ↗
+          <a href="./siliconstack/index.html" class="rail-pill">
+            SiliconStack ↗
           </a>
-          <a href="https://github.com/guymdls/nvme-kiops-simulator" class="rail-pill" target="_blank" rel="noopener noreferrer">
-            KIOPS Roofline Simulator ↗
+          <a href="https://guymdls.github.io/siliconspec/" class="rail-pill" target="_blank" rel="noopener noreferrer">
+            SiliconSpec ↗
+          </a>
+          <a href="./ssd-3d/index.html" class="rail-pill">
+            NVMe 3D Lab ↗
           </a>
           <button type="button" class="rail-pill" data-tab-link="projects">
-            4 Public Repos →
+            2 Public Repos →
           </button>
           <button type="button" class="rail-pill" data-tab-link="about">
             Stack &amp; Background →
@@ -232,14 +249,14 @@
       <div class="section-bar">
         <div>
           <div class="section-kicker">Modular Web App Platform</div>
-          <h2 class="section-title">Interactive Labs &amp; Engineering Tools</h2>
-          <p class="section-subtitle">Built-in architecture visualizers, 3D hardware labs, simulators, and structured NVMe learning apps.</p>
+          <h2 class="section-title">Interactive Labs &amp; Specification Explorers</h2>
+          <p class="section-subtitle">Built-in architecture visualizers, industry specification 3D explorers, and interactive NVMe hardware labs.</p>
         </div>
         <div class="filter-bar" role="group" aria-label="Filter Interactive Labs" id="labs-filter-bar">
           <button type="button" class="filter-pill is-active" data-filter="all">All</button>
-          <button type="button" class="filter-pill" data-filter="visualizers">3D &amp; Visualizers</button>
-          <button type="button" class="filter-pill" data-filter="simulators">Simulators</button>
-          <button type="button" class="filter-pill" data-filter="learning">Learning</button>
+          <button type="button" class="filter-pill" data-filter="architecture">Architecture</button>
+          <button type="button" class="filter-pill" data-filter="specs">Industry Specs</button>
+          <button type="button" class="filter-pill" data-filter="3d">3D Models</button>
         </div>
       </div>
 
@@ -251,8 +268,8 @@
       <div class="section-bar">
         <div>
           <div class="section-kicker">Open-Source Engineering · @guymdls</div>
-          <h2 class="section-title">Verified Public GitHub Repositories</h2>
-          <p class="section-subtitle">Analytical storage simulators, silicon architecture visualizers, validation curricula, and Rust systems tooling.</p>
+          <h2 class="section-title">Featured GitHub Projects</h2>
+          <p class="section-subtitle">Two focused open-source platforms: SiliconStack for computing architecture &amp; SiliconSpec for industry hardware specifications.</p>
         </div>
         <a href="https://github.com/guymdls" class="btn btn-dark btn-sm" target="_blank" rel="noopener noreferrer">
           <span>Open github.com/guymdls</span>
@@ -296,7 +313,16 @@
           <!-- Top Left: Who I Am & Engineering Philosophy -->
           <article class="panel-card">
             <div class="panel-card-header">
-              <h3 class="panel-card-title">Who I Am &amp; Engineering Philosophy</h3>
+              <div class="about-header-identity">
+                <span class="avatar-shell avatar-about" data-avatar-shell>
+                  <img src="./assets/profile.jpg" alt="Guy Medalsi" class="avatar-img" data-profile-avatar>
+                  <span class="avatar-fallback" aria-hidden="true">GM</span>
+                </span>
+                <div>
+                  <h3 class="panel-card-title">Who I Am &amp; Engineering Philosophy</h3>
+                  <span class="about-header-sub">Guy Medalsi · Storage &amp; Systems Engineer</span>
+                </div>
+              </div>
               <span class="badge badge-cobalt">Israel · @guymdls</span>
             </div>
             <div class="about-prose" id="about-philosophy"></div>
@@ -365,8 +391,8 @@
       </div>
       <div class="footer-links">
         <a href="./siliconstack/index.html">SiliconStack</a>
+        <a href="https://guymdls.github.io/siliconspec/" target="_blank" rel="noopener noreferrer">SiliconSpec</a>
         <a href="./ssd-3d/index.html">NVMe 3D Lab</a>
-        <a href="https://guymdls.github.io/learning-topics/" target="_blank" rel="noopener noreferrer">Learning Hub</a>
         <a href="https://github.com/guymdls" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/guy-medalsi-a78334125/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
