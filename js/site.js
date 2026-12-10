@@ -109,7 +109,7 @@
         '  <polygon points="209,40 192,47 192,54 209,47" fill="#065F46"/>' +
         '  <text x="192" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.6" fill="#334155">C0h · SPDM</text>' +
         '  <rect x="16" y="80" width="208" height="16" rx="3" fill="#0F172A"/>' +
-        '  <text x="120" y="90.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="600" fill="#A7F3D0">24 3D CUTAWAY MODELS · 3 SPEC TRACKS</text>' +
+        '  <text x="120" y="90.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="600" fill="#A7F3D0">25 3D CUTAWAY MODELS · 3 SPEC TRACKS</text>' +
         '</svg>'
       );
     }
