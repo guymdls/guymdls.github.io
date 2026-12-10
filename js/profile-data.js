@@ -120,25 +120,25 @@
       {
         id: 'speclab',
         title: 'SpecLab',
-        subtitle: 'Industry Specification 3D Explorer · NVMe Rev. 2.4 & OCP HBF v0.7.0',
+        subtitle: 'Industry Specification 3D Explorer · NVMe 2.4, OCP HBF v0.7.0 & OCP DSSD v2.7',
         badge: 'Live App · Industry Specs',
         badgeTone: 'emerald',
-        statTag: '16 3D Cutaway Models',
+        statTag: '24 3D Cutaway Models',
         categories: ['specs'],
         categoryLabel: 'Industry Specs',
         previewType: 'speclab',
         featured: true,
         featuredRank: 2,
         overviewSummary:
-          'Dedicated 3D cutaway specification explorer covering NVM Express Base Spec Rev. 2.4 and OCP HBF Architecture v0.7.0 across 16 interactive hardware models.',
+          'Dedicated 3D cutaway specification explorer covering NVM Express Base Spec Rev. 2.4, OCP HBF v0.7.0, and OCP Datacenter NVMe SSD v2.7 across 24 interactive hardware models.',
         description:
-          'Specification-focused 3D cutaway explorer strictly structured into NVM Express Base Specification Rev. 2.4 and OCP HBF Architecture Specification v0.7.0, with 16 labeled 3D cutaway models detailing queues, commands, and register structures.',
+          'Specification-focused 3D cutaway explorer strictly separated into NVM Express Base Specification Rev. 2.4, OCP HBF Architecture v0.7.0, and OCP Datacenter NVMe SSD Specification v2.7 — 24 labeled 3D cutaway models detailing queues, log pages, telemetry, NVMe-MI, and SPDM/TCG security.',
         highlights: [
-          'Two strict specification tracks: NVMe Base Spec Rev. 2.4 & OCP HBF v0.7.0',
-          '16 labeled 3D cutaway models covering principles, topologies & queue mechanics',
-          'Deep inspection of command formats, SQ/CQ rings, and binary/MMIO layouts'
+          'Three strict specification tracks: NVMe Base Rev. 2.4, OCP HBF v0.7.0 & OCP DSSD v2.7',
+          '24 labeled 3D cutaway models covering topologies, log pages C0h–C9h & telemetry FIFOs',
+          'Deep inspection of SQ/CQ rings, Latency Monitor, MMIO registers, NVMe-MI & SPDM/TCG'
         ],
-        tags: ['NVMe Rev. 2.4', 'OCP HBF v0.7.0', '16 3D Models', 'Binary / MMIO'],
+        tags: ['NVMe Rev. 2.4', 'OCP HBF v0.7.0', 'OCP DSSD v2.7', '24 3D Models'],
         primaryLinks: [
           {
             label: 'Launch SpecLab',

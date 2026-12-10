@@ -85,23 +85,31 @@
 
     if (type === 'speclab') {
       return (
-        '<svg viewBox="0 0 240 112" width="100%" height="' + heightAttr + '" role="img" aria-label="SpecLab dual industry specification explorer for NVMe Rev 2.4 and OCP HBF v0.7.0">' +
+        '<svg viewBox="0 0 240 112" width="100%" height="' + heightAttr + '" role="img" aria-label="SpecLab three-track industry specification explorer for NVMe Rev 2.4, OCP HBF v0.7.0, and OCP DSSD v2.7">' +
         '  <rect x="8" y="8" width="224" height="96" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>' +
-        '  <rect x="18" y="16" width="96" height="58" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>' +
-        '  <text x="66" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#059669">NVMe REV. 2.4</text>' +
-        '  <polygon points="66,34 90,42 66,50 42,42" fill="#059669" opacity="0.92"/>' +
-        '  <polygon points="42,42 66,50 66,57 42,49" fill="#047857"/>' +
-        '  <polygon points="90,42 66,50 66,57 90,49" fill="#065F46"/>' +
-        '  <text x="66" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#334155">SQ/CQ · CMD · MMIO</text>' +
-        '  <line x1="120" y1="16" x2="120" y2="74" stroke="#CBD5E1" stroke-width="1.1" stroke-dasharray="2 2"/>' +
-        '  <rect x="126" y="16" width="96" height="58" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>' +
-        '  <text x="174" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#2563EB">OCP HBF v0.7.0</text>' +
-        '  <polygon points="174,34 198,42 174,50 150,42" fill="#2563EB" opacity="0.92"/>' +
-        '  <polygon points="150,42 174,50 174,57 150,49" fill="#1D4ED8"/>' +
-        '  <polygon points="198,42 174,50 174,57 198,49" fill="#1E40AF"/>' +
-        '  <text x="174" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#334155">3D STACK · CHANNELS</text>' +
-        '  <rect x="18" y="80" width="204" height="16" rx="3" fill="#0F172A"/>' +
-        '  <text x="120" y="90.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="600" fill="#A7F3D0">16 3D CUTAWAY MODELS · SPEC REGISTERS</text>' +
+        '  <!-- Track 1: NVMe 2.4 (Crimson) -->' +
+        '  <rect x="16" y="16" width="64" height="58" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.1"/>' +
+        '  <text x="48" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#DC2626">NVMe 2.4</text>' +
+        '  <polygon points="48,33 65,40 48,47 31,40" fill="#DC2626" opacity="0.9"/>' +
+        '  <polygon points="31,40 48,47 48,54 31,47" fill="#B91C1C"/>' +
+        '  <polygon points="65,40 48,47 48,54 65,47" fill="#991B1B"/>' +
+        '  <text x="48" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.6" fill="#334155">SQ/CQ · FDP</text>' +
+        '  <!-- Track 2: OCP HBF v0.7.0 (Amber) -->' +
+        '  <rect x="88" y="16" width="64" height="58" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.1"/>' +
+        '  <text x="120" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#D97706">HBF 0.7.0</text>' +
+        '  <polygon points="120,33 137,40 120,47 103,40" fill="#D97706" opacity="0.9"/>' +
+        '  <polygon points="103,40 120,47 120,54 103,47" fill="#B45309"/>' +
+        '  <polygon points="137,40 120,47 120,54 137,47" fill="#92400E"/>' +
+        '  <text x="120" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.6" fill="#334155">16-HI · UCIe</text>' +
+        '  <!-- Track 3: OCP DSSD v2.7 (Emerald) -->' +
+        '  <rect x="160" y="16" width="64" height="58" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="1.1"/>' +
+        '  <text x="192" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#059669">OCP v2.7</text>' +
+        '  <polygon points="192,33 209,40 192,47 175,40" fill="#059669" opacity="0.9"/>' +
+        '  <polygon points="175,40 192,47 192,54 175,47" fill="#047857"/>' +
+        '  <polygon points="209,40 192,47 192,54 209,47" fill="#065F46"/>' +
+        '  <text x="192" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.6" fill="#334155">C0h · SPDM</text>' +
+        '  <rect x="16" y="80" width="208" height="16" rx="3" fill="#0F172A"/>' +
+        '  <text x="120" y="90.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="600" fill="#A7F3D0">24 3D CUTAWAY MODELS · 3 SPEC TRACKS</text>' +
         '</svg>'
       );
     }
