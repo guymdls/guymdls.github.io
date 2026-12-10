@@ -222,6 +222,40 @@
           }
         ],
         repoUrl: 'https://github.com/guymdls/guymdls.github.io'
+      },
+      {
+        id: 'iopath',
+        title: 'IOPath',
+        subtitle: 'AI Workload → NAND I/O Journey Simulator · Step-by-Step 3D (Standard LBA, FDP, ZNS, NVMe KV, GC, GDS, PLP & OCP Telemetry)',
+        badge: 'Live 3D Simulation · Flagship',
+        badgeTone: 'indigo',
+        statTag: '10 Step-by-Step Scenarios',
+        categories: ['3d-labs', 'specs'],
+        categoryLabel: '3D Simulation',
+        previewType: 'iopath',
+        featured: true,
+        featuredRank: 0.5,
+        wide: true,
+        overviewSummary:
+          'Follow one AI-workload I/O command end to end — io_uring, blk-mq, NVMe driver, SQ/CQ rings, doorbells, IOMMU, PCIe, controller fetch, DMA, FTL/L2P, write buffer, FDP/ZNS/KV, GC, NAND, PLP and OCP telemetry — as a pausable, zoomable 3D step-by-step simulation.',
+        description:
+          'Dedicated simulator focused strictly on the data path: an animated, step-by-step 3D world showing how an AI workload command travels from the application through the Linux NVMe stack and PCIe into the SSD controller, FTL, and NAND — comparing Standard LBA, FDP, ZNS, and NVMe Key-Value modes.',
+        highlights: [
+          '10 scenarios: Standard LBA Write & Read, FDP, ZNS Zone Append, NVMe Key-Value (CSI 01h), GC (Standard vs FDP WAF), GPUDirect Storage P2P, PLP Flush & OCP Telemetry/NVMe-MI',
+          'Live state inspector: SQ/CQ slots & phase tags, doorbells, IOTLB, L2P/KV map, write buffer, NAND page map, WAF & OCP C0h/C3h counters',
+          'Play / pause / step / scrub timeline, speed control, auto-follow camera, zoom & pan, and actor isolate mode'
+        ],
+        tags: ['Step-by-Step 3D', 'LBA · FDP · ZNS · KV', 'FTL · GC · DMA', 'OCP DSSD v2.7'],
+        primaryLinks: [
+          {
+            label: 'Launch IOPath',
+            overviewLabel: 'Launch IOPath',
+            href: 'https://guymdls.github.io/iopath/',
+            external: true,
+            style: 'btn-indigo'
+          }
+        ],
+        repoUrl: 'https://github.com/guymdls/iopath'
       }
     ],
 

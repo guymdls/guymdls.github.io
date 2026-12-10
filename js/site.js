@@ -50,6 +50,7 @@
     if (tone === 'crimson') return ' is-crimson';
     if (tone === 'emerald') return ' is-emerald';
     if (tone === 'violet') return ' is-violet';
+    if (tone === 'indigo') return ' is-indigo';
     return ' is-cobalt';
   }
 
@@ -110,6 +111,40 @@
         '  <text x="192" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.6" fill="#334155">C0h · SPDM</text>' +
         '  <rect x="16" y="80" width="208" height="16" rx="3" fill="#0F172A"/>' +
         '  <text x="120" y="90.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="600" fill="#A7F3D0">25 3D CUTAWAY MODELS · 3 SPEC TRACKS</text>' +
+        '</svg>'
+      );
+    }
+
+    if (type === 'iopath') {
+      return (
+        '<svg viewBox="0 0 240 112" width="100%" height="' + heightAttr + '" role="img" aria-label="IOPath I/O journey from AI workload through NVMe queues, PCIe and FTL to NAND">' +
+        '  <rect x="8" y="8" width="224" height="96" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>' +
+        '  <rect x="16" y="20" width="40" height="26" rx="3" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.1"/>' +
+        '  <text x="36" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" font-weight="700" fill="#4338CA">AI APP</text>' +
+        '  <text x="36" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.2" fill="#475569">io_uring</text>' +
+        '  <rect x="64" y="20" width="40" height="26" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>' +
+        '  <text x="84" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" font-weight="700" fill="#1D4ED8">SQ/CQ</text>' +
+        '  <text x="84" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.2" fill="#475569">IOMMU</text>' +
+        '  <rect x="112" y="20" width="40" height="26" rx="3" fill="#F8FAFC" stroke="#64748B" stroke-width="1.1"/>' +
+        '  <text x="132" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" font-weight="700" fill="#334155">PCIe</text>' +
+        '  <text x="132" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.2" fill="#475569">DMA TLP</text>' +
+        '  <rect x="160" y="20" width="64" height="26" rx="3" fill="#ECFDF5" stroke="#059669" stroke-width="1.1"/>' +
+        '  <text x="192" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" font-weight="700" fill="#047857">FTL · L2P</text>' +
+        '  <text x="192" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.2" fill="#475569">GC · FDP</text>' +
+        '  <line x1="56" y1="33" x2="64" y2="33" stroke="#4F46E5" stroke-width="1.4"/>' +
+        '  <line x1="104" y1="33" x2="112" y2="33" stroke="#4F46E5" stroke-width="1.4"/>' +
+        '  <line x1="152" y1="33" x2="160" y2="33" stroke="#4F46E5" stroke-width="1.4"/>' +
+        '  <circle cx="60" cy="33" r="2.6" fill="#4F46E5"/>' +
+        '  <circle cx="156" cy="33" r="2.6" fill="#10B981"/>' +
+        '  <g fill="#E2E8F0" stroke="#94A3B8" stroke-width="0.5">' +
+        '    <rect x="162" y="52" width="7" height="7"/><rect x="171" y="52" width="7" height="7" fill="#10B981"/><rect x="180" y="52" width="7" height="7" fill="#10B981"/><rect x="189" y="52" width="7" height="7" fill="#F59E0B"/><rect x="198" y="52" width="7" height="7"/><rect x="207" y="52" width="7" height="7" fill="#7C3AED"/>' +
+        '    <rect x="162" y="61" width="7" height="7" fill="#CBD5E1"/><rect x="171" y="61" width="7" height="7"/><rect x="180" y="61" width="7" height="7" fill="#7C3AED"/><rect x="189" y="61" width="7" height="7" fill="#7C3AED"/><rect x="198" y="61" width="7" height="7" fill="#2563EB"/><rect x="207" y="61" width="7" height="7"/>' +
+        '  </g>' +
+        '  <text x="188" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.4" fill="#475569">NAND PAGES</text>' +
+        '  <rect x="16" y="54" width="136" height="20" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>' +
+        '  <rect x="20" y="60" width="14" height="8" rx="1.5" fill="#4F46E5"/><rect x="38" y="60" width="14" height="8" rx="1.5" fill="#7C3AED"/><rect x="56" y="60" width="14" height="8" rx="1.5" fill="#64748B"/><rect x="74" y="60" width="14" height="8" rx="1.5" fill="#10B981"/><rect x="92" y="60" width="14" height="8" rx="1.5" fill="#F59E0B"/><rect x="110" y="60" width="14" height="8" rx="1.5" fill="#DC2626"/><rect x="128" y="60" width="14" height="8" rx="1.5" fill="#0891B2"/>' +
+        '  <rect x="16" y="80" width="208" height="16" rx="3" fill="#0F172A"/>' +
+        '  <text x="120" y="90.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="600" fill="#C7D2FE">SQE → DOORBELL → DMA → FTL → NAND → CQE</text>' +
         '</svg>'
       );
     }
@@ -280,7 +315,7 @@
           .join('');
 
         return (
-          '<article class="suite-card' + toneCardClass(proj.badgeTone) + '">' +
+          '<article class="suite-card' + toneCardClass(proj.badgeTone) + (proj.wide ? ' is-wide' : '') + '">' +
           '  <div class="suite-preview">' +
           '    <span class="preview-stat-tag">' + esc(proj.statTag) + '</span>' +
                buildPreviewSvg(proj.previewType, true) +
@@ -322,7 +357,7 @@
     var items = PROFILE.projects.filter(function (proj) {
       if (filter === 'all') return true;
       return proj.categories && proj.categories.indexOf(filter) !== -1;
-    });
+    }).sort(function (a, b) { return (a.featuredRank || 99) - (b.featuredRank || 99); });
 
     container.innerHTML = items
       .map(function (proj) {
@@ -334,7 +369,7 @@
           .join('');
 
         return (
-          '<article class="project-card' + toneCardClass(proj.badgeTone) + '">' +
+          '<article class="project-card' + toneCardClass(proj.badgeTone) + (proj.wide ? ' is-wide' : '') + '">' +
           '  <div class="project-preview-banner">' +
           '    <span class="preview-stat-tag">' + esc(proj.statTag) + '</span>' +
                buildPreviewSvg(proj.previewType, false) +
