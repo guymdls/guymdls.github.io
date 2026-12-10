@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SILICONSTACK — Compute, Memory, NVMe & AI Systems Explorer
+   ARCHSTACK — Compute, Memory & NVMe Systems Explorer
    Classic Vanilla JS (No build step · HTTP + file:// compatible)
    Integrates:
      - window.ATLAS_DATA
@@ -57,17 +57,17 @@
   /* ------------------------------------------------------------------------
      ENVIRONMENT-AWARE URL RESOLVERS
      ------------------------------------------------------------------------ */
-  function isEmbeddedInSiliconStack() {
+  function isEmbeddedInArchStack() {
     const path = (window.location && window.location.pathname) || '';
-    return path.toLowerCase().indexOf('/siliconstack/') !== -1;
+    return path.toLowerCase().indexOf('/archstack/') !== -1;
   }
 
   function resolvePortfolioUrl() {
-    return isEmbeddedInSiliconStack() ? '../index.html' : 'https://guymdls.github.io/';
+    return isEmbeddedInArchStack() ? '../index.html' : 'https://guymdls.github.io/';
   }
 
   function resolveEssd3dUrl() {
-    return isEmbeddedInSiliconStack() ? '../ssd-3d/index.html' : 'https://guymdls.github.io/ssd-3d/';
+    return isEmbeddedInArchStack() ? '../ssd-3d/index.html' : 'https://guymdls.github.io/ssd-3d/';
   }
 
   /* ------------------------------------------------------------------------
@@ -128,9 +128,8 @@
     const map = {
       'high-level': 'System',
       'lower-level': 'Interconnects',
-      'per-module': 'Silicon & OS',
-      'nvme-topologies': 'NVMe',
-      'ai-workloads': 'AI'
+      'per-module': 'Internals',
+      'nvme-topologies': 'NVMe'
     };
     const suffix = map[layer.id] || layer.shortName || layer.name || '';
     return (layer.code ? (layer.code + ' ') : '') + suffix;
@@ -160,13 +159,7 @@
       'nvme-dualport-ha': 'Dual-Port HA',
       'nvme-of-rdma-tcp': 'NVMe-oF',
       'nvme-gpudirect-p2p': 'GDS / P2P',
-      'nvme-zns-fdp-cs': 'ZNS / FDP',
-      'ai-pretraining-3d': 'Pre-Training',
-      'ai-inference-prefill-decode': 'LLM Inference',
-      'ai-rag-pipeline': 'RAG',
-      'ai-vector-db': 'Vector DB',
-      'ai-finetuning-rlhf': 'LoRA / RLHF',
-      'ai-data-checkpoint-pipeline': 'Data & Ckpt'
+      'nvme-zns-fdp-cs': 'ZNS / FDP'
     };
     return overrides[entity.id] || entity.acronym || entity.title || entity.id;
   }
@@ -441,6 +434,8 @@
 
     if (dom.backPortfolioLink) dom.backPortfolioLink.href = portfolioUrl;
     if (dom.footerPortfolioLink) dom.footerPortfolioLink.href = portfolioUrl;
+    if (dom.headerEssdLink) dom.headerEssdLink.href = essdUrl;
+    if (dom.footerEssdLink) dom.footerEssdLink.href = essdUrl;
     if (dom.stageEssdCta) dom.stageEssdCta.href = essdUrl;
     if (dom.modalEssdCta) dom.modalEssdCta.href = essdUrl;
 
@@ -778,7 +773,7 @@
             }
           });
         } catch (err) {
-          console.error('[SiliconStack] Failed to mount annotations for ' + opts.entityId + ':', err);
+          console.error('[ArchStack] Failed to mount annotations for ' + opts.entityId + ':', err);
         }
       }
       return record;
@@ -864,7 +859,7 @@
           total <= 1
         );
       } catch (err) {
-        console.error('[SiliconStack] Failed to mount diagram for ' + opts.entityId + ':', err);
+        console.error('[ArchStack] Failed to mount diagram for ' + opts.entityId + ':', err);
       }
       return record;
     }
@@ -999,7 +994,7 @@
             '<div class="field-tags-list">' +
               fields.map(function (f) {
                 const active = state.activeField === f;
-                return '<button type="button" class="field-tag' + (active ? ' is-active' : '') + '" data-field-jump="' + escapeHtml(f) + '" title="Filter SiliconStack by ' + escapeHtml(f) + '">' + escapeHtml(f) + '</button>';
+                return '<button type="button" class="field-tag' + (active ? ' is-active' : '') + '" data-field-jump="' + escapeHtml(f) + '" title="Filter ArchStack by ' + escapeHtml(f) + '">' + escapeHtml(f) + '</button>';
               }).join('') +
             '</div>' +
           '</div>'
@@ -1114,7 +1109,7 @@
             '</div>' +
             '<p class="rationale-text">' + escapeHtml(cfg.rationale || 'Visual representation selected for maximum architectural clarity.') + '</p>' +
           '</div>' +
-          '<button type="button" class="tech-btn" data-open-guide="1">Open Full 29-Plate Figure Guide &rarr;</button>' +
+          '<button type="button" class="tech-btn" data-open-guide="1">Open Full ' + dataStore.entities.length + '-Plate Figure Guide &rarr;</button>' +
         '</div>';
     }
 
@@ -1727,7 +1722,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     MODAL 2: FIGURE GUIDE (29-ROW VISUAL REPRESENTATION AUDIT)
+     MODAL 2: FIGURE GUIDE (23-ROW VISUAL REPRESENTATION AUDIT)
      ------------------------------------------------------------------------ */
   function renderFigureGuideTable() {
     if (!dom.guideTableBody) return;
@@ -2247,6 +2242,8 @@
   function cacheDom() {
     dom.backPortfolioLink = document.getElementById('back-portfolio-link');
     dom.footerPortfolioLink = document.getElementById('footer-portfolio-link');
+    dom.headerEssdLink = document.getElementById('header-essd-link');
+    dom.footerEssdLink = document.getElementById('footer-essd-link');
     dom.brandHomeLink = document.getElementById('brand-home-link');
     dom.brandTitle = document.getElementById('brand-title');
     dom.brandSubtitle = document.getElementById('brand-subtitle');

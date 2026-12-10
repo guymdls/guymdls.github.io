@@ -5,14 +5,12 @@
  * over file:// and GitHub Pages HTTPS with zero build step.
  *
  * HOW TO EXTEND THIS PLATFORM:
- * 1. Add a new interactive lab / web app:
- *    - Drop your static app into ./<lab-slug>/index.html (or link an external URL)
- *    - Append one object to `features` below — it automatically renders in
- *      Interactive Labs (and in Overview if `featured: true`).
- * 2. Add a LinkedIn role, date range, or accomplishment:
- *    - Append or update an entry in `experience` below.
- * 3. Add a public GitHub repository:
- *    - Append one object to `repositories` below.
+ * 1. Add a new project or interactive lab:
+ *    - Drop your static app into ./<slug>/index.html (or link an external URL)
+ *    - Append one object to `projects` below — it renders automatically in
+ *      both Overview (when `featured: true`) and Projects & Labs.
+ * 2. Update career history, education, skills, or certifications:
+ *    - Edit `experience`, `education`, `skills`, `certifications`, or `languages`.
  */
 (function (global) {
   'use strict';
@@ -23,17 +21,16 @@
       monogram: 'GM',
       avatarUrl: './assets/profile.jpg',
       handle: '@guymdls',
-      location: 'Israel',
+      headline: 'Staff SW Engineer, SSD Flash Product at SanDisk',
+      location: 'Beer Yaakov, Israel',
+      locationFull: 'Beer Yaakov, Center District, Israel',
       domain: 'guymdls.github.io',
-      platformStatus: 'Platform Active · Israel',
-      headline: 'Enterprise Storage, NVMe eSSD & Systems Engineering',
-      tagline:
-        'Designing analytical performance models, hardware validation methodologies, and interactive silicon-to-AI architecture visualizers.',
-      intro:
-        'I work at the intersection of enterprise NVMe storage hardware, high-speed PCIe/CXL interconnects, and host-to-media systems software. This platform brings together my live interactive architecture visualizers, industry specification explorers, and 3D hardware labs in one modular workspace.',
-      philosophy: [
-        'Complex storage and compute systems are easiest to validate and optimize when every layer — from Linux io_uring, SPDK, and Windows KMDF drivers across PCIe/CXL framing down to NVMe controllers, DRAM caches, and 3D NAND channels — can be modeled analytically and inspected visually.',
-        'Every tool hosted here starts from real protocol and silicon mechanics: specification-accurate NVMe and OCP HBF architectures, wire-level packet framing, power-loss protection flushes, and modern AI data-path tiering across GPUDirect Storage, KV-cache, and Vector DB workloads.'
+      degreeShort: 'B.Sc. Electrical & Electronics Engineering',
+      heroSummary:
+        'Bachelor of Science (B.Sc.) in Electrical & Electronics Engineering with hands-on experience spanning enterprise NVMe/PCIe SSD firmware verification and reliability at SanDisk, Pre-Silicon 802.11 WLAN RTL verification and performance automation at Celeno (acquired by Renesas Electronics), and RF/GNSS validation and lab ramp-up at Intel.',
+      aboutParagraphs: [
+        'Bachelor of Science (B.Sc.) in Electrical & Electronics Engineering (Afeka Tel Aviv Academic College of Engineering), building software verification infrastructure, protocol-level test automation, and interactive engineering visualizers across storage, wireless, and RF hardware systems.',
+        'At SanDisk, I work on SSD Flash Product software verification infrastructure over NVMe/PCIe host-controller transport layers, investigating firmware root causes and strengthening enterprise SSD reliability. Previously, I automated Pre-Silicon 802.11 WLAN RTL verification and Python/iPerf throughput evaluation at Celeno (acquired by Renesas Electronics), and led GPS/GNSS validation and the Santa Clara validation lab ramp-up at Intel Corporation.'
       ],
       links: {
         linkedin: 'https://www.linkedin.com/in/guy-medalsi-a78334125/',
@@ -43,17 +40,17 @@
     },
 
     /**
-     * Hero Interactive Data-Path Schematic Nodes
-     * Clicking or hovering any stage updates the telemetry spec bar in the hero.
+     * Hero Interactive Host-to-Flash Data-Path Schematic Nodes
+     * Clicking or hovering any stage updates the readout bar in the hero.
      */
     schematicStages: [
       {
         id: 'host',
         code: 'STG-01',
         label: 'Host I/O & OS',
-        short: 'io_uring · SPDK · KMDF',
+        short: 'io_uring · SPDK · Linux',
         accent: 'cobalt',
-        spec: 'Linux io_uring, SPDK poll-mode user-space drivers, Windows KMDF RawNVMe, per-core submission/completion queue scaling.'
+        spec: 'Linux host stacks, io_uring & SPDK poll-mode drivers, per-core SQ/CQ ring scaling, and host-controller verification harnesses.'
       },
       {
         id: 'bus',
@@ -61,328 +58,346 @@
         label: 'Interconnects',
         short: 'PCIe 3–7 · CXL 3.1 · GDS',
         accent: 'cobalt',
-        spec: 'PCIe Gen 3–7 wire framing (128b/130b & 256B FLIT), CXL 3.1 memory pooling, DDR5/HBM hierarchies, GPUDirect Storage.'
+        spec: 'PCIe Gen 3–7 transport framing (128b/130b & 256B FLIT), CXL 3.1 memory pooling, DDR5/HBM hierarchies, and GPUDirect Storage.'
       },
       {
         id: 'ctrl',
         code: 'STG-03',
-        label: 'NVMe eSSD Ctrl',
-        short: 'SR-IOV · ZNS/FDP · PLP',
+        label: 'NVMe Ctrl',
+        short: 'FTL · DRAM · NVMe-MI',
         accent: 'crimson',
-        spec: 'Enterprise NVMe controller pipelines, Dual-Port HA, SR-IOV, ZNS/FDP placement, DRAM FTL caching, and Power-Loss Protection.'
+        spec: 'Enterprise NVMe controller pipelines, Dual-Port HA, SR-IOV, ZNS/FDP placement, DRAM FTL caching, NVMe-MI OOB, and Power-Loss Protection.'
       },
       {
         id: 'media',
         code: 'STG-04',
-        label: 'Flash & AI Media',
-        short: '3D NAND · ONFI 6 · HBF',
+        label: 'Flash / AI',
+        short: '3D NAND · HBF · KV-Cache',
         accent: 'crimson',
-        spec: '3D NAND arrays, ONFI 5.x/6.0 channels, High Bandwidth Flash (HBF), KV-Cache & MoE tiering, Vector DB / DiskANN IOPS.'
+        spec: '3D NAND channels, ONFI 5.x/6.0 buses, OCP High Bandwidth Flash (HBF), LLM KV-Cache tiering, RAG, and Vector DB / DiskANN data paths.'
       }
     ],
 
     /**
-     * 4 Engineering Domain Telemetry Cards (Overview Strip)
+     * Unified 4-Module Engineering Suite (Single Source of Truth)
+     * Renders in Overview (2x2 Suite) and Projects & Labs (Unified Showcase)
+     * Filter categories: 'architecture-ai' | 'specs' | '3d-labs'
      */
-    domains: [
+    projects: [
       {
-        index: '01',
-        label: 'Enterprise NVMe',
-        title: 'eSSD Validation & Perf',
-        accent: 'crimson',
-        summary:
-          'Enterprise storage systems, NVMe eSSD validation tools & performance optimization (SanDisk validation & performance optimization track).'
-      },
-      {
-        index: '02',
-        label: 'Interconnects',
-        title: 'PCIe · CXL · Memory',
-        accent: 'cobalt',
-        summary:
-          'PCIe Gen 3–7, CXL 3.1, DDR5, HBM, 3D NAND, ONFI 5.x/6.0 channels, and High Bandwidth Flash (HBF) hierarchies.'
-      },
-      {
-        index: '03',
-        label: 'Host Systems',
-        title: 'I/O Drivers & Roofline',
-        accent: 'cobalt',
-        summary:
-          'Linux io_uring, SPDK poll-mode drivers, Windows KMDF RawNVMe, analytical roofline modeling in Rust, TypeScript, Python & C/C++.'
-      },
-      {
-        index: '04',
-        label: 'AI Data Paths',
-        title: 'GDS · KV-Cache · RAG',
-        accent: 'crimson',
-        summary:
-          'GPUDirect Storage (GDS), KV-Cache & MoE tiering, and Vector DB / DiskANN IOPS modeling for modern AI pipelines.'
-      }
-    ],
-
-    /**
-     * Modular Interactive Labs & Features Registry
-     * ------------------------------------------------------------------------
-     * To plug a new app into the site, add a single object to this array.
-     * Categories supported by filter pills: 'architecture' | 'specs' | '3d'
-     */
-    features: [
-      {
-        id: 'siliconstack',
-        title: 'SiliconStack',
-        subtitle: '29-Plate Computer Architecture & Data-Center Systems Explorer',
-        href: './siliconstack/index.html',
-        external: false,
-        repoUrl: 'https://github.com/guymdls/computing-architecture-atlas',
+        id: 'archstack',
+        title: 'ArchStack',
+        subtitle: 'Computer Architecture & NVMe Topologies · 23 Plates (L1–L4)',
+        badge: 'Live App · Built-In',
+        badgeTone: 'cobalt',
+        statTag: '23 Plates · L1–L4',
+        categories: ['architecture-ai'],
+        categoryLabel: 'Architecture & AI',
+        previewType: 'archstack',
         featured: true,
         featuredRank: 1,
-        badge: 'Live App · Built-In Feature',
-        badgeTone: 'cobalt',
-        statTag: '29 Interactive Plates',
-        categories: ['architecture'],
-        previewType: 'siliconstack',
-        ctaLabel: 'Launch SiliconStack',
+        overviewSummary:
+          'Interactive 23-plate explorer spanning L1–L4 hardware cutaways and animated data flows across compute, interconnects, OS I/O, and enterprise NVMe topologies.',
         description:
-          'Interactive 29-plate computer architecture and data-center systems explorer with labeled hardware cutaways and animated block diagrams spanning Silicon, Interconnects, OS Kernel, NVMe Topologies, and AI Workloads.',
+          'Interactive 23-plate computer architecture and storage topology explorer organized across layers L1–L4, combining labeled hardware cutaways with animated block diagrams for interconnects, host I/O stacks, and enterprise NVMe deployments.',
         highlights: [
-          'Silicon, Interconnects & OS Kernel architecture cutaways',
-          'Full NVMe topologies: SR-IOV, Dual-Port HA, NVMe-oF, GDS, ZNS & FDP',
-          'AI pipelines: Training, Prefill/Decode, RAG, Vector DB & RLHF'
+          '23 interactive plates organized cleanly across L1–L4 architecture layers',
+          'Covers CPU/memory hierarchies, PCIe Gen 3–7, CXL 3.1, and OS kernel I/O paths',
+          'Enterprise NVMe topologies: SR-IOV, Dual-Port HA, NVMe-oF, GDS, ZNS & FDP'
         ],
-        tags: ['29 Plates', 'NVMe Topologies', 'AI Workloads', 'Animated Diagrams']
+        tags: ['23 Plates', 'L1–L4', 'NVMe Topologies', 'PCIe / CXL'],
+        primaryLinks: [
+          {
+            label: 'Launch ArchStack',
+            overviewLabel: 'Launch ArchStack',
+            href: './archstack/index.html',
+            external: false,
+            style: 'btn-primary'
+          }
+        ],
+        repoUrl: 'https://github.com/guymdls/computing-architecture-atlas'
       },
       {
-        id: 'siliconspec',
-        title: 'SiliconSpec',
-        subtitle: 'NVMe Base Rev. 2.4 & OCP HBF v0.7.0 Industry Specification 3D Explorer',
-        href: 'https://guymdls.github.io/siliconspec/',
-        external: true,
-        repoUrl: 'https://github.com/guymdls/siliconspec',
-        featured: true,
-        featuredRank: 2,
+        id: 'speclab',
+        title: 'SpecLab',
+        subtitle: 'Industry Specification 3D Explorer · NVMe Rev. 2.4 & OCP HBF v0.7.0',
         badge: 'Live App · Industry Specs',
         badgeTone: 'emerald',
-        statTag: '16 3D Spec Models',
-        categories: ['specs', '3d'],
-        previewType: 'siliconspec',
-        ctaLabel: 'Launch SiliconSpec',
+        statTag: '16 3D Cutaway Models',
+        categories: ['specs'],
+        categoryLabel: 'Industry Specs',
+        previewType: 'speclab',
+        featured: true,
+        featuredRank: 2,
+        overviewSummary:
+          'Dedicated 3D cutaway specification explorer covering NVM Express Base Spec Rev. 2.4 and OCP HBF Architecture v0.7.0 across 16 interactive hardware models.',
         description:
-          'Separate industry specification 3D explorer strictly organized into NVM Express Base Specification Rev. 2.4 (Ratified July 2026) and OCP HBF Architecture Specification v0.7.0 with 16 labeled 3D isometric cutaway models.',
+          'Specification-focused 3D cutaway explorer strictly structured into NVM Express Base Specification Rev. 2.4 and OCP HBF Architecture Specification v0.7.0, with 16 labeled 3D cutaway models detailing queues, commands, and register structures.',
         highlights: [
-          'Strictly separated NVM Express Base Spec Rev. 2.4 (July 2026) & OCP HBF v0.7.0 tracks',
-          '16 labeled 3D isometric cutaway models covering principles, topologies & queues',
-          'Detailed command formats, submission/completion rings & binary/MMIO layouts'
+          'Two strict specification tracks: NVMe Base Spec Rev. 2.4 & OCP HBF v0.7.0',
+          '16 labeled 3D cutaway models covering principles, topologies & queue mechanics',
+          'Deep inspection of command formats, SQ/CQ rings, and binary/MMIO layouts'
         ],
-        tags: ['NVMe Rev. 2.4', 'OCP HBF v0.7.0', '16 3D Models', 'Binary / MMIO']
+        tags: ['NVMe Rev. 2.4', 'OCP HBF v0.7.0', '16 3D Models', 'Binary / MMIO'],
+        primaryLinks: [
+          {
+            label: 'Launch SpecLab',
+            overviewLabel: 'Launch SpecLab',
+            href: 'https://guymdls.github.io/speclab/',
+            external: true,
+            style: 'btn-emerald'
+          }
+        ],
+        repoUrl: 'https://github.com/guymdls/speclab'
       },
       {
-        id: 'ssd-3d-lab',
-        title: 'NVMe eSSD 3D Hardware Lab',
-        subtitle: 'Interactive 3D WebGL Enterprise SSD Explorer & Flow Simulator',
-        href: './ssd-3d/index.html',
-        external: false,
-        repoUrl: null,
+        id: 'aistack',
+        title: 'AIStack',
+        subtitle: 'AI Workload Architectures & Data Paths · 6 Standalone Plates',
+        badge: 'Live App · AI Data Paths',
+        badgeTone: 'violet',
+        statTag: '6 Standalone Plates',
+        categories: ['architecture-ai'],
+        categoryLabel: 'Architecture & AI',
+        previewType: 'aistack',
         featured: true,
         featuredRank: 3,
-        badge: 'Live 3D WebGL · Built-In',
+        overviewSummary:
+          '6 standalone interactive plates mapping AI compute-to-storage data paths across Pre-Training, LLM Prefill/Decode & KV-Cache, RAG, Vector DB / DiskANN, and post-training.',
+        description:
+          'Standalone visual architecture suite mapping end-to-end AI workload data paths across 6 focused interactive plates — from distributed training ingestion and checkpointing to LLM inference KV-cache tiering and DiskANN retrieval.',
+        highlights: [
+          'LLM Pre-Training, Ingestion & Checkpointing, and SFT / LoRA / RLHF pipelines',
+          'LLM Prefill / Decode & KV-Cache memory-to-NVMe tiering architecture',
+          'RAG retrieval flows and Vector DB / DiskANN high-IOPS graph traversal paths'
+        ],
+        tags: ['6 AI Plates', 'Prefill / Decode', 'KV-Cache & RAG', 'DiskANN / RLHF'],
+        primaryLinks: [
+          {
+            label: 'Launch AIStack',
+            overviewLabel: 'Launch AIStack',
+            href: 'https://guymdls.github.io/aistack/',
+            external: true,
+            style: 'btn-violet'
+          }
+        ],
+        repoUrl: 'https://github.com/guymdls/aistack'
+      },
+      {
+        id: 'nvme-3d-lab',
+        title: 'NVMe 3D Hardware Lab',
+        subtitle: 'Dual-Layout 3D WebGL Lab · eSSD Device Cutaway & System Host / NVMe-MI OOB',
+        badge: 'Live 3D WebGL · Dual Layout',
         badgeTone: 'crimson',
-        statTag: '360° Exploded 3D',
-        categories: ['architecture', '3d'],
-        previewType: 'ssd3d',
-        ctaLabel: 'Launch 3D SSD Lab',
+        statTag: '2 Interactive 3D Views',
+        categories: ['3d-labs'],
+        categoryLabel: '3D Hardware Labs',
+        previewType: 'nvme3d',
+        featured: true,
+        featuredRank: 4,
+        overviewSummary:
+          'Dual-layout interactive 3D WebGL lab combining an exploded eSSD device cutaway (PLP flush, ONFI traffic, thermal map) with a full System Host ↔ eSSD & NVMe-MI OOB view.',
         description:
-          'Full interactive 3D WebGL model of an Enterprise NVMe SSD with 360° orbit controls, exploded chassis/PCB/die assembly, raycast component inspection, live 4KB Read / ONFI / PLP power-fail flush animations, and thermal heatmap.',
+          'Dual-layout 3D WebGL hardware laboratory pairing an exploded Enterprise NVMe eSSD device cutaway with a full Host-to-Drive system architecture and Out-of-Band NVMe-MI management visualizer.',
         highlights: [
-          '360° orbit & exploded chassis, PCB, controller, DRAM & NAND dies',
-          'Raycast component inspector across internal hardware blocks',
-          'Animated 4KB Read, ONFI channel traffic, PLP flush & thermal heatmap'
+          'Layout 1 (Device): 360° exploded chassis, controller, DRAM, 3D NAND, PLP flush & thermal map',
+          'Layout 2 (System): Host CPU, PCIe lanes, eSSD target & BMC NVMe-MI OOB management path',
+          'Real-time raycast component inspection and animated 4KB Read / ONFI channel flows'
         ],
-        tags: ['3D WebGL', 'Exploded Assembly', 'PLP Flush Sim', 'Thermal Map']
+        tags: ['3D WebGL', 'eSSD Cutaway', 'Host ↔ eSSD', 'NVMe-MI OOB'],
+        primaryLinks: [
+          {
+            label: 'eSSD Device 3D',
+            overviewLabel: 'eSSD Device 3D',
+            href: './ssd-3d/index.html',
+            external: false,
+            style: 'btn-crimson'
+          },
+          {
+            label: 'System Host & NVMe-MI 3D',
+            overviewLabel: 'System & NVMe-MI 3D',
+            href: './ssd-3d/system.html',
+            external: false,
+            style: 'btn-crimson-outline'
+          }
+        ],
+        repoUrl: 'https://github.com/guymdls/guymdls.github.io'
       }
     ],
 
     /**
-     * Curated Public GitHub Repositories
-     */
-    repositories: [
-      {
-        id: 'repo-siliconstack',
-        name: 'computing-architecture-atlas',
-        displayTitle: 'computing-architecture-atlas / SiliconStack',
-        repoUrl: 'https://github.com/guymdls/computing-architecture-atlas',
-        liveUrl: './siliconstack/index.html',
-        liveExternal: false,
-        liveLabel: 'Launch SiliconStack',
-        language: 'HTML · SVG · JavaScript',
-        langColor: '#2563EB',
-        category: 'architecture',
-        status: 'Featured · Built-In',
-        description:
-          'Interactive 29-plate computer architecture and data-center systems explorer combining labeled hardware cutaways with animated step-by-step data-flow block diagrams.',
-        highlights: [
-          'Spans Silicon, Interconnects, OS Kernel, NVMe Topologies & AI Workloads',
-          'Covers SR-IOV, Dual-Port HA, NVMe-oF, GDS, ZNS/FDP & Prefill/Decode pipelines',
-          'Zero-build static architecture integrated directly into this platform'
-        ],
-        stack: ['HTML5', 'SVG Schematics', 'Vanilla JS', '29 Plates']
-      },
-      {
-        id: 'repo-siliconspec',
-        name: 'siliconspec',
-        displayTitle: 'siliconspec / SiliconSpec',
-        repoUrl: 'https://github.com/guymdls/siliconspec',
-        liveUrl: 'https://guymdls.github.io/siliconspec/',
-        liveExternal: true,
-        liveLabel: 'Launch SiliconSpec',
-        language: 'HTML · 3D Isometric · Specs',
-        langColor: '#059669',
-        category: 'specs',
-        status: 'Featured · Industry Specs',
-        description:
-          'Separate industry specification 3D explorer strictly separated into NVM Express Base Specification Rev. 2.4 (Ratified July 2026) and OCP HBF Architecture Specification v0.7.0 — 16 labeled 3D isometric cutaway models covering principles, topologies, commands, queues, and binary/MMIO layouts.',
-        highlights: [
-          'Dedicated separate spec explorer built cleanly alongside SiliconStack',
-          'NVM Express Base Specification Rev. 2.4 (Ratified July 2026) & OCP HBF v0.7.0',
-          '16 labeled 3D isometric cutaway models for principles, topologies, commands, queues & binary/MMIO layouts'
-        ],
-        stack: ['NVMe Rev. 2.4', 'OCP HBF v0.7.0', '16 3D Isometric Models', 'Binary / MMIO']
-      }
-    ],
-
-    /**
-     * Structured Technical Stack Matrix (About & Background Tab)
-     */
-    stackMatrix: [
-      {
-        code: 'STACK-01',
-        title: 'Enterprise Storage & NVMe',
-        accent: 'crimson',
-        items: [
-          'NVMe eSSD Validation',
-          'Performance Optimization',
-          'SR-IOV & Dual-Port HA',
-          'NVMe-oF',
-          'ZNS & FDP Placement',
-          '3D NAND & ONFI 5.x / 6.0',
-          'High Bandwidth Flash (HBF)',
-          'PLP & Fault Injection'
-        ]
-      },
-      {
-        code: 'STACK-02',
-        title: 'Interconnects & Memory',
-        accent: 'cobalt',
-        items: [
-          'PCIe Gen 3–7',
-          '128b/130b & 256B FLIT',
-          'PCIe 6.0 Signal Integrity',
-          'CXL 3.1',
-          'DDR5 Memory Ceilings',
-          'HBM Hierarchies',
-          'Thermal & Liquid Cooling'
-        ]
-      },
-      {
-        code: 'STACK-03',
-        title: 'Host I/O & Systems Software',
-        accent: 'cobalt',
-        items: [
-          'Linux io_uring',
-          'SPDK Poll-Mode Drivers',
-          'Windows KMDF RawNVMe',
-          'Rust',
-          'TypeScript',
-          'Python',
-          'C / C++'
-        ]
-      },
-      {
-        code: 'STACK-04',
-        title: 'Modeling, Validation & AI Paths',
-        accent: 'crimson',
-        items: [
-          '4-Ceiling Analytical Roofline',
-          'Little\'s Law Tail Latency',
-          'TLA+ & Validation Methods',
-          'GPUDirect Storage (GDS)',
-          'KV-Cache & MoE Tiering',
-          'Vector DB / DiskANN IOPS'
-        ]
-      }
-    ],
-
-    /**
-     * Verified Background & Education Timeline
-     * ------------------------------------------------------------------------
-     * NOTE FOR GUY: Add any additional LinkedIn role titles, dates, or bullet
-     * accomplishments directly to this array — each entry renders automatically.
-     *
-     * Entry shape:
-     * {
-     *   id: 'unique-id',
-     *   type: 'Engineering Track' | 'Industry Experience' | 'Education',
-     *   period: '2026',
-     *   role: 'Role or Track Title',
-     *   organization: 'Organization Name',
-     *   location: 'Location',
-     *   sourceTag: 'Active Track' | 'Public LinkedIn Record',
-     *   summary: 'Concise factual summary.',
-     *   highlights: ['Optional bullet 1', 'Optional bullet 2']
-     * }
+     * Exact Verified LinkedIn Experience Timeline
      */
     experience: [
       {
-        id: 'exp-storage-validation-2026',
-        type: 'Engineering Track',
-        period: '2026',
-        role: 'Storage Validation & Performance Engineering',
-        organization: 'Enterprise NVMe eSSD · SanDisk Validation & Perf Track',
-        location: 'Israel',
-        sourceTag: 'Active Focus',
-        summary:
-          'Building analytical NVMe/PCIe performance simulators, interactive hardware architecture & industry specification visualizers, validation methodologies, and host-to-media observability tools.',
+        id: 'exp-sandisk',
+        company: 'SanDisk',
+        shortCompany: 'SanDisk',
+        employmentType: 'Full-time',
+        period: 'May 2021 – Present',
+        location: 'Kfar Saba, Israel',
+        role: 'Staff SW Engineer / Senior Software Engineer — SSD Flash Product',
+        shortRole: 'Staff SW / Senior SW Engineer · SSD Flash Product',
+        accent: 'crimson',
+        isCurrent: true,
+        overviewNote: 'NVMe/PCIe SSD firmware verification infrastructure, root-cause analysis & reliability.',
         highlights: [
-          'SiliconStack 29-plate architecture explorer & NVMe eSSD 3D WebGL hardware lab',
-          'SiliconSpec 3D specification explorer for NVMe Base Rev. 2.4 & OCP HBF v0.7.0',
-          'Host-to-media validation methodologies across PCIe, CXL, 3D NAND, PLP & AI tiering'
-        ]
+          'Contributed to software infrastructure for verifying firmware functionality over NVMe/PCIe host-controller transport layers',
+          'Reporting firmware bugs, investigating root causes, and improving SSD product reliability'
+        ],
+        skills: ['NVM Express (NVMe)', 'Solid-State Drive (SSD)', 'C', 'Python', 'Linux']
       },
       {
-        id: 'exp-odem',
-        type: 'Industry Experience',
-        period: 'LinkedIn Record',
-        role: 'Odem Scientific Applications Ltd.',
-        organization: 'Odem Scientific Applications Ltd.',
+        id: 'exp-celeno',
+        company: 'Celeno (Acquired by Renesas Electronics)',
+        shortCompany: 'Celeno / Renesas',
+        employmentType: 'Full-time',
+        period: 'Aug 2019 – May 2021',
+        location: "Ra'anana, Israel",
+        role: 'Pre-Silicon WLAN Verification Engineer',
+        shortRole: 'Pre-Silicon WLAN Verification Engineer',
+        accent: 'cobalt',
+        isCurrent: false,
+        overviewNote: '802.11 RTL verification over Palladium (TCL/Perl) & Python/iPerf throughput automation.',
+        highlights: [
+          'Automated RTL verification for 802.11 chipsets using TCL and Perl over Cadence Palladium emulator',
+          'Developed Python and iPerf-based framework for performance testing and network throughput evaluation',
+          'Deep protocol verification across 802.11 MAC/PHY layers, UDP, and TCP'
+        ],
+        skills: ['Test Automation', 'Python', 'TCL / Perl', '802.11 MAC/PHY', 'UDP / TCP']
+      },
+      {
+        id: 'exp-intel',
+        company: 'Intel Corporation',
+        shortCompany: 'Intel Corporation',
+        employmentType: 'Full-time',
+        period: 'Jan 2017 – Jun 2019',
         location: 'Israel',
-        sourceTag: 'Public LinkedIn Record',
-        summary:
-          'Verified industry affiliation on public LinkedIn profile. Full role history and details are linked directly via LinkedIn.',
-        highlights: []
-      },
-      {
-        id: 'edu-afeka',
-        type: 'Education',
-        period: 'Engineering Education',
-        role: 'Afeka Tel Aviv Academic College of Engineering',
-        organization: 'Afeka Tel Aviv Academic College of Engineering',
-        location: 'Tel Aviv, Israel',
-        sourceTag: 'Public LinkedIn Record',
-        summary:
-          'Engineering academic background in Tel Aviv, Israel (public LinkedIn record).',
-        highlights: []
+        role: 'RF Validation Engineer',
+        shortRole: 'RF Validation Engineer',
+        accent: 'cobalt',
+        isCurrent: false,
+        overviewNote: 'GPS/GNSS receiver validation, LTE coexistence KPIs & Santa Clara lab ramp-up.',
+        highlights: [
+          'Tested GPS/GNSS receivers and analyzed navigation performance metrics and KPIs',
+          "Led the ramp-up of Intel's new validation lab in Santa Clara, USA — equipment setup, test planning, and team coordination",
+          'Validated GNSS receiver performance under varied conditions, including LTE interference, using spectrum analyzers, power meters, and GNSS simulators'
+        ],
+        skills: ['GPS / GNSS', 'RF Validation', 'DSP', 'Lab Ramp-Up']
       }
     ],
 
     /**
-     * Plugin Schema Example shown in the "More Labs Coming" modular slot
+     * Exact Verified LinkedIn Education Records
      */
-    pluginSchemaExample: `{
-  id: "pcie-flit-analyzer",
-  title: "PCIe 6.0 FLIT Packet Analyzer",
-  href: "./pcie-flit/index.html",
-  featured: true,
-  badge: "Live App · Built-In Feature",
-  categories: ["specs", "3d"],
-  tags: ["PCIe 6.0", "256B FLIT", "FEC"]
-}`
+    education: [
+      {
+        id: 'edu-afeka',
+        institution: 'Afeka Tel Aviv Academic College of Engineering',
+        degree: 'Bachelor of Science (B.Sc.), Electrical and Electronics Engineering',
+        period: '2012 – 2016',
+        location: 'Tel Aviv, Israel',
+        details: null
+      },
+      {
+        id: 'edu-interlligent',
+        institution: 'Interlligent',
+        degree: 'RF & Microwave Engineering Solutions',
+        period: 'Specialized Training',
+        location: 'Israel',
+        details:
+          'Amplifiers design, wireless communication, mm-waves, ADC/DACs, and practical RF hardware design'
+      }
+    ],
+
+    /**
+     * Exact 10 Verified LinkedIn Skills
+     */
+    skills: [
+      'NVM Express (NVMe)',
+      'Solid-State Drive (SSD)',
+      'C',
+      'Python',
+      'Linux',
+      'Test Automation',
+      'DSP',
+      'Prompt Engineering',
+      'GitHub Copilot',
+      'Engineering'
+    ],
+
+    /**
+     * Structured Technical Stack Summary (Profile & Career Tab)
+     */
+    stackGroups: [
+      {
+        label: 'Storage & Transport',
+        accent: 'crimson',
+        items: ['NVMe / PCIe', 'SSD Firmware Verification', 'ZNS / FDP / NVMe-MI', '3D NAND & HBF']
+      },
+      {
+        label: 'Languages & Systems',
+        accent: 'cobalt',
+        items: ['C / C++', 'Python', 'Linux', 'TCL / Perl', 'iPerf']
+      },
+      {
+        label: 'Verification & RF',
+        accent: 'emerald',
+        items: ['Test Automation', 'Cadence Palladium', '802.11 MAC/PHY', 'GPS / GNSS & DSP']
+      },
+      {
+        label: 'AI-Assisted Engineering',
+        accent: 'violet',
+        items: ['Prompt Engineering', 'GitHub Copilot', 'AI Data-Path Modeling']
+      }
+    ],
+
+    /**
+     * Exact 4 Deduplicated LinkedIn Licenses & Certifications
+     */
+    certifications: [
+      {
+        id: 'cert-code-clinic-cpp',
+        title: 'Code Clinic: C++',
+        issuer: 'Lynda.com',
+        issued: 'Oct 2016',
+        credentialId: '502207'
+      },
+      {
+        id: 'cert-cpp-essential',
+        title: 'C++ Essential Training',
+        issuer: 'Lynda.com',
+        issued: 'Oct 2016',
+        credentialId: '52A491'
+      },
+      {
+        id: 'cert-oop-design',
+        title: 'Foundations of Programming: Object-Oriented Design',
+        issuer: 'Lynda.com',
+        issued: 'Oct 2016',
+        credentialId: 'B88145'
+      },
+      {
+        id: 'cert-up-running-cpp',
+        title: 'Up and Running with C++',
+        issuer: 'Lynda.com',
+        issued: 'Oct 2016',
+        credentialId: '6DCA3C'
+      }
+    ],
+
+    /**
+     * Exact Verified LinkedIn Languages
+     */
+    languages: [
+      {
+        name: 'Hebrew',
+        proficiency: 'Native or bilingual proficiency'
+      },
+      {
+        name: 'English',
+        proficiency: 'Full professional proficiency'
+      }
+    ]
   };
 })(window);

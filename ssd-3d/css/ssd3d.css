@@ -20,6 +20,13 @@
   --amber: #d97706;
   --amber-soft: #fef3c7;
   --emerald: #059669;
+  --emerald-soft: #d1fae5;
+  --emerald-ink: #047857;
+  --cyan: #0891b2;
+  --cyan-soft: #cffafe;
+  --cyan-ink: #0e7490;
+  --violet: #7c3aed;
+  --violet-soft: #ede9fe;
   --crimson: #dc2626;
   --pin-bg: #0f172a;
   --pin-ring: #38bdf8;
@@ -74,7 +81,7 @@ html, body {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-shrink: 0;
 }
 
@@ -82,14 +89,14 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 5px 9px;
+  padding: 4px 8px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface-subtle);
   color: var(--ink-secondary);
   text-decoration: none;
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 11.5px;
+  font-weight: 550;
   letter-spacing: -0.01em;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   white-space: nowrap;
@@ -108,16 +115,79 @@ html, body {
   flex-shrink: 0;
 }
 
+/* Prominent 3D CAD Layout Switcher */
+.layout-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #eaf0f6;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.layout-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--ink-secondary);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.layout-tab:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.layout-tab.active {
+  background: var(--ink);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+}
+
+.layout-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.12);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.layout-tab.active .layout-step {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+.layout-tab.active.layout-tab-system .layout-step {
+  background: #34d399;
+  color: #064e3b;
+}
+
 .brand-title-wrap {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
   min-width: 0;
 }
 
 .brand-title {
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 750;
   letter-spacing: -0.02em;
   color: var(--ink);
   white-space: nowrap;
@@ -125,7 +195,7 @@ html, body {
 
 .brand-badge {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
   color: var(--accent-ink);
   background: var(--accent-soft);
@@ -133,6 +203,12 @@ html, body {
   padding: 2px 7px;
   border-radius: 999px;
   white-space: nowrap;
+}
+
+.brand-badge.emerald {
+  color: var(--emerald-ink);
+  background: var(--emerald-soft);
+  border-color: #a7f3d0;
 }
 
 .camera-presets {
@@ -259,6 +335,88 @@ html, body {
   background: #ef4444;
   box-shadow: 0 0 10px #ef4444;
 }
+
+.sim-banner.sim-inband .sim-banner-dot {
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+}
+
+.sim-banner.sim-nvmemi .sim-banner-dot {
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+}
+
+.sim-banner.sim-standby .sim-banner-dot {
+  background: #22d3ee;
+  box-shadow: 0 0 10px #22d3ee;
+}
+
+/* Floating Signal Bus Color Legend (System 3D Layout) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.signal-legend {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 238px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-dock);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 16;
+  pointer-events: none;
+}
+
+.signal-legend-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.signal-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.signal-swatch {
+  width: 12px;
+  height: 5px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.signal-swatch.pcie { background: #0284c7; box-shadow: 0 0 6px rgba(2, 132, 199, 0.55); }
+.signal-swatch.nvmemi { background: #10b981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.65); }
+.signal-swatch.sideband { background: #7c3aed; box-shadow: 0 0 5px rgba(124, 58, 237, 0.45); }
+.signal-swatch.v12 { background: #d97706; box-shadow: 0 0 5px rgba(217, 119, 6, 0.45); }
+.signal-swatch.v33aux { background: #06b6d4; box-shadow: 0 0 6px rgba(6, 182, 212, 0.65); }
 
 @keyframes pulseDot {
   0%, 100% { transform: scale(1); opacity: 1; }
@@ -609,6 +767,57 @@ html, body {
   color: #ffffff;
 }
 
+.seg-btn.active[data-sim="inband"] {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.seg-btn.active[data-sim="nvmemi"] {
+  background: #059669;
+  color: #ffffff;
+}
+
+.seg-btn.active[data-sim="standby"] {
+  background: #0891b2;
+  color: #ffffff;
+}
+
+.seg-btn.active[data-view="traces"] {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+/* Domain-colored callout pins for System Layout */
+.callout-pin.domain-oob {
+  background: #047857;
+}
+.callout-pin.domain-oob:hover,
+.callout-pin.domain-oob.hovered,
+.callout-pin.domain-oob.active {
+  background: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.35), var(--shadow-pin);
+}
+
+.callout-pin.domain-aux {
+  background: #0e7490;
+}
+.callout-pin.domain-aux:hover,
+.callout-pin.domain-aux.hovered,
+.callout-pin.domain-aux.active {
+  background: #0891b2;
+  box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.35), var(--shadow-pin);
+}
+
+.callout-pin.domain-ctrl {
+  background: #5b21b6;
+}
+.callout-pin.domain-ctrl:hover,
+.callout-pin.domain-ctrl.hovered,
+.callout-pin.domain-ctrl.active {
+  background: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.35), var(--shadow-pin);
+}
+
 /* Utility Toggle Buttons */
 .dock-toggle {
   appearance: none;
@@ -826,6 +1035,59 @@ html, body {
   color: #c2410c;
 }
 
+.meta-chip.domain-oob {
+  font-family: var(--font-mono);
+  background: var(--emerald-soft);
+  border-color: #a7f3d0;
+  color: var(--emerald-ink);
+}
+
+.meta-chip.domain-aux {
+  font-family: var(--font-mono);
+  background: var(--cyan-soft);
+  border-color: #a5f3fc;
+  color: var(--cyan-ink);
+}
+
+.meta-chip.domain-inband {
+  font-family: var(--font-mono);
+  background: var(--accent-soft);
+  border-color: #bae6fd;
+  color: var(--accent-ink);
+}
+
+.meta-chip.domain-ctrl {
+  font-family: var(--font-mono);
+  background: var(--violet-soft);
+  border-color: #ddd6fe;
+  color: #6d28d9;
+}
+
+.bom-pill.domain-oob .bom-num {
+  background: #d1fae5;
+  color: #065f46;
+}
+.bom-pill.domain-oob.active .bom-num {
+  background: #10b981;
+  color: #ffffff;
+}
+.bom-pill.domain-aux .bom-num {
+  background: #cffafe;
+  color: #155e75;
+}
+.bom-pill.domain-aux.active .bom-num {
+  background: #06b6d4;
+  color: #ffffff;
+}
+.bom-pill.domain-ctrl .bom-num {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+.bom-pill.domain-ctrl.active .bom-num {
+  background: #8b5cf6;
+  color: #ffffff;
+}
+
 /* 2x2 Quantitative Spec Grid */
 .spec-grid {
   display: grid;
@@ -910,18 +1172,32 @@ html, body {
 }
 
 /* Compact Dock Responsive Adjustments for Narrower Laptops */
-@media (max-width: 1320px) {
+@media (max-width: 1520px) {
   .preset-label { display: none; }
+}
+
+@media (max-width: 1420px) {
+  .cad-header { padding: 0 12px; gap: 8px; }
   .cam-btn { padding: 4px 7px; font-size: 11px; }
-  .cad-dock { gap: 8px; padding: 7px 10px; }
-  #explode-slider { width: 74px; }
+  .layout-tab { padding: 4px 8px; font-size: 11px; }
+  .nav-link { padding: 4px 7px; font-size: 11px; }
+}
+
+@media (max-width: 1320px) {
+  .brand-title-wrap { display: none; }
+  .cad-dock { gap: 7px; padding: 7px 10px; }
+  #explode-slider { width: 68px; }
   .seg-btn { padding: 4px 6px; font-size: 10.5px; }
   .inspector-pane { min-width: 316px; }
+}
+
+@media (max-width: 1140px) {
+  .camera-presets { display: none; }
 }
 
 @media (max-width: 1040px) {
   .cad-workspace { flex-direction: column; }
   .viewport-pane { height: 60%; flex: none; }
   .inspector-pane { width: 100%; max-width: none; height: 40%; border-left: none; border-top: 1px solid var(--border); }
-  .camera-presets { display: none; }
+  .signal-legend { display: none; }
 }

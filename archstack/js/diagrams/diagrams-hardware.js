@@ -1,6 +1,6 @@
 /* =====================================================================
    HARDWARE DIAGRAMS — "how it works" block diagrams & dataflow figures
-   for the 10 physical hardware entities in the Computing Architecture Atlas.
+   for the 10 physical hardware entities in ArchStack.
    Schema: CONTRACTS.md §3. Rendered by js/diagram-engine.js.
    Design grid 1000 × 560; y >= 46 and y + h <= 548 preserves title band.
    Classic script (no ES modules) — works over file:// and http://.

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SILICONSTACK — Compute, Memory, NVMe & AI Systems Explorer
+   ARCHSTACK — Compute, Memory & NVMe Systems Explorer
    Swiss Technical Drafting Monograph · Alabaster & Ink Design System
    ========================================================================== */
 
@@ -181,32 +181,43 @@ code {
   flex-shrink: 0;
 }
 
-.back-portfolio-link {
+.suite-breadcrumb {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 9px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-subtle);
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.suite-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
   color: var(--ink-secondary);
   font-family: var(--font-body);
   font-size: 11.5px;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
-  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
-.back-portfolio-link:hover {
-  background: var(--ink-primary);
-  border-color: var(--ink-primary);
-  color: #FFFFFF;
+.suite-link:hover {
+  background: var(--bg-tint);
+  color: var(--ink-primary);
 }
 
-.back-arrow {
-  font-size: 12.5px;
+.suite-arrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
   line-height: 1;
+}
+
+.suite-dot {
+  color: var(--ink-faint);
+  font-weight: 600;
+  user-select: none;
 }
 
 .header-sep {
@@ -2076,7 +2087,7 @@ code {
   backdrop-filter: blur(4px);
 }
 
-/* Architectural Blueprint Header Card for Diagram-Only L4/L5 Plates */
+/* Architectural Blueprint Header Card for Diagram-Only L4 Plates */
 .summary-thumb.is-diagram-card {
   background:
     linear-gradient(135deg, color-mix(in srgb, var(--card-accent, #DC2626) 9%, #FFFFFF) 0%, #F8FAFC 62%, color-mix(in srgb, var(--card-accent, #DC2626) 5%, #EFF3F8) 100%);
@@ -2596,6 +2607,13 @@ code {
   color: var(--ink-primary);
 }
 
+.footer-suite-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
 .footer-back-link {
   font-weight: 600;
   color: var(--ink-secondary);
@@ -2642,13 +2660,13 @@ code {
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 
-@media (max-width: 1360px) {
+@media (max-width: 1460px) {
   .brand-subtitle {
     display: none;
   }
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1240px) {
   .header-inner {
     flex-wrap: wrap;
     row-gap: 6px;
@@ -2660,7 +2678,9 @@ code {
     padding-top: 4px;
     border-top: 1px solid var(--border-subtle);
   }
+}
 
+@media (max-width: 1120px) {
   .submodules-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2732,8 +2752,13 @@ code {
     display: none;
   }
 
-  .back-portfolio-link {
-    padding: 3px 7px;
+  .suite-breadcrumb .suite-link:not(:first-child),
+  .suite-dot {
+    display: none;
+  }
+
+  .suite-link {
+    padding: 3px 6px;
     font-size: 11px;
   }
 

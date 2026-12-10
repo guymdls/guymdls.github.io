@@ -10,14 +10,16 @@
 
   var VALID_TABS = {
     overview: 'overview',
-    labs: 'labs',
     projects: 'projects',
-    about: 'about',
-    background: 'about'
+    labs: 'projects',
+    profile: 'profile',
+    career: 'profile',
+    about: 'profile',
+    background: 'profile',
+    resume: 'profile'
   };
 
-  var currentTab = 'overview';
-  var currentLabFilter = 'all';
+  var currentProjectFilter = 'all';
 
   function esc(str) {
     return String(str == null ? '' : str)
@@ -36,98 +38,131 @@
     );
   }
 
-  function toneClasses(tone) {
-    if (tone === 'crimson') {
-      return { card: ' is-crimson', btn: 'btn-crimson' };
-    }
-    if (tone === 'emerald') {
-      return { card: ' is-emerald', btn: 'btn-emerald' };
-    }
-    if (tone === 'cobalt') {
-      return { card: '', btn: 'btn-primary' };
-    }
-    return { card: '', btn: 'btn-dark' };
+  function githubIconSvg() {
+    return (
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+      '<path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.37-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>' +
+      '</svg>'
+    );
   }
 
-  function buildPreviewSvg(type) {
-    if (type === 'siliconstack') {
+  function toneCardClass(tone) {
+    if (tone === 'crimson') return ' is-crimson';
+    if (tone === 'emerald') return ' is-emerald';
+    if (tone === 'violet') return ' is-violet';
+    return ' is-cobalt';
+  }
+
+  /**
+   * Four bespoke technical SVG schematics (ArchStack, SpecLab, AIStack, NVMe 3D Lab)
+   */
+  function buildPreviewSvg(type, compact) {
+    var heightAttr = compact ? '96' : '112';
+
+    if (type === 'archstack') {
       return (
-        '<svg viewBox="0 0 220 112" width="100%" height="104" role="img" aria-label="SiliconStack multi-layer architecture schematic">' +
-        '  <rect x="10" y="10" width="200" height="92" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>' +
-        '  <rect x="20" y="20" width="54" height="32" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>' +
-        '  <text x="47" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#2563EB">CPU / GPU</text>' +
-        '  <text x="47" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#475569">HBM · GDS</text>' +
-        '  <rect x="86" y="20" width="48" height="32" rx="4" fill="#F8FAFC" stroke="#64748B" stroke-width="1.2"/>' +
-        '  <text x="110" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#0F172A">PCIe 6/7</text>' +
-        '  <text x="110" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#64748B">CXL · FLIT</text>' +
-        '  <rect x="146" y="20" width="54" height="32" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>' +
-        '  <text x="173" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#DC2626">NVMe-oF</text>' +
-        '  <text x="173" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#475569">SR-IOV·ZNS</text>' +
-        '  <line x1="74" y1="36" x2="86" y2="36" stroke="#2563EB" stroke-width="1.4"/>' +
-        '  <line x1="134" y1="36" x2="146" y2="36" stroke="#DC2626" stroke-width="1.4"/>' +
-        '  <rect x="20" y="64" width="180" height="26" rx="4" fill="#0F172A"/>' +
-        '  <text x="30" y="80" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="600" fill="#93C5FD">SILICON</text>' +
-        '  <text x="77" y="80" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#94A3B8">→</text>' +
-        '  <text x="88" y="80" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="600" fill="#FFFFFF">KERNEL</text>' +
-        '  <text x="131" y="80" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#94A3B8">→</text>' +
-        '  <text x="142" y="80" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="600" fill="#FCA5A5">AI STACK</text>' +
-        '  <line x1="47" y1="52" x2="47" y2="64" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="2 2"/>' +
-        '  <line x1="110" y1="52" x2="110" y2="64" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="2 2"/>' +
-        '  <line x1="173" y1="52" x2="173" y2="64" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="2 2"/>' +
+        '<svg viewBox="0 0 240 112" width="100%" height="' + heightAttr + '" role="img" aria-label="ArchStack L1 to L4 computer architecture and NVMe topology schematic">' +
+        '  <rect x="8" y="8" width="224" height="96" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>' +
+        '  <rect x="18" y="18" width="60" height="34" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>' +
+        '  <text x="48" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#2563EB">L1 · CORE</text>' +
+        '  <text x="48" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#475569">CPU · HBM</text>' +
+        '  <rect x="90" y="18" width="60" height="34" rx="4" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>' +
+        '  <text x="120" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#0F172A">L2 · BUS</text>' +
+        '  <text x="120" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#64748B">PCIe 6 · CXL</text>' +
+        '  <rect x="162" y="18" width="60" height="34" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>' +
+        '  <text x="192" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#DC2626">L4 · NVMe</text>' +
+        '  <text x="192" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#475569">SR-IOV · ZNS</text>' +
+        '  <line x1="78" y1="35" x2="90" y2="35" stroke="#2563EB" stroke-width="1.5"/>' +
+        '  <line x1="150" y1="35" x2="162" y2="35" stroke="#DC2626" stroke-width="1.5"/>' +
+        '  <line x1="48" y1="52" x2="48" y2="66" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="2 2"/>' +
+        '  <line x1="120" y1="52" x2="120" y2="66" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="2 2"/>' +
+        '  <line x1="192" y1="52" x2="192" y2="66" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="2 2"/>' +
+        '  <rect x="18" y="66" width="204" height="26" rx="4" fill="#0F172A"/>' +
+        '  <text x="120" y="82" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="600" fill="#E2E8F0">23 PLATES · L1 COMPUTE → L3 OS → L4 NVMe</text>' +
         '</svg>'
       );
     }
 
-    if (type === 'siliconspec') {
+    if (type === 'speclab') {
       return (
-        '<svg viewBox="0 0 220 112" width="100%" height="104" role="img" aria-label="SiliconSpec dual specification 3D isometric explorer for NVMe Rev 2.4 and OCP HBF v0.7.0">' +
-        '  <rect x="10" y="10" width="200" height="92" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>' +
-        '  <!-- Left Spec Track: NVMe Rev. 2.4 -->' +
-        '  <rect x="18" y="18" width="88" height="58" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>' +
-        '  <text x="62" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#059669">NVMe REV. 2.4</text>' +
-        '  <polygon points="62,36 86,44 62,52 38,44" fill="#059669" opacity="0.9"/>' +
-        '  <polygon points="38,44 62,52 62,59 38,51" fill="#047857"/>' +
-        '  <polygon points="86,44 62,52 62,59 86,51" fill="#065F46"/>' +
-        '  <text x="62" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#334155">SQ/CQ · MMIO · CMD</text>' +
-        '  <!-- Center Partition -->' +
-        '  <line x1="110" y1="18" x2="110" y2="76" stroke="#CBD5E1" stroke-width="1.1" stroke-dasharray="2 2"/>' +
-        '  <!-- Right Spec Track: OCP HBF v0.7.0 -->' +
-        '  <rect x="114" y="18" width="88" height="58" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>' +
-        '  <text x="158" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#2563EB">OCP HBF v0.7.0</text>' +
-        '  <polygon points="158,36 182,44 158,52 134,44" fill="#2563EB" opacity="0.92"/>' +
-        '  <polygon points="134,44 158,52 158,59 134,51" fill="#1D4ED8"/>' +
-        '  <polygon points="182,44 158,52 158,59 182,51" fill="#1E40AF"/>' +
-        '  <text x="158" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#334155">3D DIE · CHANNELS</text>' +
-        '  <!-- Bottom Register / Spec Strip -->' +
-        '  <rect x="18" y="82" width="184" height="14" rx="3" fill="#0F172A"/>' +
-        '  <text x="110" y="91.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="600" fill="#A7F3D0">16 3D ISOMETRIC MODELS · BINARY &amp; MMIO</text>' +
+        '<svg viewBox="0 0 240 112" width="100%" height="' + heightAttr + '" role="img" aria-label="SpecLab dual industry specification explorer for NVMe Rev 2.4 and OCP HBF v0.7.0">' +
+        '  <rect x="8" y="8" width="224" height="96" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>' +
+        '  <rect x="18" y="16" width="96" height="58" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>' +
+        '  <text x="66" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#059669">NVMe REV. 2.4</text>' +
+        '  <polygon points="66,34 90,42 66,50 42,42" fill="#059669" opacity="0.92"/>' +
+        '  <polygon points="42,42 66,50 66,57 42,49" fill="#047857"/>' +
+        '  <polygon points="90,42 66,50 66,57 90,49" fill="#065F46"/>' +
+        '  <text x="66" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#334155">SQ/CQ · CMD · MMIO</text>' +
+        '  <line x1="120" y1="16" x2="120" y2="74" stroke="#CBD5E1" stroke-width="1.1" stroke-dasharray="2 2"/>' +
+        '  <rect x="126" y="16" width="96" height="58" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>' +
+        '  <text x="174" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#2563EB">OCP HBF v0.7.0</text>' +
+        '  <polygon points="174,34 198,42 174,50 150,42" fill="#2563EB" opacity="0.92"/>' +
+        '  <polygon points="150,42 174,50 174,57 150,49" fill="#1D4ED8"/>' +
+        '  <polygon points="198,42 174,50 174,57 198,49" fill="#1E40AF"/>' +
+        '  <text x="174" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#334155">3D STACK · CHANNELS</text>' +
+        '  <rect x="18" y="80" width="204" height="16" rx="3" fill="#0F172A"/>' +
+        '  <text x="120" y="90.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="600" fill="#A7F3D0">16 3D CUTAWAY MODELS · SPEC REGISTERS</text>' +
         '</svg>'
       );
     }
 
-    // ssd3d
+    if (type === 'aistack') {
+      return (
+        '<svg viewBox="0 0 240 112" width="100%" height="' + heightAttr + '" role="img" aria-label="AIStack AI workload architecture and storage data-path schematic">' +
+        '  <rect x="8" y="8" width="224" height="96" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>' +
+        '  <!-- Top Pipeline: Training / Inference / Retrieval -->' +
+        '  <rect x="18" y="16" width="60" height="32" rx="4" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>' +
+        '  <text x="48" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#6D28D9">PRE-TRAIN</text>' +
+        '  <text x="48" y="41" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.2" fill="#475569">CKPT · INGEST</text>' +
+        '  <rect x="90" y="16" width="60" height="32" rx="4" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.4"/>' +
+        '  <text x="120" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#5B21B6">LLM DECODE</text>' +
+        '  <text x="120" y="41" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.2" fill="#475569">KV-CACHE</text>' +
+        '  <rect x="162" y="16" width="60" height="32" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>' +
+        '  <text x="192" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#2563EB">RAG / VEC</text>' +
+        '  <text x="192" y="41" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.2" fill="#475569">DiskANN</text>' +
+        '  <line x1="78" y1="32" x2="90" y2="32" stroke="#7C3AED" stroke-width="1.4"/>' +
+        '  <line x1="150" y1="32" x2="162" y2="32" stroke="#2563EB" stroke-width="1.4"/>' +
+        '  <!-- Middle SFT/RLHF & Tiering Bus -->' +
+        '  <rect x="18" y="55" width="96" height="17" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>' +
+        '  <text x="66" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="600" fill="#334155">SFT · LoRA · RLHF</text>' +
+        '  <rect x="126" y="55" width="96" height="17" rx="3" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>' +
+        '  <text x="174" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="600" fill="#B91C1C">HBM ↔ NVMe TIER</text>' +
+        '  <line x1="66" y1="48" x2="66" y2="55" stroke="#94A3B8" stroke-width="1"/>' +
+        '  <line x1="174" y1="48" x2="174" y2="55" stroke="#94A3B8" stroke-width="1"/>' +
+        '  <!-- Bottom Label Strip -->' +
+        '  <rect x="18" y="79" width="204" height="17" rx="3" fill="#0F172A"/>' +
+        '  <text x="120" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="600" fill="#DDD6FE">6 STANDALONE AI WORKLOAD DATA-PATH PLATES</text>' +
+        '</svg>'
+      );
+    }
+
+    // nvme3d — Dual-Layout (Device Cutaway + System Host & NVMe-MI OOB)
     return (
-      '<svg viewBox="0 0 220 112" width="100%" height="104" role="img" aria-label="Isometric 3D NVMe enterprise SSD exploded assembly">' +
-      '  <!-- Top Chassis Lid (Exploded) -->' +
-      '  <polygon points="110,8 194,31 110,54 26,31" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3 2"/>' +
-      '  <!-- Main Enterprise PCB Layer -->' +
-      '  <polygon points="110,40 198,64 110,88 22,64" fill="#0F172A" stroke="#334155" stroke-width="1.3"/>' +
-      '  <polygon points="22,64 110,88 110,94 22,70" fill="#1E293B"/>' +
-      '  <polygon points="198,64 110,88 110,94 198,70" fill="#334155"/>' +
-      '  <!-- NVMe Controller Die (Crimson Thermal Accent) -->' +
-      '  <polygon points="74,54 98,60.5 74,67 50,60.5" fill="#DC2626" stroke="#FCA5A5" stroke-width="1"/>' +
-      '  <!-- DRAM Cache -->' +
-      '  <polygon points="103,46 120,50.8 103,55.5 86,50.8" fill="#2563EB" stroke="#93C5FD" stroke-width="0.9"/>' +
-      '  <!-- 3D NAND Packages -->' +
-      '  <polygon points="134,54 158,60.5 134,67 110,60.5" fill="#334155" stroke="#94A3B8" stroke-width="1"/>' +
-      '  <polygon points="114,66 138,72.5 114,79 90,72.5" fill="#334155" stroke="#94A3B8" stroke-width="1"/>' +
-      '  <!-- PLP Holdup Capacitors -->' +
-      '  <circle cx="164" cy="64" r="4" fill="#059669" stroke="#A7F3D0" stroke-width="1"/>' +
-      '  <circle cx="174" cy="61" r="4" fill="#059669" stroke="#A7F3D0" stroke-width="1"/>' +
-      '  <!-- Exploded Guide Lines -->' +
-      '  <line x1="26" y1="31" x2="26" y2="62" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2 2"/>' +
-      '  <line x1="194" y1="31" x2="194" y2="62" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2 2"/>' +
-      '  <text x="110" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="600" fill="#475569">CTRL · DRAM · 3D NAND · PLP CAPS</text>' +
+      '<svg viewBox="0 0 240 112" width="100%" height="' + heightAttr + '" role="img" aria-label="NVMe 3D Hardware Lab dual layout showing eSSD Device Cutaway and System Host with NVMe-MI OOB">' +
+      '  <rect x="8" y="8" width="224" height="96" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>' +
+      '  <!-- Left Half: Layout 1 Device Cutaway -->' +
+      '  <rect x="16" y="15" width="100" height="60" rx="4" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.1"/>' +
+      '  <text x="66" y="25.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#DC2626">01 · eSSD DEVICE</text>' +
+      '  <polygon points="66,31 104,42 66,53 28,42" fill="#FFFFFF" stroke="#64748B" stroke-width="0.9" stroke-dasharray="2 2"/>' +
+      '  <polygon points="66,44 106,56 66,68 26,56" fill="#0F172A" stroke="#334155" stroke-width="1"/>' +
+      '  <polygon points="50,51 62,54.5 50,58 38,54.5" fill="#DC2626"/>' +
+      '  <polygon points="68,48 80,51.5 68,55 56,51.5" fill="#2563EB"/>' +
+      '  <polygon points="82,53 94,56.5 82,60 70,56.5" fill="#475569"/>' +
+      '  <circle cx="94" cy="54" r="2.6" fill="#059669"/>' +
+      '  <!-- Right Half: Layout 2 System Host & NVMe-MI OOB -->' +
+      '  <rect x="124" y="15" width="100" height="60" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>' +
+      '  <text x="174" y="25.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0F172A">02 · HOST &amp; OOB</text>' +
+      '  <rect x="131" y="32" width="36" height="17" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>' +
+      '  <text x="149" y="42.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.2" font-weight="700" fill="#2563EB">HOST</text>' +
+      '  <rect x="181" y="32" width="36" height="17" rx="3" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>' +
+      '  <text x="199" y="42.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.2" font-weight="700" fill="#DC2626">eSSD</text>' +
+      '  <line x1="167" y1="40.5" x2="181" y2="40.5" stroke="#0F172A" stroke-width="1.3"/>' +
+      '  <rect x="145" y="55" width="58" height="14" rx="3" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>' +
+      '  <text x="174" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" font-weight="700" fill="#059669">NVMe-MI OOB</text>' +
+      '  <line x1="199" y1="49" x2="199" y2="55" stroke="#059669" stroke-width="1.1" stroke-dasharray="2 1"/>' +
+      '  <!-- Bottom Strip -->' +
+      '  <rect x="16" y="80" width="208" height="16" rx="3" fill="#0F172A"/>' +
+      '  <text x="120" y="90.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="600" fill="#FCA5A5">DUAL 3D WEBGL · DEVICE + SYSTEM HOST</text>' +
       '</svg>'
     );
   }
@@ -172,68 +207,93 @@
     }
   }
 
-  function renderDomainStrip() {
-    var container = doc.getElementById('domain-strip');
-    if (!container) return;
-
-    container.innerHTML = PROFILE.domains
-      .map(function (item) {
-        var crimsonClass = item.accent === 'crimson' ? ' is-crimson' : '';
+  function renderPrimaryActionButtons(links, isOverview) {
+    return (links || [])
+      .map(function (lnk) {
+        var targetAttrs = lnk.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+        var label = isOverview && lnk.overviewLabel ? lnk.overviewLabel : lnk.label;
         return (
-          '<article class="domain-card">' +
-          '  <div class="domain-top">' +
-          '    <span class="domain-index' + crimsonClass + '">' + esc(item.index) + '</span>' +
-          '    <span class="domain-label">' + esc(item.label) + '</span>' +
-          '  </div>' +
-          '  <h3 class="domain-title">' + esc(item.title) + '</h3>' +
-          '  <p class="domain-summary">' + esc(item.summary) + '</p>' +
-          '</article>'
+          '<a href="' + esc(lnk.href) + '" class="btn ' + esc(lnk.style || 'btn-primary') + ' btn-sm"' + targetAttrs + '>' +
+          '  <span>' + esc(label) + '</span>' + arrowUpRightSvg() +
+          '</a>'
         );
       })
       .join('');
   }
 
-  function renderFeaturedLabs() {
-    var container = doc.getElementById('featured-labs-grid');
+  /**
+   * TAB 1: Compact 3-Company Career Strip (SanDisk · Celeno/Renesas · Intel)
+   */
+  function renderCareerStrip() {
+    var container = doc.getElementById('career-strip');
     if (!container) return;
 
-    var featured = PROFILE.features
-      .filter(function (f) { return f.featured; })
+    container.innerHTML = PROFILE.experience
+      .map(function (role, idx) {
+        var idxLabel = '0' + String(idx + 1);
+        var periodRight = role.isCurrent
+          ? '<span class="career-current-pill"><span class="live-dot" aria-hidden="true"></span>' + esc(role.period) + '</span>'
+          : '<span class="career-period-tag">' + esc(role.period) + '</span>';
+
+        return (
+          '<button type="button" class="career-card' + (role.isCurrent ? ' is-current' : '') + '" data-tab-link="profile" aria-label="View ' + esc(role.company) + ' experience in Profile and Career">' +
+          '  <div class="career-card-top">' +
+          '    <span class="career-company-row">' +
+          '      <span class="career-index' + (role.accent === 'crimson' ? ' is-crimson' : '') + '">' + idxLabel + '</span>' +
+          '      <span class="career-company">' + esc(role.shortCompany) + '</span>' +
+          '    </span>' +
+               periodRight +
+          '  </div>' +
+          '  <div class="career-role">' + esc(role.shortRole) + '</div>' +
+          '  <div class="career-meta-line">' + esc(role.employmentType) + ' · ' + esc(role.location) + '</div>' +
+          '  <p class="career-note">' + esc(role.overviewNote) + '</p>' +
+          '</button>'
+        );
+      })
+      .join('');
+  }
+
+  /**
+   * TAB 1: Balanced 2x2 4-Module Engineering Suite Grid
+   */
+  function renderOverviewSuite() {
+    var container = doc.getElementById('overview-suite-grid');
+    if (!container) return;
+
+    var items = PROFILE.projects
+      .filter(function (p) { return p.featured; })
       .sort(function (a, b) { return (a.featuredRank || 99) - (b.featuredRank || 99); });
 
-    container.innerHTML = featured
-      .map(function (app) {
-        var tone = toneClasses(app.badgeTone);
-        var targetAttrs = app.external ? ' target="_blank" rel="noopener noreferrer"' : '';
-        var chipsHtml = (app.tags || [])
+    container.innerHTML = items
+      .map(function (proj) {
+        var chipsHtml = (proj.tags || [])
           .slice(0, 3)
           .map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; })
           .join('');
 
         return (
-          '<article class="feature-card' + tone.card + '">' +
-          '  <div class="feature-preview feature-preview-top">' +
-          '    <span class="preview-stat-tag">' + esc(app.statTag) + '</span>' +
-               buildPreviewSvg(app.previewType) +
+          '<article class="suite-card' + toneCardClass(proj.badgeTone) + '">' +
+          '  <div class="suite-preview">' +
+          '    <span class="preview-stat-tag">' + esc(proj.statTag) + '</span>' +
+               buildPreviewSvg(proj.previewType, true) +
           '  </div>' +
-          '  <div class="feature-body">' +
+          '  <div class="suite-body">' +
           '    <div>' +
           '      <div class="feature-meta-row">' +
-          '        <span class="badge badge-' + esc(app.badgeTone) + '">' +
-          '          <span class="live-dot" aria-hidden="true"></span>' + esc(app.badge) +
+          '        <span class="badge badge-' + esc(proj.badgeTone) + '">' +
+          '          <span class="live-dot" aria-hidden="true"></span>' + esc(proj.badge) +
           '        </span>' +
           '      </div>' +
-          '      <h3 class="feature-title">' + esc(app.title) + '</h3>' +
-          '      <p class="feature-desc">' + esc(app.description) + '</p>' +
+          '      <h3 class="suite-title">' + esc(proj.title) + '</h3>' +
+          '      <p class="suite-desc">' + esc(proj.overviewSummary) + '</p>' +
           '    </div>' +
-          '    <div>' +
-          '      <div class="chip-row" style="margin-bottom: 9px;">' + chipsHtml + '</div>' +
+          '    <div class="suite-footer">' +
+          '      <div class="chip-row">' + chipsHtml + '</div>' +
           '      <div class="feature-actions">' +
-          '        <a href="' + esc(app.href) + '" class="btn ' + tone.btn + ' btn-sm"' + targetAttrs + '>' +
-          '          <span>' + esc(app.ctaLabel) + '</span>' + arrowUpRightSvg() +
-          '        </a>' +
-          (app.repoUrl
-            ? '<a href="' + esc(app.repoUrl) + '" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">Repo</a>'
+                   renderPrimaryActionButtons(proj.primaryLinks, true) +
+          (proj.repoUrl
+            ? '<a href="' + esc(proj.repoUrl) + '" class="btn btn-secondary btn-sm btn-repo-compact" target="_blank" rel="noopener noreferrer">' +
+              githubIconSvg() + '<span>Repo</span></a>'
             : '') +
           '      </div>' +
           '    </div>' +
@@ -244,49 +304,53 @@
       .join('');
   }
 
-  function renderLabsGrid(filter) {
-    var container = doc.getElementById('labs-grid');
+  /**
+   * TAB 2: Unified Projects & Labs Showcase (Zero Duplication)
+   */
+  function renderUnifiedProjects(filter) {
+    var container = doc.getElementById('unified-projects-grid');
     if (!container) return;
 
-    var items = PROFILE.features.filter(function (app) {
+    var items = PROFILE.projects.filter(function (proj) {
       if (filter === 'all') return true;
-      return app.categories && app.categories.indexOf(filter) !== -1;
+      return proj.categories && proj.categories.indexOf(filter) !== -1;
     });
 
-    var cardsHtml = items
-      .map(function (app) {
-        var tone = toneClasses(app.badgeTone);
-        var targetAttrs = app.external ? ' target="_blank" rel="noopener noreferrer"' : '';
-        var highlightsHtml = (app.highlights || [])
+    container.innerHTML = items
+      .map(function (proj) {
+        var highlightsHtml = (proj.highlights || [])
           .map(function (h) { return '<li>' + esc(h) + '</li>'; })
           .join('');
-        var tagsHtml = (app.tags || [])
+        var tagsHtml = (proj.tags || [])
           .map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; })
           .join('');
 
         return (
-          '<article class="feature-card lab-card-vertical' + tone.card + '">' +
-          '  <div class="feature-preview feature-preview-top">' +
-          '    <span class="preview-stat-tag">' + esc(app.statTag) + '</span>' +
-               buildPreviewSvg(app.previewType) +
+          '<article class="project-card' + toneCardClass(proj.badgeTone) + '">' +
+          '  <div class="project-preview-banner">' +
+          '    <span class="preview-stat-tag">' + esc(proj.statTag) + '</span>' +
+               buildPreviewSvg(proj.previewType, false) +
           '  </div>' +
-          '  <div class="feature-body">' +
-          '    <div>' +
+          '  <div class="project-body">' +
+          '    <div class="project-body-top">' +
           '      <div class="feature-meta-row">' +
-          '        <span class="badge badge-' + esc(app.badgeTone) + '">' + esc(app.badge) + '</span>' +
+          '        <span class="badge badge-' + esc(proj.badgeTone) + '">' +
+          '          <span class="live-dot" aria-hidden="true"></span>' + esc(proj.badge) +
+          '        </span>' +
+          '        <span class="badge badge-slate">' + esc(proj.categoryLabel) + '</span>' +
           '      </div>' +
-          '      <h3 class="feature-title">' + esc(app.title) + '</h3>' +
-          '      <p class="feature-subtitle">' + esc(app.subtitle) + '</p>' +
-          '      <ul class="highlights-list" style="margin-bottom:8px;">' + highlightsHtml + '</ul>' +
+          '      <h3 class="project-title">' + esc(proj.title) + '</h3>' +
+          '      <p class="project-subtitle">' + esc(proj.subtitle) + '</p>' +
+          '      <p class="project-desc">' + esc(proj.description) + '</p>' +
+          '      <ul class="highlights-list">' + highlightsHtml + '</ul>' +
           '    </div>' +
-          '    <div>' +
-          '      <div class="chip-row" style="margin-bottom:9px;">' + tagsHtml + '</div>' +
-          '      <div class="feature-actions">' +
-          '        <a href="' + esc(app.href) + '" class="btn ' + tone.btn + ' btn-sm"' + targetAttrs + '>' +
-          '          <span>' + esc(app.ctaLabel) + '</span>' + arrowUpRightSvg() +
-          '        </a>' +
-          (app.repoUrl && app.repoUrl !== app.href
-            ? '<a href="' + esc(app.repoUrl) + '" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">Source ↗</a>'
+          '    <div class="project-body-bottom">' +
+          '      <div class="chip-row">' + tagsHtml + '</div>' +
+          '      <div class="project-actions-row">' +
+                   renderPrimaryActionButtons(proj.primaryLinks, false) +
+          (proj.repoUrl
+            ? '<a href="' + esc(proj.repoUrl) + '" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">' +
+              githubIconSvg() + '<span>GitHub Repo</span>' + arrowUpRightSvg() + '</a>'
             : '') +
           '      </div>' +
           '    </div>' +
@@ -295,140 +359,123 @@
         );
       })
       .join('');
-
-    var pluginSlotHtml =
-      '<article class="plugin-slot-card">' +
-      '  <div>' +
-      '    <span class="badge badge-slate">Extensible Platform · More Labs Coming</span>' +
-      '    <h3 class="plugin-slot-title">Zero-Build Modular App Registry</h3>' +
-      '    <p class="plugin-slot-desc">' +
-      '      This platform is engineered so new simulators, hardware visualizers, and specification explorers plug in without touching layout code. ' +
-      '      Drop any static tool under <code class="mono">./&lt;lab-slug&gt;/index.html</code> (or link a GitHub Pages app) and register one descriptor object inside <code class="mono">js/profile-data.js</code>.' +
-      '    </p>' +
-      '    <div class="chip-row">' +
-      '      <span class="chip">Static HTML/CSS/JS</span>' +
-      '      <span class="chip">file:// &amp; GitHub Pages Ready</span>' +
-      '      <span class="chip">Single-Array Registry</span>' +
-      '    </div>' +
-      '  </div>' +
-      '  <pre class="code-blueprint" aria-label="Example plugin registration object in js/profile-data.js"><code><span class="code-comment">// js/profile-data.js → window.GUY_PROFILE.features.push(...)</span>\n' +
-      esc(PROFILE.pluginSchemaExample) +
-      '</code></pre>' +
-      '</article>';
-
-    container.innerHTML = cardsHtml + pluginSlotHtml;
   }
 
-  function renderProjectsGrid() {
-    var container = doc.getElementById('projects-grid');
-    if (!container) return;
-
-    container.innerHTML = PROFILE.repositories
-      .map(function (repo) {
-        var highlightsHtml = repo.highlights
-          .map(function (h) { return '<li>' + esc(h) + '</li>'; })
-          .join('');
-        var stackHtml = repo.stack
-          .map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; })
-          .join('');
-        var liveTarget = repo.liveExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
-        var liveBtnClass = repo.category === 'specs' ? 'btn-emerald' : 'btn-primary';
-
-        return (
-          '<article class="repo-card">' +
-          '  <div>' +
-          '    <div class="repo-header">' +
-          '      <span class="repo-lang">' +
-          '        <span class="lang-dot" style="background:' + esc(repo.langColor) + ';"></span>' +
-                   esc(repo.language) +
-          '      </span>' +
-          '      <span class="badge badge-slate">' + esc(repo.status) + '</span>' +
-          '    </div>' +
-          '    <h3 class="repo-name">' + esc(repo.displayTitle) + '</h3>' +
-          '    <p class="repo-desc">' + esc(repo.description) + '</p>' +
-          '    <ul class="highlights-list">' + highlightsHtml + '</ul>' +
-          '  </div>' +
-          '  <div>' +
-          '    <div class="chip-row" style="margin-bottom:12px;">' + stackHtml + '</div>' +
-          '    <div class="repo-footer">' +
-          '      <div class="feature-actions" style="padding-top:0;">' +
-          (repo.liveUrl
-            ? '<a href="' + esc(repo.liveUrl) + '" class="btn ' + liveBtnClass + ' btn-sm"' + liveTarget + '>' +
-              '  <span>' + esc(repo.liveLabel || 'Live Demo') + '</span>' + arrowUpRightSvg() +
-              '</a>'
-            : '') +
-          '        <a href="' + esc(repo.repoUrl) + '" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">' +
-          '          <span>GitHub Repo</span>' + arrowUpRightSvg() +
-          '        </a>' +
-          '      </div>' +
-          '      <span class="mono" style="font-size:11px;color:#64748B;">guymdls/' + esc(repo.name) + '</span>' +
-          '    </div>' +
-          '  </div>' +
-          '</article>'
-        );
-      })
-      .join('');
-  }
-
-  function renderAboutSection() {
-    var philosophyEl = doc.getElementById('about-philosophy');
-    if (philosophyEl) {
-      philosophyEl.innerHTML =
-        '<p>' + esc(PROFILE.meta.intro) + '</p>' +
-        PROFILE.meta.philosophy
-          .map(function (p) { return '<p>' + esc(p) + '</p>'; })
-          .join('');
+  /**
+   * TAB 3: Faithful LinkedIn-Style Profile & Career View
+   */
+  function renderProfileSection() {
+    // About / Summary
+    var aboutEl = doc.getElementById('profile-about-summary');
+    if (aboutEl && PROFILE.meta && PROFILE.meta.aboutParagraphs) {
+      aboutEl.innerHTML = PROFILE.meta.aboutParagraphs
+        .map(function (p) { return '<p>' + esc(p) + '</p>'; })
+        .join('');
     }
 
-    var timelineEl = doc.getElementById('background-timeline');
-    if (timelineEl) {
-      timelineEl.innerHTML = PROFILE.experience
+    // Experience Timeline
+    var expEl = doc.getElementById('experience-timeline');
+    if (expEl) {
+      expEl.innerHTML = PROFILE.experience
         .map(function (item) {
-          var bulletsHtml =
-            item.highlights && item.highlights.length
-              ? '<ul class="highlights-list">' +
-                item.highlights.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') +
-                '</ul>'
-              : '';
-
-          var orgLine =
-            item.organization && item.organization !== item.role
-              ? item.organization + (item.location ? ' · ' + item.location : '')
-              : item.location || '';
+          var bulletsHtml = (item.highlights || [])
+            .map(function (h) { return '<li>' + esc(h) + '</li>'; })
+            .join('');
+          var skillChips = (item.skills || [])
+            .map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; })
+            .join('');
 
           return (
-            '<div class="timeline-item" data-type="' + esc(item.type) + '">' +
+            '<div class="timeline-item' + (item.isCurrent ? ' is-current' : '') + '">' +
             '  <div class="timeline-meta">' +
-            '    <span class="timeline-period">' + esc(item.period) + ' · ' + esc(item.type) + '</span>' +
-            '    <span class="badge badge-slate">' + esc(item.sourceTag) + '</span>' +
+            '    <span class="timeline-period">' + esc(item.period) + ' · ' + esc(item.employmentType) + '</span>' +
+            (item.isCurrent
+              ? '<span class="badge badge-crimson"><span class="live-dot" aria-hidden="true"></span>Current Role</span>'
+              : '<span class="badge badge-slate">' + esc(item.location) + '</span>') +
             '  </div>' +
             '  <h4 class="timeline-role">' + esc(item.role) + '</h4>' +
-            (orgLine ? '<p class="timeline-org">' + esc(orgLine) + '</p>' : '') +
-            '  <p class="timeline-summary">' + esc(item.summary) + '</p>' +
-               bulletsHtml +
+            '  <p class="timeline-org"><strong>' + esc(item.company) + '</strong> · ' + esc(item.location) + '</p>' +
+            '  <ul class="highlights-list">' + bulletsHtml + '</ul>' +
+            (skillChips ? '<div class="chip-row timeline-chips">' + skillChips + '</div>' : '') +
             '</div>'
           );
         })
         .join('');
     }
 
-    var stackEl = doc.getElementById('stack-matrix');
-    if (stackEl) {
-      stackEl.innerHTML = PROFILE.stackMatrix
-        .map(function (group) {
-          var isCrimson = group.accent === 'crimson';
-          var chips = group.items
-            .map(function (skill) { return '<span class="stack-chip">' + esc(skill) + '</span>'; })
-            .join('');
+    // Education
+    var eduEl = doc.getElementById('education-list');
+    if (eduEl) {
+      eduEl.innerHTML = PROFILE.education
+        .map(function (edu) {
           return (
-            '<section class="stack-card' + (isCrimson ? ' is-crimson' : '') + '">' +
-            '  <div class="stack-card-top">' +
-            '    <span class="stack-code">' + esc(group.code) + '</span>' +
-            '    <span class="mono" style="font-size:10.5px;color:#64748B;">' + group.items.length + ' areas</span>' +
+            '<div class="edu-card">' +
+            '  <div class="edu-top">' +
+            '    <h4 class="edu-institution">' + esc(edu.institution) + '</h4>' +
+            '    <span class="badge badge-slate">' + esc(edu.period) + '</span>' +
             '  </div>' +
-            '  <h4 class="stack-title">' + esc(group.title) + '</h4>' +
-            '  <div class="stack-chips">' + chips + '</div>' +
-            '</section>'
+            '  <p class="edu-degree">' + esc(edu.degree) + '</p>' +
+            (edu.details ? '<p class="edu-details">' + esc(edu.details) + '</p>' : '') +
+            '</div>'
+          );
+        })
+        .join('');
+    }
+
+    // Exact 10 LinkedIn Skills
+    var skillsEl = doc.getElementById('linkedin-skills-list');
+    if (skillsEl) {
+      skillsEl.innerHTML = PROFILE.skills
+        .map(function (skill, idx) {
+          var isPrimary = idx < 2;
+          return '<span class="skill-pill' + (isPrimary ? ' is-primary' : '') + '">' + esc(skill) + '</span>';
+        })
+        .join('');
+    }
+
+    // Compact Technical Stack Groups
+    var stackEl = doc.getElementById('stack-groups-grid');
+    if (stackEl && PROFILE.stackGroups) {
+      stackEl.innerHTML = PROFILE.stackGroups
+        .map(function (grp) {
+          return (
+            '<div class="stack-mini-card is-' + esc(grp.accent) + '">' +
+            '  <span class="stack-mini-label">' + esc(grp.label) + '</span>' +
+            '  <span class="stack-mini-items">' + esc(grp.items.join(' · ')) + '</span>' +
+            '</div>'
+          );
+        })
+        .join('');
+    }
+
+    // Licenses & Certifications (4 deduplicated)
+    var certsEl = doc.getElementById('certifications-list');
+    if (certsEl) {
+      certsEl.innerHTML = PROFILE.certifications
+        .map(function (cert) {
+          return (
+            '<div class="cert-item">' +
+            '  <div class="cert-main">' +
+            '    <h4 class="cert-title">' + esc(cert.title) + '</h4>' +
+            '    <div class="cert-meta">' + esc(cert.issuer) + ' · Issued ' + esc(cert.issued) + '</div>' +
+            '  </div>' +
+            '  <span class="cert-id mono">ID ' + esc(cert.credentialId) + '</span>' +
+            '</div>'
+          );
+        })
+        .join('');
+    }
+
+    // Languages
+    var langEl = doc.getElementById('languages-list');
+    if (langEl) {
+      langEl.innerHTML = PROFILE.languages
+        .map(function (lang) {
+          return (
+            '<div class="language-item">' +
+            '  <span class="language-name">' + esc(lang.name) + '</span>' +
+            '  <span class="language-level">' + esc(lang.proficiency) + '</span>' +
+            '</div>'
           );
         })
         .join('');
@@ -436,15 +483,12 @@
   }
 
   function updateNavCounts() {
-    var labsCount = doc.getElementById('nav-count-labs');
     var projectsCount = doc.getElementById('nav-count-projects');
-    if (labsCount) labsCount.textContent = String(PROFILE.features.length);
-    if (projectsCount) projectsCount.textContent = String(PROFILE.repositories.length);
+    if (projectsCount) projectsCount.textContent = String(PROFILE.projects.length);
   }
 
   function activateTab(tabId, updateHash) {
     var resolved = VALID_TABS[tabId] || 'overview';
-    currentTab = resolved;
 
     var tabButtons = doc.querySelectorAll('.nav-tab');
     var tabPanels = doc.querySelectorAll('.tab-panel');
@@ -505,13 +549,12 @@
       });
     }
 
-    var tabLinks = doc.querySelectorAll('[data-tab-link]');
-    for (var k = 0; k < tabLinks.length; k++) {
-      tabLinks[k].addEventListener('click', function (ev) {
-        ev.preventDefault();
-        activateTab(this.getAttribute('data-tab-link'), true);
-      });
-    }
+    doc.addEventListener('click', function (ev) {
+      var linkEl = ev.target.closest('[data-tab-link]');
+      if (!linkEl) return;
+      ev.preventDefault();
+      activateTab(linkEl.getAttribute('data-tab-link'), true);
+    });
 
     function applyHash() {
       var raw = (global.location.hash || '').replace(/^#/, '').toLowerCase();
@@ -522,22 +565,22 @@
     applyHash();
   }
 
-  function initLabFilters() {
-    var filterBar = doc.getElementById('labs-filter-bar');
+  function initProjectFilters() {
+    var filterBar = doc.getElementById('projects-filter-bar');
     if (!filterBar) return;
 
     filterBar.addEventListener('click', function (ev) {
       var btn = ev.target.closest('.filter-pill');
       if (!btn) return;
       var nextFilter = btn.getAttribute('data-filter') || 'all';
-      currentLabFilter = nextFilter;
+      currentProjectFilter = nextFilter;
 
       var pills = filterBar.querySelectorAll('.filter-pill');
       for (var i = 0; i < pills.length; i++) {
         pills[i].classList.toggle('is-active', pills[i] === btn);
       }
 
-      renderLabsGrid(currentLabFilter);
+      renderUnifiedProjects(currentProjectFilter);
     });
   }
 
@@ -583,13 +626,12 @@
   function init() {
     initAvatars();
     updateNavCounts();
-    renderDomainStrip();
-    renderFeaturedLabs();
-    renderLabsGrid(currentLabFilter);
-    renderProjectsGrid();
-    renderAboutSection();
+    renderCareerStrip();
+    renderOverviewSuite();
+    renderUnifiedProjects(currentProjectFilter);
+    renderProfileSection();
     initHeroSchematic();
-    initLabFilters();
+    initProjectFilters();
     initTabsAndRouting();
     if (global.requestAnimationFrame) {
       global.requestAnimationFrame(function () {

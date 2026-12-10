@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVMe System 3D · Host ↔ eSSD &amp; NVMe-MI Out-of-Band | Guy Medalsi</title>
+  <meta name="description" content="Interactive 3D WebGL server platform CAD lab illustrating Host CPU PCIe Root Complex, DDR5 SQ/CQ & DMA buffers, PCIe Gen5/6 Retimer, U.2/EDSFF Backplane, Enterprise NVMe eSSD, OCP DC-SCM 2.0 BMC, and independent NVMe-MI Out-of-Band MCTP over SMBus/I2C/I3C with 3.3Vaux standby." />
+  <link rel="stylesheet" href="css/ssd3d.css" />
+</head>
+<body>
+  <!-- Top Engineering Header Bar -->
+  <header class="cad-header">
+    <div class="header-left">
+      <nav class="nav-links" aria-label="Site navigation">
+        <a class="nav-link" href="../index.html">← Guy Medalsi</a>
+        <a class="nav-link" href="../archstack/index.html">ArchStack</a>
+        <a class="nav-link" href="https://guymdls.github.io/speclab/" target="_blank" rel="noopener">SpecLab ↗</a>
+        <a class="nav-link" href="https://guymdls.github.io/aistack/" target="_blank" rel="noopener">AIStack ↗</a>
+      </nav>
+      <div class="header-divider" aria-hidden="true"></div>
+      <h1 class="sr-only">NVMe System 3D · Host ↔ eSSD &amp; NVMe-MI Out-of-Band</h1>
+      <nav class="layout-switcher" aria-label="3D CAD layout switcher">
+        <a class="layout-tab" href="index.html">
+          <span class="layout-step">1</span>
+          <span>eSSD Device Cutaway</span>
+        </a>
+        <a class="layout-tab layout-tab-system active" href="system.html" aria-current="page">
+          <span class="layout-step">2</span>
+          <span>System Host ↔ eSSD &amp; NVMe-MI</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="camera-presets" role="group" aria-label="System camera presets">
+      <span class="preset-label">View</span>
+      <button type="button" class="cam-btn active" data-cam="iso">Iso System</button>
+      <button type="button" class="cam-btn" data-cam="cpu">CPU &amp; DDR5</button>
+      <button type="button" class="cam-btn" data-cam="pcie">PCIe &amp; eSSD</button>
+      <button type="button" class="cam-btn" data-cam="bmc">BMC &amp; NVMe-MI</button>
+      <button type="button" class="cam-btn" data-cam="power">Power &amp; Sideband</button>
+      <button type="button" class="cam-btn" data-cam="top">Top Board</button>
+    </div>
+  </header>
+
+  <!-- Main 100vh Split CAD Workspace -->
+  <main class="cad-workspace">
+    <!-- Left / Center 3D WebGL Viewport -->
+    <section class="viewport-pane" aria-label="Interactive 3D Server Platform Viewport">
+      <div id="ssd-canvas-container"></div>
+
+      <!-- Subtle Interaction Hint (auto-hides when simulation banner is visible) -->
+      <div id="viewport-hint" class="viewport-hint">
+        Drag to orbit 360° · Scroll to zoom · Right-drag to pan · Click any platform block to inspect
+      </div>
+
+      <!-- Live 1-Line Simulation Status Banner -->
+      <div id="sim-banner" class="sim-banner" role="status" aria-live="polite">
+        <span class="sim-banner-dot" aria-hidden="true"></span>
+        <span id="sim-banner-text"></span>
+      </div>
+
+      <!-- Floating Signal Fabric Color Legend -->
+      <div id="signal-legend" class="signal-legend" aria-label="Platform bus and power plane legend">
+        <div class="signal-legend-title">
+          <span>Platform Signal Planes</span>
+        </div>
+        <div class="signal-legend-row">
+          <span class="signal-swatch pcie" aria-hidden="true"></span>
+          <span>PCIe Gen5/6 x4 &amp; DDR5 Bus</span>
+        </div>
+        <div class="signal-legend-row">
+          <span class="signal-swatch nvmemi" aria-hidden="true"></span>
+          <span>NVMe-MI OOB (MCTP/SMBus)</span>
+        </div>
+        <div class="signal-legend-row">
+          <span class="signal-swatch sideband" aria-hidden="true"></span>
+          <span>Sideband (PERST# · REFCLK)</span>
+        </div>
+        <div class="signal-legend-row">
+          <span class="signal-swatch v12" aria-hidden="true"></span>
+          <span>12V Main Host Power Rail</span>
+        </div>
+        <div class="signal-legend-row">
+          <span class="signal-swatch v33aux" aria-hidden="true"></span>
+          <span>3.3Vaux Standby (Always-On)</span>
+        </div>
+      </div>
+
+      <!-- 3D-to-2D Projected Numbered Hardware Callout Pins -->
+      <div id="callout-layer" class="callout-layer" aria-label="Platform hardware callout pins"></div>
+
+      <!-- Dynamic Mesh Hover Tooltip -->
+      <div id="hover-tooltip" class="hover-tooltip" aria-hidden="true">
+        <span id="hover-tooltip-num" class="hover-tooltip-num"></span>
+        <span id="hover-tooltip-name"></span>
+      </div>
+
+      <!-- Floating Bottom CAD Control Dock -->
+      <div class="cad-dock" role="toolbar" aria-label="3D platform assembly and simulation controls">
+        <div class="dock-group">
+          <label class="dock-label" for="explode-slider">Explode</label>
+          <div class="explode-wrap">
+            <input id="explode-slider" type="range" min="0" max="100" step="1" value="0" aria-label="Exploded assembly percentage" />
+            <span id="explode-val" class="explode-val">0%</span>
+          </div>
+        </div>
+
+        <div class="dock-sep" aria-hidden="true"></div>
+
+        <div class="dock-group">
+          <span class="dock-label">Mode</span>
+          <div class="seg-control" role="group" aria-label="Platform CAD view mode">
+            <button type="button" class="seg-btn active" data-view="standard">Standard</button>
+            <button type="button" class="seg-btn" data-view="xray">X-Ray</button>
+            <button type="button" class="seg-btn" data-view="traces">Signal Traces</button>
+          </div>
+        </div>
+
+        <div class="dock-sep" aria-hidden="true"></div>
+
+        <div class="dock-group">
+          <span class="dock-label">Sim</span>
+          <div class="seg-control" role="group" aria-label="Platform protocol simulation mode">
+            <button type="button" class="seg-btn active" data-sim="inspect">Inspect</button>
+            <button type="button" class="seg-btn" data-sim="inband">In-Band NVMe I/O</button>
+            <button type="button" class="seg-btn" data-sim="nvmemi">OOB NVMe-MI</button>
+            <button type="button" class="seg-btn" data-sim="standby">3.3Vaux Standby</button>
+          </div>
+        </div>
+
+        <div class="dock-sep" aria-hidden="true"></div>
+
+        <div class="dock-group">
+          <button type="button" id="btn-labels" class="dock-toggle active" title="Toggle 3D callout pins">Labels</button>
+          <button type="button" id="btn-rotate" class="dock-toggle" title="Toggle smooth auto-orbit">Rotate</button>
+          <button type="button" id="btn-reset" class="dock-toggle" title="Reset camera & view">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Engineering Inspector Panel -->
+    <aside class="inspector-pane" aria-label="Platform Engineering Inspector">
+      <div class="bom-section">
+        <div class="section-kicker">
+          <span>Server Platform Bill of Materials</span>
+          <span class="bom-count">12 Assemblies</span>
+        </div>
+        <div id="bom-grid" class="bom-grid"></div>
+      </div>
+
+      <div id="inspector-body" class="inspector-body">
+        <div class="part-header">
+          <div class="part-title-row">
+            <span id="part-badge-num" class="part-badge-num">8</span>
+            <h2 id="part-name" class="part-name">NVMe-MI Out-of-Band Bus (MCTP over SMBus / I2C / I3C)</h2>
+          </div>
+          <div class="part-meta-row">
+            <span id="part-category" class="meta-chip">OOB Sideband Fabric</span>
+            <span id="part-interface" class="meta-chip iface">MCTP · SMBus 100k–1MHz · MIPI I3C</span>
+            <span id="part-domain" class="meta-chip domain-oob">NVMe-MI OOB Bus</span>
+          </div>
+        </div>
+
+        <div id="part-specs" class="spec-grid"></div>
+
+        <div class="detail-block">
+          <h3 class="detail-heading">Architectural Role</h3>
+          <p id="part-role" class="role-text"></p>
+        </div>
+
+        <div class="detail-block">
+          <h3 class="detail-heading">Validation &amp; Platform Engineering Notes</h3>
+          <ul id="part-validation" class="val-list"></ul>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Classic Vendor & Application Scripts (Zero External Dependencies) -->
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/vendor/OrbitControls.js"></script>
+  <script src="js/system-components-data.js"></script>
+  <script src="js/system-scene.js"></script>
+</body>
+</html>

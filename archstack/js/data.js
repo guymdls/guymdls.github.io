@@ -1,13 +1,13 @@
 /* ==========================================================================
-   SiliconStack — Compute, Memory, NVMe & AI Systems Explorer (2026)
+   ArchStack — Compute, Memory & NVMe Systems Explorer (2026)
    Classic browser script (no ES module syntax) for zero-build HTTP & file://
    ========================================================================== */
 
 window.ATLAS_DATA = {
   meta: {
-    title: "SiliconStack",
-    subtitle: "Compute, Memory, NVMe & AI Systems Explorer",
-    edition: "29 interactive plates · L1–L5"
+    title: "ArchStack",
+    subtitle: "Compute, Memory & NVMe Systems Explorer",
+    edition: "23 interactive plates · L1–L4"
   },
 
   layers: [
@@ -56,14 +56,14 @@ window.ATLAS_DATA = {
     {
       id: 'all',
       name: 'Full System Overview',
-      description: 'All 5 strata active: Applications → OS Kernel → Firmware/BMC → Interconnects → Silicon Primitives',
+      description: 'All 4 strata active: High-Level Systems → Interconnects & Mgmt → Hardware & OS Internals → NVMe Topologies',
       entities: []
     },
     {
-      id: 'ai-inference',
-      name: 'AI Inference Pipeline',
+      id: 'accelerator-datapath',
+      name: 'Accelerator & Storage Data Path',
       description: 'Model weights stream from NVMe eSSD (ONFI) & 3D HBF over PCIe/CXL/UCIe into GPU Tensor Cores & HBM3E',
-      entities: ['nvme-essd-onfi', 'pcie-fabric', 'hbf-stack', 'cxl-pooling', 'gpu-internals', 'hbm-stack', 'nic-dpu-fabric']
+      entities: ['nvme-essd-onfi', 'nvme-gpudirect-p2p', 'pcie-fabric', 'hbf-stack', 'cxl-pooling', 'gpu-internals', 'hbm-stack', 'nic-dpu-fabric']
     },
     {
       id: 'virtual-memory',
