@@ -153,25 +153,25 @@
       {
         id: 'aistack',
         title: 'AIStack',
-        subtitle: 'AI Workload Architectures & Data Paths · 6 Standalone Plates',
-        badge: 'Live App · AI Data Paths',
+        subtitle: '7-Layer AI Ecosystem, Lifecycle & Workload Data Paths · 12 Plates (6 3D Cutaways + 6 Animated Flows)',
+        badge: 'Live App · 3D & AI Data Paths',
         badgeTone: 'violet',
-        statTag: '6 Standalone Plates',
+        statTag: '12 Plates · 6 3D Models',
         categories: ['architecture-ai'],
         categoryLabel: 'Architecture & AI',
         previewType: 'aistack',
         featured: true,
         featuredRank: 3,
         overviewSummary:
-          '6 standalone interactive plates mapping AI compute-to-storage data paths across Pre-Training, LLM Prefill/Decode & KV-Cache, RAG, Vector DB / DiskANN, and post-training.',
+          '12-plate interactive AI ecosystem explorer combining 6 labeled 3D cutaway models (7-Layer AI Stack, 6-Phase Lifecycle, CUDA/PyTorch, Checkpoints, vLLM & MLPerf) with 6 animated workload data paths.',
         description:
-          'Standalone visual architecture suite mapping end-to-end AI workload data paths across 6 focused interactive plates — from distributed training ingestion and checkpointing to LLM inference KV-cache tiering and DiskANN retrieval.',
+          'Standalone visual AI engineering suite pairing 6 labeled 3D cutaway architecture models (7-Layer AI Stack, 6-Phase Lifecycle, CUDA/PyTorch/Slurm/K8s, PyTorch DCP Checkpoints, vLLM PagedAttention & MLPerf) with 6 interactive animated workload data-path plates.',
         highlights: [
-          'LLM Pre-Training, Ingestion & Checkpointing, and SFT / LoRA / RLHF pipelines',
-          'LLM Prefill / Decode & KV-Cache memory-to-NVMe tiering architecture',
-          'RAG retrieval flows and Vector DB / DiskANN high-IOPS graph traversal paths'
+          '6 labeled 3D cutaway models: 7-Layer AI Stack, 6-Phase Lifecycle, CUDA/PyTorch, Checkpoints, vLLM & MLPerf',
+          '6 animated data-path plates: Pre-Training, LLM Prefill/Decode & KV-Cache, RAG, DiskANN, RLHF & Checkpointing',
+          'Complete mapping of CUDA, PyTorch, Checkpoints, vLLM, Dynamo/llm-d, MCP & MLPerf Storage v3.0'
         ],
-        tags: ['6 AI Plates', 'Prefill / Decode', 'KV-Cache & RAG', 'DiskANN / RLHF'],
+        tags: ['7-Layer AI Stack', '6 3D Models', 'CUDA · PyTorch · vLLM', 'MLPerf'],
         primaryLinks: [
           {
             label: 'Launch AIStack',

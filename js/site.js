@@ -174,7 +174,7 @@
         '  <line x1="174" y1="48" x2="174" y2="55" stroke="#94A3B8" stroke-width="1"/>' +
         '  <!-- Bottom Label Strip -->' +
         '  <rect x="18" y="79" width="204" height="17" rx="3" fill="#0F172A"/>' +
-        '  <text x="120" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="600" fill="#DDD6FE">6 STANDALONE AI WORKLOAD DATA-PATH PLATES</text>' +
+        '  <text x="120" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="600" fill="#DDD6FE">12 PLATES · 6 3D STACK MODELS + 6 AI FLOWS</text>' +
         '</svg>'
       );
     }
