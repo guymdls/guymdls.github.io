@@ -260,6 +260,13 @@
             href: 'https://guymdls.github.io/iopath/',
             external: true,
             style: 'btn-indigo'
+          },
+          {
+            label: 'Dark Silicon 3D Cinema',
+            overviewLabel: '3D Cinema',
+            href: 'https://guymdls.github.io/iopath/cinema.html',
+            external: true,
+            style: 'btn-dark'
           }
         ],
         repoUrl: 'https://github.com/guymdls/iopath'

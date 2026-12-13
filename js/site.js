@@ -424,6 +424,7 @@
       '    <a href="https://guymdls.github.io/iopath/" class="btn btn-indigo btn-sm"' + extAttrs + '>' +
       '      <span>IOPath (10 3D sims)</span>' + arrowUpRightSvg() +
       '    </a>' +
+      '    <a href="https://guymdls.github.io/iopath/cinema.html" class="pillar-pill-link is-indigo"' + extAttrs + '>3D Cinema (Dark Silicon) ↗</a>' +
       '    <a href="./ssd-3d/index.html" class="pillar-pill-link is-crimson">NVMe 3D Lab (2 WebGL) →</a>' +
       '    <a href="./archstack/index.html?track=nvme-storage" class="pillar-pill-link is-indigo">ArchStack NVMe Storage (7) →</a>' +
       '  </div>' +
