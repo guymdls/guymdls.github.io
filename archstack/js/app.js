@@ -16,6 +16,7 @@
      ------------------------------------------------------------------------ */
   const state = {
     browseMode: 'carousel',       // 'carousel' | 'grid'
+    activeTrack: 'all',
     activeLayer: 'all',
     activeField: 'all',
     searchQuery: '',
@@ -36,6 +37,7 @@
   /* Data Indexes */
   let dataStore = null;
   const entityMap = new Map();
+  const trackMap = new Map();
   const layerMap = new Map();
   const reverseConnMap = new Map();
   const searchIndexMap = new Map();
@@ -50,6 +52,8 @@
   let toastTimer = null;
   let lastFocusedElement = null;
   let initialStepPending = null;  // { entityId, step }
+  let lastMountedPrimerTrack = null;
+  let skDrawerHandledEsc = false;
 
   /* DOM Cache */
   const dom = {};
@@ -84,7 +88,8 @@
   }
 
   function formatRichText(value) {
-    return escapeHtml(value).replace(/`([^`]+)`/g, '<code>$1</code>');
+    const html = escapeHtml(value).replace(/`([^`]+)`/g, '<code>$1</code>');
+    return window.SuiteKit ? window.SuiteKit.linkify(html) : html;
   }
 
   function sanitizeColor(color, fallback) {
@@ -133,6 +138,32 @@
     };
     const suffix = map[layer.id] || layer.shortName || layer.name || '';
     return (layer.code ? (layer.code + ' ') : '') + suffix;
+  }
+
+  function getTrackById(trackId) {
+    return trackMap.get(trackId) || null;
+  }
+
+  function getPrimerIdForTrack(trackId) {
+    const track = getTrackById(trackId);
+    if (track && track.primerId) return track.primerId;
+    const fallback = {
+      'all': 'suite-overview',
+      'classic': 'arch-classic',
+      'ai-hw': 'arch-ai-hw',
+      'nvme-storage': 'arch-nvme-storage'
+    };
+    return fallback[trackId] || 'suite-overview';
+  }
+
+  function renderTrackPrimer(force) {
+    if (!dom.skPrimerSlot || !window.SuiteKit || typeof window.SuiteKit.mountPrimer !== 'function') return;
+    if (!force && lastMountedPrimerTrack === state.activeTrack) return;
+    lastMountedPrimerTrack = state.activeTrack;
+    const primerId = getPrimerIdForTrack(state.activeTrack);
+    window.SuiteKit.mountPrimer(dom.skPrimerSlot, primerId, {
+      defaultCollapsed: state.activeTrack === 'all'
+    });
   }
 
   function getFilmstripShortName(entity) {
@@ -279,9 +310,15 @@
      ------------------------------------------------------------------------ */
   function buildDataIndexes() {
     entityMap.clear();
+    trackMap.clear();
     layerMap.clear();
     reverseConnMap.clear();
     searchIndexMap.clear();
+
+    const tracks = Array.isArray(dataStore.tracks) ? dataStore.tracks : [];
+    tracks.forEach(function (track) {
+      if (track && track.id) trackMap.set(track.id, track);
+    });
 
     const layers = Array.isArray(dataStore.layers) ? dataStore.layers : [];
     layers.forEach(function (layer) {
@@ -317,12 +354,16 @@
       }
 
       const layer = layerMap.get(entity.layer);
+      const track = trackMap.get(entity.track);
       const vis = getVisualConfig(entity.id);
       const kindInfo = getKindInfo(vis.kind);
       const chunks = [
         entity.id,
         formatPlateNumber(entity.number),
         '#' + formatPlateNumber(entity.number),
+        entity.track,
+        track ? track.label : '',
+        track ? track.short : '',
         entity.layer,
         layer ? layer.code : '',
         layer ? layer.name : '',
@@ -376,11 +417,13 @@
 
   function getFilteredEntities(options) {
     const opts = options || {};
+    const trackFilter = opts.ignoreTrack ? 'all' : state.activeTrack;
     const layerFilter = opts.ignoreLayer ? 'all' : state.activeLayer;
     const fieldFilter = opts.ignoreField ? 'all' : state.activeField;
     const query = opts.ignoreSearch ? '' : state.searchQuery;
 
     return dataStore.entities.filter(function (entity) {
+      if (trackFilter !== 'all' && entity.track !== trackFilter) return false;
       if (layerFilter !== 'all' && entity.layer !== layerFilter) return false;
       if (fieldFilter !== 'all') {
         if (!Array.isArray(entity.fields) || entity.fields.indexOf(fieldFilter) === -1) return false;
@@ -396,9 +439,13 @@
     if (!window.history || typeof window.history.replaceState !== 'function') return;
     if (window.location && window.location.protocol === 'file:') return;
     try {
+      const currentParams = new URLSearchParams(window.location.search || '');
       const params = new URLSearchParams();
       if (state.browseMode === 'grid') {
         params.set('mode', 'grid');
+      }
+      if (state.activeTrack !== 'all') {
+        params.set('track', state.activeTrack);
       }
       if (state.activeLayer !== 'all') {
         params.set('layer', state.activeLayer);
@@ -415,6 +462,12 @@
         const cfg = getVisualConfig(state.activePlateId);
         if (view !== cfg.primary) {
           params.set('tab', view);
+        }
+      }
+      if (currentParams.get('journey')) {
+        params.set('journey', currentParams.get('journey'));
+        if (currentParams.get('j')) {
+          params.set('j', currentParams.get('j'));
         }
       }
       const qs = params.toString();
@@ -445,10 +498,34 @@
       dom.brandSubtitle.textContent = meta.subtitle;
     }
 
-    /* Build Layer Selector Tabs dynamically from ATLAS_DATA.layers */
+    /* Build Primary 3-Track Switcher dynamically from ATLAS_DATA.tracks */
+    const tracks = Array.isArray(dataStore.tracks) ? dataStore.tracks : [];
     const layers = Array.isArray(dataStore.layers) ? dataStore.layers : [];
     const total = dataStore.entities.length;
 
+    if (dom.trackSwitcherTabs && tracks.length) {
+      dom.trackSwitcherTabs.innerHTML = tracks.map(function (track) {
+        const count = track.id === 'all'
+          ? total
+          : dataStore.entities.filter(function (e) { return e.track === track.id; }).length;
+        const accent = sanitizeColor(track.accent, '#0F172A');
+        const isDefault = track.id === state.activeTrack;
+        return (
+          '<button type="button" class="track-pill' + (isDefault ? ' is-active' : '') + '" ' +
+            'role="tab" aria-selected="' + (isDefault ? 'true' : 'false') + '" ' +
+            'data-track-id="' + escapeHtml(track.id) + '" ' +
+            'style="--track-accent:' + accent + '" ' +
+            'title="' + escapeHtml(track.label || '') + ' (' + count + ' plates)">' +
+            '<span class="track-dot" aria-hidden="true"></span>' +
+            '<span class="track-label-full">' + escapeHtml(track.label || track.short || track.id) + '</span>' +
+            '<span class="track-label-short">' + escapeHtml(track.short || track.label || track.id) + '</span>' +
+            '<span class="track-count">' + count + '</span>' +
+          '</button>'
+        );
+      }).join('');
+    }
+
+    /* Build Layer Selector Tabs dynamically from ATLAS_DATA.layers */
     if (dom.headerLayerNav) {
       const layerBtns = layers.map(function (layer) {
         const count = dataStore.entities.filter(function (e) { return e.layer === layer.id; }).length;
@@ -469,6 +546,15 @@
         '</button>' +
         layerBtns;
     }
+  }
+
+  function updateTrackSwitcherUI() {
+    if (!dom.trackSwitcherTabs) return;
+    dom.trackSwitcherTabs.querySelectorAll('[data-track-id]').forEach(function (btn) {
+      const active = btn.getAttribute('data-track-id') === state.activeTrack;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
   }
 
   function updateHeaderNavUI() {
@@ -543,7 +629,7 @@
   function updateFilterBarStatus(matchCount) {
     const total = dataStore.entities.length;
     const hasSearch = state.searchQuery.trim().length > 0;
-    const hasFilter = state.activeLayer !== 'all' || state.activeField !== 'all' || hasSearch;
+    const hasFilter = state.activeTrack !== 'all' || state.activeLayer !== 'all' || state.activeField !== 'all' || hasSearch;
 
     if (dom.searchClearBtn) dom.searchClearBtn.hidden = !hasSearch;
     if (dom.searchKbd) dom.searchKbd.hidden = hasSearch;
@@ -558,6 +644,15 @@
     /* Compact active filter chips */
     if (dom.activeFilterChips) {
       const chips = [];
+      if (state.activeTrack !== 'all') {
+        const track = getTrackById(state.activeTrack);
+        chips.push(
+          '<span class="active-chip">' +
+            '<span>' + escapeHtml(track ? (track.short || track.label) : state.activeTrack) + '</span>' +
+            '<button type="button" class="active-chip-remove" data-clear-filter="track" aria-label="Clear track filter">&times;</button>' +
+          '</span>'
+        );
+      }
       if (state.activeLayer !== 'all') {
         const layer = layerMap.get(state.activeLayer);
         chips.push(
@@ -684,7 +779,7 @@
     if (nextBtn) nextBtn.disabled = !!info.disabled;
     if (badgeEl) badgeEl.textContent = info.stepLabel || 'Overview';
     if (titleEl) titleEl.textContent = info.title || 'Overview';
-    if (textEl) textEl.textContent = info.text || '';
+    if (textEl) textEl.innerHTML = formatRichText(info.text || '');
 
     barEl.querySelectorAll('.speed-btn').forEach(function (btn) {
       const spd = Number(btn.getAttribute('data-stage-wt-speed') || btn.getAttribute('data-modal-wt-speed'));
@@ -980,7 +1075,7 @@
               return (
                 '<div class="spec-cell">' +
                   '<span class="spec-label">' + escapeHtml(spec.label) + '</span>' +
-                  '<span class="spec-value">' + escapeHtml(spec.value) + '</span>' +
+                  '<span class="spec-value">' + formatRichText(spec.value) + '</span>' +
                 '</div>'
               );
             }).join('') +
@@ -1038,7 +1133,7 @@
                     '<span class="submodule-dot" style="--sub-color:' + subColor + '" aria-hidden="true"></span>' +
                     '<div class="submodule-copy">' +
                       '<span class="submodule-name">' + escapeHtml(sub.name) + '</span>' +
-                      '<span class="submodule-role">' + escapeHtml(sub.role) + '</span>' +
+                      '<span class="submodule-role">' + formatRichText(sub.role) + '</span>' +
                     '</div>' +
                   '</div>'
                 );
@@ -1107,10 +1202,14 @@
               '<span class="rationale-pill">Primary: ' + escapeHtml(primaryLabel) + '</span>' +
               '<span class="rationale-pill">Views: ' + escapeHtml(availLabels) + '</span>' +
             '</div>' +
-            '<p class="rationale-text">' + escapeHtml(cfg.rationale || 'Visual representation selected for maximum architectural clarity.') + '</p>' +
+            '<p class="rationale-text">' + formatRichText(cfg.rationale || 'Visual representation selected for maximum architectural clarity.') + '</p>' +
           '</div>' +
           '<button type="button" class="tech-btn" data-open-guide="1">Open Full ' + dataStore.entities.length + '-Plate Figure Guide &rarr;</button>' +
         '</div>';
+    }
+
+    if (window.SuiteKit && typeof window.SuiteKit.mountContinue === 'function') {
+      window.SuiteKit.mountContinue(document.getElementById('sk-continue-slot'), 'archstack', entity.id);
     }
 
     updateDatasheetTabsUI();
@@ -1203,9 +1302,17 @@
     }
 
     if (dom.stageBadges) {
+      const entityTrack = getTrackById(entity.track);
+      const trackPillHtml = entityTrack
+        ? '<span class="track-stage-pill" style="--track-accent:' + sanitizeColor(entityTrack.accent, '#0F172A') + '" title="Track: ' + escapeHtml(entityTrack.label || '') + '">' +
+            '<span class="track-dot" aria-hidden="true"></span>' +
+            escapeHtml(entityTrack.short || entityTrack.label) +
+          '</span>'
+        : '';
       dom.stageBadges.innerHTML =
         '<span class="plate-pill">#' + escapeHtml(plateNum) + ' &middot; ' + escapeHtml(layerCode) + '</span>' +
         '<span class="acronym-pill">' + escapeHtml(entity.acronym || entity.id.toUpperCase()) + '</span>' +
+        trackPillHtml +
         '<span class="kind-badge kind-' + escapeHtml(cfg.kind) + '" title="' + escapeHtml(kindInfo.note || '') + '">' + escapeHtml(kindInfo.label) + '</span>' +
         (entity.category ? '<span class="plate-category-crumb">' + escapeHtml(entity.category) + '</span>' : '');
     }
@@ -1371,8 +1478,10 @@
 
     renderFieldPopoverList();
     updateFilterBarStatus(matches.length);
+    updateTrackSwitcherUI();
     updateHeaderNavUI();
     updateBrowseModeUI();
+    renderTrackPrimer();
 
     if (matches.length === 0) {
       pauseAllWalkthroughs();
@@ -1418,6 +1527,7 @@
     let matches = getFilteredEntities();
     const inMatches = matches.some(function (e) { return e.id === entityId; });
     if (!inMatches) {
+      state.activeTrack = 'all';
       state.activeLayer = 'all';
       state.activeField = 'all';
       state.searchQuery = '';
@@ -1463,8 +1573,23 @@
     renderWorkspace({ instantStrip: true });
   }
 
+  function setTrackFilter(trackId) {
+    state.activeTrack = trackId || 'all';
+    state.activeLayer = 'all';
+    renderWorkspace({ instantStrip: true });
+  }
+
   function setLayerFilter(layerId) {
-    state.activeLayer = layerId || 'all';
+    const nextLayer = layerId || 'all';
+    if (nextLayer !== 'all' && state.activeTrack !== 'all') {
+      const hasOverlap = dataStore.entities.some(function (e) {
+        return e.track === state.activeTrack && e.layer === nextLayer;
+      });
+      if (!hasOverlap) {
+        state.activeTrack = 'all';
+      }
+    }
+    state.activeLayer = nextLayer;
     renderWorkspace({ instantStrip: true });
   }
 
@@ -1475,6 +1600,7 @@
   }
 
   function resetAllFilters(silent) {
+    state.activeTrack = 'all';
     state.activeLayer = 'all';
     state.activeField = 'all';
     state.searchQuery = '';
@@ -1607,7 +1733,7 @@
     const specsHtml = specs.length > 0
       ? '<div class="spec-strip">' +
           specs.map(function (s) {
-            return '<div class="spec-cell"><span class="spec-label">' + escapeHtml(s.label) + '</span><span class="spec-value">' + escapeHtml(s.value) + '</span></div>';
+            return '<div class="spec-cell"><span class="spec-label">' + escapeHtml(s.label) + '</span><span class="spec-value">' + formatRichText(s.value) + '</span></div>';
           }).join('') +
         '</div>'
       : '';
@@ -1624,7 +1750,7 @@
                   '<span class="submodule-dot" style="--sub-color:' + subColor + '" aria-hidden="true"></span>' +
                   '<div class="submodule-copy">' +
                     '<span class="submodule-name">' + escapeHtml(sub.name) + '</span>' +
-                    '<span class="submodule-role">' + escapeHtml(sub.role) + '</span>' +
+                    '<span class="submodule-role">' + formatRichText(sub.role) + '</span>' +
                   '</div>' +
                 '</div>'
               );
@@ -1733,6 +1859,7 @@
       const cfg = getVisualConfig(entity.id);
       const kindInfo = getKindInfo(cfg.kind);
       const layerCode = getLayerCode(entity.layer);
+      const trackObj = getTrackById(entity.track);
       const primaryLabel = getViewTabLabel(cfg.primary, cfg);
 
       if (cfg.kind === 'hardware') hwCount++;
@@ -1749,7 +1876,7 @@
           '<td class="audit-num-cell">#' + escapeHtml(formatPlateNumber(entity.number)) + '</td>' +
           '<td>' +
             '<span class="audit-mod-title">' + escapeHtml(entity.title) + '</span>' +
-            '<span class="audit-mod-meta">' + escapeHtml(layerCode) + ' &middot; ' + escapeHtml(entity.acronym || '') + '</span>' +
+            '<span class="audit-mod-meta">' + escapeHtml(layerCode) + ' &middot; ' + escapeHtml(entity.acronym || '') + (trackObj ? (' &middot; ' + escapeHtml(trackObj.short || trackObj.label)) : '') + '</span>' +
           '</td>' +
           '<td><span class="kind-badge kind-' + escapeHtml(cfg.kind) + '">' + escapeHtml(kindInfo.label) + '</span></td>' +
           '<td><span class="audit-view-chip is-primary">' + escapeHtml(primaryLabel) + '</span></td>' +
@@ -1795,6 +1922,49 @@
      EVENT BINDING
      ------------------------------------------------------------------------ */
   function bindEvents() {
+    /* Primary 3-Track Switcher */
+    if (dom.trackSwitcherTabs) {
+      dom.trackSwitcherTabs.addEventListener('click', function (evt) {
+        const btn = evt.target.closest('[data-track-id]');
+        if (btn) setTrackFilter(btn.getAttribute('data-track-id'));
+      });
+    }
+
+    /* Smooth In-App Navigation for Intra-ArchStack Primer CTAs */
+    if (dom.skPrimerSlot) {
+      dom.skPrimerSlot.addEventListener('click', function (evt) {
+        if (evt.metaKey || evt.ctrlKey || evt.shiftKey || evt.altKey || evt.button !== 0) return;
+        const link = evt.target.closest('a[href]');
+        if (!link) return;
+        const href = link.getAttribute('href') || '';
+        if (href.indexOf('/archstack/') === -1) return;
+        try {
+          const parsed = new URL(href, window.location.href);
+          const nextTrack = (parsed.searchParams.get('track') || '').trim().toLowerCase();
+          const nextPlate = (parsed.searchParams.get('plate') || '').trim();
+          evt.preventDefault();
+          if (nextTrack && (nextTrack === 'all' || trackMap.has(nextTrack))) {
+            state.activeTrack = nextTrack;
+          }
+          state.activeLayer = 'all';
+          state.activeField = 'all';
+          state.searchQuery = '';
+          if (dom.searchInput) dom.searchInput.value = '';
+          if (nextPlate && entityMap.has(nextPlate)) {
+            const target = entityMap.get(nextPlate);
+            if (state.activeTrack !== 'all' && target.track !== state.activeTrack) {
+              state.activeTrack = 'all';
+            }
+            state.activePlateId = nextPlate;
+            state.browseMode = 'carousel';
+          }
+          renderWorkspace({ instantStrip: true });
+        } catch (err) {
+          /* allow fallback browser navigation */
+        }
+      });
+    }
+
     /* Header Layer Nav */
     if (dom.headerLayerNav) {
       dom.headerLayerNav.addEventListener('click', function (evt) {
@@ -1872,7 +2042,8 @@
         const btn = evt.target.closest('[data-clear-filter]');
         if (!btn) return;
         const kind = btn.getAttribute('data-clear-filter');
-        if (kind === 'layer') state.activeLayer = 'all';
+        if (kind === 'track') state.activeTrack = 'all';
+        else if (kind === 'layer') state.activeLayer = 'all';
         else if (kind === 'field') state.activeField = 'all';
         else if (kind === 'search') {
           state.searchQuery = '';
@@ -2119,6 +2290,14 @@
       });
     }
 
+    /* Track SuiteKit Drawer Escape so it does not also dismiss an open ArchStack modal */
+    document.addEventListener('keydown', function (evt) {
+      if (evt.key === 'Escape' && document.querySelector('.sk-drawer.is-open')) {
+        skDrawerHandledEsc = true;
+        window.setTimeout(function () { skDrawerHandledEsc = false; }, 0);
+      }
+    }, true);
+
     /* Global Keyboard Shortcuts */
     document.addEventListener('keydown', function (evt) {
       const inspectorOpen = dom.modal && !dom.modal.hidden;
@@ -2126,6 +2305,7 @@
       const popoverOpen = dom.fieldFilterPopover && !dom.fieldFilterPopover.hidden;
 
       if (evt.key === 'Escape') {
+        if (skDrawerHandledEsc) return;
         if (inspectorOpen) { evt.preventDefault(); closeInspectorModal(); return; }
         if (guideOpen) { evt.preventDefault(); closeGuideModal(); return; }
         if (popoverOpen) { evt.preventDefault(); setFieldPopoverOpen(false); return; }
@@ -2165,7 +2345,7 @@
 
   /* ------------------------------------------------------------------------
      INITIAL URL PARAMETERS
-     Supports: ?plate=<id>&tab=<3d|diagram>&step=<n>&mode=<carousel|grid>&layer=<id>
+     Supports: ?track=<classic|ai-hw|nvme-storage>&plate=<id>&tab=<3d|diagram>&step=<n>&mode=<carousel|grid>&layer=<id>
      (plus legacy ?open=<id>, optional ?field=<name>, ?q=<query>)
      ------------------------------------------------------------------------ */
   function applyInitialUrlState() {
@@ -2180,6 +2360,11 @@
       const modeParam = (params.get('mode') || '').trim().toLowerCase();
       if (modeParam === 'grid' || modeParam === 'carousel') {
         state.browseMode = modeParam;
+      }
+
+      const trackParam = (params.get('track') || '').trim().toLowerCase();
+      if (trackParam && (trackParam === 'all' || trackMap.has(trackParam))) {
+        state.activeTrack = trackParam;
       }
 
       const layerParam = (params.get('layer') || '').trim();
@@ -2202,7 +2387,10 @@
       if (plateParam && entityMap.has(plateParam)) {
         state.activePlateId = plateParam;
         const targetEntity = entityMap.get(plateParam);
-        /* Ensure explicit plate link is never hidden by a conflicting layer param */
+        /* Ensure explicit plate link is never hidden by a conflicting track or layer param */
+        if (state.activeTrack !== 'all' && targetEntity.track !== state.activeTrack) {
+          state.activeTrack = 'all';
+        }
         if (state.activeLayer !== 'all' && targetEntity.layer !== state.activeLayer) {
           state.activeLayer = 'all';
         }
@@ -2230,6 +2418,13 @@
       const hashId = window.location.hash.replace(/^#/, '').replace(/^card-/, '').trim();
       if (entityMap.has(hashId)) {
         state.activePlateId = hashId;
+        const targetEntity = entityMap.get(hashId);
+        if (state.activeTrack !== 'all' && targetEntity.track !== state.activeTrack) {
+          state.activeTrack = 'all';
+        }
+        if (state.activeLayer !== 'all' && targetEntity.layer !== state.activeLayer) {
+          state.activeLayer = 'all';
+        }
       }
     }
 
@@ -2249,6 +2444,9 @@
     dom.brandSubtitle = document.getElementById('brand-subtitle');
     dom.headerLayerNav = document.getElementById('header-layer-nav');
     dom.openGuideBtn = document.getElementById('open-guide-btn');
+    dom.trackSwitcherTabs = document.getElementById('track-switcher-tabs');
+    dom.skPrimerSlot = document.getElementById('sk-primer-slot');
+    dom.skContinueSlot = document.getElementById('sk-continue-slot');
 
     dom.searchInput = document.getElementById('explorer-search');
     dom.searchClearBtn = document.getElementById('search-clear-btn');
@@ -2367,6 +2565,9 @@
     dataStore = window.ATLAS_DATA;
     buildDataIndexes();
     hydrateStaticChrome();
+    if (window.SuiteKit && typeof window.SuiteKit.mountHeaderTools === 'function') {
+      window.SuiteKit.mountHeaderTools(document.querySelector('.header-right'));
+    }
     renderFigureGuideTable();
     bindEvents();
     applyInitialUrlState();

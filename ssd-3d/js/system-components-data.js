@@ -127,13 +127,13 @@
       shortName: 'Enterprise NVMe eSSD',
       name: 'Enterprise NVMe eSSD Module (Installed in Bay)',
       category: 'Storage & Dual Endpoints',
-      interface: 'NVMe 2.1 In-Band + NVMe-MI 1.2 OOB',
+      interface: 'NVMe 2.x In-Band + NVMe-MI 2.x OOB',
       domain: 'inband',
       domainLabel: 'Dual-Plane Endpoint',
       specs: [
         { label: 'Form Factor', value: 'E3.S 2T / U.2 15mm · 15.36 TB' },
         { label: 'In-Band Engine', value: 'Gen5/6 x4 · 3.3M 4KB IOPS' },
-        { label: 'OOB Endpoint', value: 'NVMe-MI 1.2 MCTP Responder' },
+        { label: 'OOB Endpoint', value: 'NVMe-MI 2.x MCTP Responder' },
         { label: 'Power Domains', value: '12V Active (25W) · 3.3Vaux ME' }
       ],
       role: 'Dual-interface enterprise NVMe solid-state drive plugged into the server bay. Houses both the high-speed PCIe NVMe Controller for host I/O (12V domain) and an autonomous Management Endpoint (ME) powered by 3.3Vaux for continuous out-of-band BMC telemetry and health monitoring.',
@@ -157,7 +157,7 @@
         { label: 'Module Spec', value: 'OCP DC-SCM 2.0 (HPM Modular)' },
         { label: 'Management SoC', value: 'Dual ARM Cortex-A7 · RoT' },
         { label: 'Power Supply', value: '3.3Vaux Always-On Standby' },
-        { label: 'Storage Mgmt', value: 'NVMe-MI 1.2 MCTP Master' }
+        { label: 'Storage Mgmt', value: 'NVMe-MI 2.x MCTP Master' }
       ],
       role: 'Autonomous server Baseboard Management Controller running OpenBMC on the 3.3Vaux standby rail. Continuously discovers, inventories, monitors temperatures/SMART wear, controls fan curves, and manages NVMe eSSDs completely independent of the Host CPU, OS, or PCIe link state.',
       validationNotes: [
@@ -177,7 +177,7 @@
       domain: 'oob',
       domainLabel: 'NVMe-MI OOB Bus',
       specs: [
-        { label: 'Protocol Stack', value: 'NVMe-MI 1.2 → MCTP → SMBus/I3C' },
+        { label: 'Protocol Stack', value: 'NVMe-MI 2.x → MCTP → SMBus/I3C' },
         { label: 'Phys Signals', value: 'SMCLK · SMDAT · SMBALERT#' },
         { label: 'Bus Topology', value: 'PCA9548 / I3C Switch Mux' },
         { label: 'Host Isolation', value: '100% Independent of CPU/PCIe' }

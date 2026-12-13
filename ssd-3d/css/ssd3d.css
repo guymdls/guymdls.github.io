@@ -65,8 +65,8 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 16px;
-  gap: 12px;
+  padding: 0 10px;
+  gap: 8px;
   position: relative;
   z-index: 30;
 }
@@ -74,28 +74,28 @@ html, body {
 .header-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
   min-width: 0;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   flex-shrink: 0;
 }
 
 .nav-link {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 8px;
+  gap: 3px;
+  padding: 3px 6px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface-subtle);
   color: var(--ink-secondary);
   text-decoration: none;
-  font-size: 11.5px;
+  font-size: 10.8px;
   font-weight: 550;
   letter-spacing: -0.01em;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -130,11 +130,11 @@ html, body {
 .layout-tab {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
+  gap: 5px;
+  padding: 3px 8px;
   border-radius: 6px;
   text-decoration: none;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 650;
   letter-spacing: -0.01em;
   color: var(--ink-secondary);
@@ -214,17 +214,12 @@ html, body {
 .camera-presets {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   flex-shrink: 0;
 }
 
 .preset-label {
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-muted);
-  margin-right: 4px;
+  display: none;
 }
 
 .cam-btn {
@@ -233,9 +228,9 @@ html, body {
   background: var(--surface-subtle);
   color: var(--ink-secondary);
   font-family: var(--font-sans);
-  font-size: 11.5px;
+  font-size: 10.8px;
   font-weight: 550;
-  padding: 5px 9px;
+  padding: 4px 6.5px;
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: all 0.15s ease;

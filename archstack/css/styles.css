@@ -165,12 +165,12 @@ code {
 .header-inner {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 6px 18px;
+  padding: 6px 14px;
   min-height: var(--header-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
 }
 
 .header-left {
@@ -291,13 +291,13 @@ code {
 .nav-pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 7px;
+  gap: 3px;
+  padding: 4px 6px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--ink-secondary);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
@@ -344,7 +344,7 @@ code {
 .header-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
   flex-shrink: 0;
 }
 
@@ -403,6 +403,170 @@ code {
 .header-guide-btn:hover {
   background: var(--bg-subtle);
   border-color: var(--border-ink);
+}
+
+/* SuiteKit Header Tools Alignment */
+.site-header .sk-hdr-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.site-header .sk-hdr-btn {
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  border-color: var(--border-strong);
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+/* ==========================================================================
+   PRIMARY 3-TRACK ARCHITECTURE SWITCHER BAR
+   ========================================================================== */
+
+.track-switcher-bar {
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  position: relative;
+  z-index: 170;
+}
+
+.track-switcher-inner {
+  min-height: 44px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.track-bar-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.track-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 1px 0;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.track-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.track-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  color: var(--ink-secondary);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.track-pill:hover {
+  border-color: var(--track-accent, var(--ink-primary));
+  background: color-mix(in srgb, var(--track-accent, #0F172A) 6%, #FFFFFF);
+  color: var(--ink-primary);
+}
+
+.track-pill.is-active {
+  background: var(--track-accent, var(--ink-primary));
+  border-color: var(--track-accent, var(--ink-primary));
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--track-accent, #0F172A) 26%, transparent);
+}
+
+.track-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--track-accent, var(--ink-primary));
+  flex-shrink: 0;
+}
+
+.track-pill.is-active .track-dot {
+  background: #FFFFFF;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28);
+}
+
+.track-label-short {
+  display: none;
+}
+
+.track-count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-tint);
+  color: var(--ink-muted);
+}
+
+.track-pill.is-active .track-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+/* Compact Track Pill Inside Stage Header Badges */
+.track-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--track-accent, #0F172A) 28%, var(--border-subtle));
+  background: color-mix(in srgb, var(--track-accent, #0F172A) 8%, #FFFFFF);
+  color: var(--track-accent, var(--ink-primary));
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.track-stage-pill .track-dot {
+  width: 6px;
+  height: 6px;
+}
+
+/* SuiteKit Primer & Continue Slot Integration */
+#sk-primer-slot .sk-primer {
+  margin: 0 0 12px;
+}
+
+.stage-continue-slot {
+  padding: 0 16px 16px;
+}
+
+.stage-continue-slot:empty {
+  display: none;
+}
+
+.stage-continue-slot .sk-continue {
+  margin-top: 0;
 }
 
 /* ==========================================================================
@@ -2666,7 +2830,7 @@ code {
   }
 }
 
-@media (max-width: 1240px) {
+@media (max-width: 1380px) {
   .header-inner {
     flex-wrap: wrap;
     row-gap: 6px;
@@ -2687,6 +2851,16 @@ code {
 
   .summary-cards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .track-label-full {
+    display: none;
+  }
+
+  .track-label-short {
+    display: inline;
   }
 }
 
@@ -2777,6 +2951,27 @@ code {
 
   .header-right {
     gap: 5px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .site-header .sk-hdr-btn {
+    padding: 4px 6px;
+    font-size: 10.5px;
+  }
+
+  .track-bar-kicker {
+    display: none;
+  }
+
+  .track-pill {
+    padding: 4px 10px;
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .stage-continue-slot {
+    padding: 0 10px 12px;
   }
 
   .header-guide-btn span {

@@ -259,7 +259,7 @@
       specs: [
         { label: 'Boot Storage', value: '64 Mb Dual-Image SPI NOR' },
         { label: 'Thermal IC', value: '±0.5°C SMBus/I3C Sensor' },
-        { label: 'OOB Protocol', value: 'NVMe-MI 1.2 over MCTP' },
+        { label: 'OOB Protocol', value: 'NVMe-MI 2.x over MCTP' },
         { label: 'Front Bezel', value: 'Green Activity · Amber Fault' }
       ],
       role: 'Provides dual-bank immutable firmware boot storage, independent board-level digital temperature telemetry readable by the server BMC even when PCIe is powered down, and front-bezel light-pipe status indicators for datacenter serviceability.',

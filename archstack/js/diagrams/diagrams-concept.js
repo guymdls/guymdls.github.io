@@ -116,7 +116,7 @@
           x: 168, y: 356, w: 236, h: 56, color: AMBER },
         { id: 'pcie-bus', label: 'PCIe 6.0 Fabric', sub: '64 GT/s PAM4 · 256B FLIT · bus-master',
           x: 444, y: 356, w: 236, h: 56, color: AMBER },
-        { id: 'stor-bus', label: 'NVMe 2.1 & ONFI 6.0', sub: 'SQ/CQ doorbells · 8–16 flash channels',
+        { id: 'stor-bus', label: 'NVMe 2.x & ONFI 6.0', sub: 'SQ/CQ doorbells · 8–16 flash channels',
           x: 720, y: 356, w: 240, h: 56, color: AMBER },
 
         { id: 'cpu-dram', label: 'CPU & DDR5 DRAM', sub: 'OoO cores · MMU · pinned host buffers',

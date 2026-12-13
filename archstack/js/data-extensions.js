@@ -8,7 +8,7 @@
   'use strict';
 
   if (!window.ATLAS_DATA) {
-    window.ATLAS_DATA = { layers: [], fields: [], signalPaths: [], entities: [] };
+    window.ATLAS_DATA = { tracks: [], layers: [], fields: [], signalPaths: [], entities: [] };
   }
   if (!Array.isArray(window.ATLAS_DATA.layers)) window.ATLAS_DATA.layers = [];
   if (!Array.isArray(window.ATLAS_DATA.fields)) window.ATLAS_DATA.fields = [];
@@ -60,6 +60,7 @@
        ====================================================================== */
     {
       id: 'nvme-direct-switch',
+      track: 'nvme-storage',
       number: '18',
       layer: 'nvme-topologies',
       category: 'Host Attachment & PCIe JBOF Topologies',
@@ -124,6 +125,7 @@
 
     {
       id: 'nvme-sriov-vfio',
+      track: 'nvme-storage',
       number: '19',
       layer: 'nvme-topologies',
       category: 'Hardware I/O Virtualization & Cloud Storage',
@@ -139,7 +141,7 @@
       imagePath: '',
       accentColor: '#B91C1C',
       whatItDoes: 'NVMe Single Root I/O Virtualization (`SR-IOV`) enables a single enterprise SSD to impersonate 32 to 128 independent PCIe storage devices in hardware: the hypervisor retains privileged control over the Physical Function (`PF`, Primary Controller), while assigning lightweight Virtual Functions (`VFs`, NVMe Secondary Controllers) directly into untrusted multi-tenant VMs via `VFIO`. Each `VF` exposes its own isolated PCIe configuration space, BAR0 doorbell aperture, Submission/Completion Queue budget, and interrupt vectors, so guest OS NVMe drivers submit I/O directly to the SSD without VM-exit (`VMEXIT`) traps—while the host CPU IOMMU (`Intel VT-d` / `AMD-Vi` / `ARM SMMUv3`) translates Guest Physical Addresses (`GPA → HPA`) in hardware to prevent rogue cross-tenant DMA. On the flash backend, NVMe Namespace Management carves raw NAND capacity into hardware-isolated Private Namespaces (`NSID` per tenant with per-VF IOPS/MBps QoS token buckets and unique AES-256 keys) or Shared Namespaces, contrasting with software-defined `vhost-user-blk` / `VirtIO` and NVMe 2.x dirty-page tracking for stateful VM Live Migration.',
-      example: 'On a bare-metal cloud hypervisor hosting 64 isolated Kubernetes Kata/Firecracker microVMs over two 30.72 TB PCIe Gen5 E3.S SSDs, the host PF driver (`nvme0`) runs `nvme virt-mgmt` to assign 4 `SQ`/`CQ` pairs and 4 MSI-X vectors to each of 32 SR-IOV VFs per drive, creates 32 Private Namespaces (`480 GB` each) with hardware QoS ceilings of `100K IOPS` and `450 MB/s`, and binds every VF to `vfio-pci`. Inside Guest VM #19, the stock Linux NVMe driver rings its VF BAR0 doorbell directly, achieving 55 µs 4 KB read latency and zero hypervisor CPU overhead—within 3 µs of bare metal—until a maintenance event triggers NVMe 2.1 Live Migration controller state serialization and IOMMU dirty-bitmap tracking to seamlessly relocate the VM in <280 ms downtime.',
+      example: 'On a bare-metal cloud hypervisor hosting 64 isolated Kubernetes Kata/Firecracker microVMs over two 30.72 TB PCIe Gen5 E3.S SSDs, the host PF driver (`nvme0`) runs `nvme virt-mgmt` to assign 4 `SQ`/`CQ` pairs and 4 MSI-X vectors to each of 32 SR-IOV VFs per drive, creates 32 Private Namespaces (`480 GB` each) with hardware QoS ceilings of `100K IOPS` and `450 MB/s`, and binds every VF to `vfio-pci`. Inside Guest VM #19, the stock Linux NVMe driver rings its VF BAR0 doorbell directly, achieving 55 µs 4 KB read latency and zero hypervisor CPU overhead—within 3 µs of bare metal—until a maintenance event triggers NVMe 2.x Live Migration controller state serialization and IOMMU dirty-bitmap tracking to seamlessly relocate the VM in <280 ms downtime.',
       fields: [
         'Virtualization & Cloud Systems',
         'Storage Systems',
@@ -174,7 +176,7 @@
           color: '#D97706'
         },
         {
-          name: 'NVMe 2.1 Live Migration & vhost Fallback',
+          name: 'NVMe 2.x Live Migration & vhost Fallback',
           role: 'Controller suspend/serialize commands and IOMMU dirty-RAM logging enabling stateful VM mobility across hosts',
           color: '#7C3AED'
         }
@@ -189,6 +191,7 @@
 
     {
       id: 'nvme-dualport-ha',
+      track: 'nvme-storage',
       number: '20',
       layer: 'nvme-topologies',
       category: 'High-Availability Multipathing & Storage Clustering',
@@ -254,6 +257,7 @@
 
     {
       id: 'nvme-of-rdma-tcp',
+      track: 'nvme-storage',
       number: '21',
       layer: 'nvme-topologies',
       category: 'Disaggregated Storage Fabrics',
@@ -319,6 +323,7 @@
 
     {
       id: 'nvme-gpudirect-p2p',
+      track: 'nvme-storage',
       number: '22',
       layer: 'nvme-topologies',
       category: 'Accelerator Peer-to-Peer Storage DMA',
@@ -383,6 +388,7 @@
 
     {
       id: 'nvme-zns-fdp-cs',
+      track: 'nvme-storage',
       number: '23',
       layer: 'nvme-topologies',
       category: 'Host-Managed Flash Placement & Near-Data Compute',

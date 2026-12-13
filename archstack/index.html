@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="js/kit/suite-kit.css">
 </head>
 <body>
   <a class="skip-link" href="#main-workspace">Skip to ArchStack workspace</a>
@@ -32,6 +33,10 @@
           <span class="suite-dot" aria-hidden="true">&middot;</span>
           <a class="suite-link" href="https://guymdls.github.io/aistack/" title="Open AIStack AI Systems Explorer">
             <span>AIStack</span>
+          </a>
+          <span class="suite-dot" aria-hidden="true">&middot;</span>
+          <a class="suite-link" id="header-iopath-link" href="https://guymdls.github.io/iopath/" title="Open IOPath Host-to-NAND I/O Simulator">
+            <span>IOPath</span>
           </a>
           <span class="suite-dot" aria-hidden="true">&middot;</span>
           <a class="suite-link" id="header-essd-link" href="https://guymdls.github.io/ssd-3d/" title="Open Interactive 3D NVMe eSSD Lab">
@@ -97,6 +102,18 @@
   </header>
 
   <!-- =========================================================
+       PRIMARY 3-TRACK ARCHITECTURE SWITCHER BAR
+       ========================================================= -->
+  <section class="track-switcher-bar" id="track-switcher-bar" aria-label="Primary architecture track selector">
+    <div class="container track-switcher-inner">
+      <span class="track-bar-kicker" aria-hidden="true">TRACK</span>
+      <div class="track-tabs" id="track-switcher-tabs" role="tablist" aria-label="Architecture tracks">
+        <!-- Populated dynamically from ATLAS_DATA.tracks -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
        COMPACT SINGLE-LINE FILTER BAR
        ========================================================= -->
   <section class="filter-bar" id="filter-bar" aria-label="Search and discipline filters">
@@ -149,6 +166,8 @@
        MAIN EXPLORER WORKSPACE
        ========================================================= -->
   <main id="main-workspace" class="workspace-main">
+    <div class="container"><div id="sk-primer-slot"></div></div>
+
     <div class="container">
 
       <!-- Empty Filter State -->
@@ -317,6 +336,8 @@
             <div class="ds-panel" id="ds-panel-rationale" role="tabpanel" aria-labelledby="ds-tab-rationale" hidden>
               <!-- Populated dynamically -->
             </div>
+
+            <div id="sk-continue-slot" class="stage-continue-slot"></div>
           </div>
         </article>
       </section>
@@ -524,6 +545,8 @@
           <span class="colophon-sep" aria-hidden="true">&middot;</span>
           <a class="footer-back-link" href="https://guymdls.github.io/aistack/">AIStack</a>
           <span class="colophon-sep" aria-hidden="true">&middot;</span>
+          <a class="footer-back-link" id="footer-iopath-link" href="https://guymdls.github.io/iopath/">IOPath</a>
+          <span class="colophon-sep" aria-hidden="true">&middot;</span>
           <a class="footer-back-link" id="footer-essd-link" href="https://guymdls.github.io/ssd-3d/">NVMe 3D Lab</a>
         </nav>
       </div>
@@ -545,6 +568,10 @@
   <script src="js/diagrams/diagrams-hardware.js"></script>
   <script src="js/diagrams/diagrams-nvme.js"></script>
   <script src="js/diagram-engine.js"></script>
+  <script src="js/kit/diagrams.js"></script>
+  <script src="js/kit/glossary-data.js"></script>
+  <script src="js/kit/suite-index.js"></script>
+  <script src="js/kit/suite-kit.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

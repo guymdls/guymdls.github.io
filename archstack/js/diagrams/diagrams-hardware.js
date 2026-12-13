@@ -692,7 +692,7 @@
       { id: 'hostbuf', label: 'Host PRP / SGL RAM',       sub: '4 KB+ pinned DMA pages',         x: 36,  y: 244, w: 152, h: 84,  color: BLUE },
       { id: 'cq',      label: 'Host CQ & MSI-X',          sub: '16B CQE + per-core IRQ',         x: 36,  y: 392, w: 152, h: 92,  color: GREEN },
 
-      { id: 'fe',      label: 'NVMe 2.1 Frontend',        sub: 'PCIe Gen5/6 x4 · SQE fetch',     x: 256, y: 92,  w: 196, h: 92,  color: RED },
+      { id: 'fe',      label: 'NVMe 2.x Frontend',        sub: 'PCIe Gen5/6 x4 · SQE fetch',     x: 256, y: 92,  w: 196, h: 92,  color: RED },
       { id: 'ftl',     label: 'Multi-Core ARM + FTL',     sub: 'Wear-level · GC · ZNS/FDP',      x: 256, y: 236, w: 196, h: 96,  color: RED,    shape: 'chip' },
       { id: 'dma',     label: 'DMA Completion Engine',    sub: 'Payload DMA + CQE + MSI-X',      x: 256, y: 392, w: 196, h: 92,  color: GREEN },
 
@@ -731,8 +731,8 @@
       { title: 'Overview',
         text: 'An NVMe Enterprise SSD bridges lockless PCIe Gen5/6 host queues to dozens of 3D NAND dies across an ARM Flash Translation Layer, DRAM L2P map, PLP write buffer, and 8–16 ONFI 5.2/6.0 channels.',
         nodes: [], edges: [] },
-      { title: 'Host SQ doorbell & NVMe 2.1 command fetch',
-        text: 'A CPU core writes a 64-byte Submission Queue Entry (SQE) in host RAM and rings the controller’s MMIO doorbell; the NVMe 2.1 Frontend DMAs the SQE over PCIe Gen5/6 x4 without locks.',
+      { title: 'Host SQ doorbell & NVMe 2.x command fetch',
+        text: 'A CPU core writes a 64-byte Submission Queue Entry (SQE) in host RAM and rings the controller’s MMIO doorbell; the NVMe 2.x Frontend DMAs the SQE over PCIe Gen5/6 x4 without locks.',
         nodes: ['sq', 'fe'], edges: ['e-sq-fe'] },
       { title: 'Multi-core FTL & DRAM L2P table translation',
         text: 'Embedded ARM cores run the Flash Translation Layer (FTL), consulting a gigabyte-scale DRAM Logical-to-Physical (L2P) table (~100 ns) to map the host LBA to an exact NAND Channel, Die, Plane, and Page.',

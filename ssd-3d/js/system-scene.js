@@ -499,7 +499,7 @@
     ctx.font = '600 25px ui-monospace, Menlo, monospace';
     ctx.fillText('IN-BAND: PCIe x4 · NVMe 2.1 · 12V MAIN', 62, 148);
     ctx.fillStyle = '#6ee7b7';
-    ctx.fillText('OOB ME:  NVMe-MI 1.2 · MCTP / SMBus · 3.3Vaux', 62, 198);
+    ctx.fillText('OOB ME:  NVMe-MI 2.x · MCTP / SMBus · 3.3Vaux', 62, 198);
 
     ctx.fillStyle = '#94a3b8';
     ctx.font = '600 20px ui-monospace, Menlo, monospace';
@@ -2373,6 +2373,17 @@
   // ============================================================================
   // 8. INSPECTOR PANEL, BOM PILLS & 3D-TO-2D CALLOUT PINS
   // ============================================================================
+  function linkProse(str) {
+    var html = String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+      .replace(/`([^`]+)`/g, '<code>$1</code>');
+    return window.SuiteKit ? window.SuiteKit.linkify(html) : html;
+  }
+
   function getDomainClass(domain) {
     if (domain === 'oob') return 'domain-oob';
     if (domain === 'aux') return 'domain-aux';
@@ -2414,11 +2425,11 @@
       dom.partSpecs.appendChild(card);
     }
 
-    dom.partRole.textContent = comp.role;
+    dom.partRole.innerHTML = linkProse(comp.role);
     dom.partValidation.innerHTML = '';
     for (var v = 0; v < comp.validationNotes.length; v++) {
       var li = document.createElement('li');
-      li.textContent = comp.validationNotes[v];
+      li.innerHTML = linkProse(comp.validationNotes[v]);
       dom.partValidation.appendChild(li);
     }
 
@@ -2762,7 +2773,21 @@
       partValidation: document.getElementById('part-validation')
     };
 
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    if (window.SuiteKit) {
+      window.SuiteKit.mountHeaderTools(document.querySelector('.camera-presets'));
+      window.SuiteKit.mountContinue(document.getElementById('sk-continue-slot'), 'ssd3d', 'system');
+    }
+
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch (webglErr) {
+      buildUiLists();
+      selectComponent('nvme-mi-oob-bus', false);
+      if (dom.viewportHint) {
+        dom.viewportHint.textContent = '3D WebGL viewport requires GPU acceleration — browse all system platform assemblies and clickable engineering specs on the right.';
+      }
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
     if ('outputColorSpace' in renderer && THREE.SRGBColorSpace) {

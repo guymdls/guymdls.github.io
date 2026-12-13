@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="kit/suite-kit.css">
 </head>
 <body>
   <!-- Top Sticky Navigation Bar -->
@@ -32,7 +33,7 @@
           Overview
         </button>
         <button type="button" class="nav-tab" role="tab" id="tab-btn-projects" aria-selected="false" aria-controls="panel-projects" data-tab="projects">
-          Projects &amp; Labs
+          Explore
           <span class="nav-tab-count" id="nav-count-projects">5</span>
         </button>
         <button type="button" class="nav-tab" role="tab" id="tab-btn-profile" aria-selected="false" aria-controls="panel-profile" data-tab="profile">
@@ -41,6 +42,13 @@
       </nav>
 
       <div class="topbar-actions">
+        <a href="./glossary/index.html" class="ext-pill ext-pill-glossary" aria-label="121-Term Technical Glossary" title="121-Term Technical Glossary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span>Glossary</span>
+        </a>
         <a href="https://github.com/guymdls" class="ext-pill" target="_blank" rel="noopener noreferrer" aria-label="Guy Medalsi GitHub Profile">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.37-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
@@ -229,52 +237,110 @@
       </div>
       <div class="career-strip" id="career-strip" aria-label="Verified Engineering Career Strip"></div>
 
-      <!-- 4-Module Engineering Suite (Balanced 2x2 Grid) -->
+      <!-- 5-Pillar Engineering Platform Stack Map -->
       <div class="section-bar">
         <div>
-          <div class="section-kicker">5-Module Engineering Suite</div>
-          <h2 class="section-title">Interactive Architecture, Specification &amp; 3D Hardware Labs</h2>
+          <div class="section-kicker">5-Pillar Engineering Platform · 60 Plates · 10 3D Sims · 121-Term Glossary</div>
+          <h2 class="section-title">Interactive Computing, Storage &amp; AI Stack</h2>
         </div>
         <button type="button" class="text-link-btn" data-tab-link="projects">
-          Explore unified Projects &amp; Labs (5) →
+          Open Explore Map, Topic Finder &amp; Journeys →
         </button>
       </div>
 
-      <div class="suite-grid-2x2" id="overview-suite-grid"></div>
+      <div class="pillar-stack-shell" id="overview-suite-grid"></div>
     </section>
 
     <!-- ===================================================================
-         TAB 2: PROJECTS & LABS (4) — UNIFIED SHOWCASE, ZERO DUPLICATION
+         TAB 2: EXPLORE — CONNECTED LEARNING HUB (PRIMER, TOPIC FINDER, JOURNEYS & 5 MODULES)
          =================================================================== -->
     <section id="panel-projects" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-projects">
-      <div class="section-bar">
-        <div>
-          <div class="section-kicker">Unified Engineering Portfolio · @guymdls</div>
-          <h2 class="section-title">Projects &amp; Interactive Labs</h2>
-          <p class="section-subtitle">Five live platforms pairing interactive simulations, hardware &amp; spec visualizers directly with open-source repos.</p>
+      <!-- 1. Big Picture Suite Primer -->
+      <div id="hub-suite-primer" class="hub-primer-slot"></div>
+
+      <!-- 2. Cross-Suite Topic Finder -->
+      <div class="explore-section">
+        <div class="section-bar section-bar-tight">
+          <div>
+            <div class="section-kicker">Cross-Suite Topic Finder · 121 Terms · 72 Plates &amp; Sims</div>
+            <h2 class="section-title">Find Any Topic Across All 5 Apps</h2>
+          </div>
+          <a href="./glossary/index.html" class="text-link-btn">
+            Browse full 121-term Glossary →
+          </a>
         </div>
-        <div class="filter-bar" role="group" aria-label="Filter Projects and Labs" id="projects-filter-bar">
-          <button type="button" class="filter-pill is-active" data-filter="all">All (5)</button>
-          <button type="button" class="filter-pill" data-filter="architecture-ai">Architecture &amp; AI</button>
-          <button type="button" class="filter-pill" data-filter="specs">Industry Specs</button>
-          <button type="button" class="filter-pill" data-filter="3d-labs">3D Hardware Labs</button>
+
+        <div class="topic-finder-card" id="hub-topic-finder">
+          <div class="topic-search-row">
+            <label class="sr-only" for="topic-finder-input">Search any topic across all 5 apps</label>
+            <div class="topic-search-wrap">
+              <svg class="topic-search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="9" cy="9" r="6"/>
+                <path d="M13.5 13.5L17.5 17.5" stroke-linecap="round"/>
+              </svg>
+              <input
+                type="search"
+                id="topic-finder-input"
+                class="topic-search-input"
+                placeholder="Search any topic across all 5 apps: WAF, FDP, HBF, CXL, KV-Cache, NVMe KV, PLP, NVMe-MI, GDS, Latency Monitor..."
+                autocomplete="off"
+                spellcheck="false"
+              >
+              <button type="button" class="topic-clear-btn" id="topic-finder-clear" hidden aria-label="Clear topic search">✕ Clear</button>
+            </div>
+          </div>
+          <div class="topic-pills-bar" id="topic-finder-pills" role="group" aria-label="Quick-pick engineering topics"></div>
+          <div class="topic-results-panel" id="topic-finder-results" aria-live="polite"></div>
         </div>
       </div>
 
-      <div class="unified-projects-grid" id="unified-projects-grid"></div>
-
-      <div class="platform-rail">
-        <div class="rail-left">
-          <span class="rail-tag">Open Source · @guymdls</span>
-          <span>All 5 modules run statically with zero build step and are linked directly from <code class="mono">js/profile-data.js</code>.</span>
+      <!-- 3. Guided Cross-App Journeys -->
+      <div class="explore-section">
+        <div class="section-bar section-bar-tight">
+          <div>
+            <div class="section-kicker">4 Guided Cross-App Journeys</div>
+            <h2 class="section-title">End-to-End Learning Paths</h2>
+            <p class="section-subtitle">Start any path to launch a persistent step bar guiding you across ArchStack, IOPath, SpecLab, AIStack, and NVMe 3D Lab.</p>
+          </div>
         </div>
-        <div class="rail-links">
-          <a href="https://github.com/guymdls" class="btn btn-dark btn-sm" target="_blank" rel="noopener noreferrer">
-            <span>github.com/guymdls</span>
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M5 15L15 5M15 5H7.5M15 5V12.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
+        <div class="journeys-grid" id="hub-journeys-grid"></div>
+      </div>
+
+      <!-- 4. All 5 Modules Grouped & Filterable -->
+      <div class="explore-section">
+        <div class="section-bar">
+          <div>
+            <div class="section-kicker">All 5 Modules · @guymdls Engineering Suite</div>
+            <h2 class="section-title">Apps &amp; Open-Source Repositories</h2>
+            <p class="section-subtitle">Five static platforms grouped by stack pillar — click any dotted technical term for an inline deep-dive explainer.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter Platform Modules" id="projects-filter-bar">
+            <button type="button" class="filter-pill is-active" data-filter="all">All (5)</button>
+            <button type="button" class="filter-pill" data-filter="classic-ai-hw">Classic &amp; AI HW</button>
+            <button type="button" class="filter-pill" data-filter="io-path">Host-to-NAND &amp; 3D</button>
+            <button type="button" class="filter-pill" data-filter="specs">Industry Specs</button>
+            <button type="button" class="filter-pill" data-filter="ai-stack">AI Stack</button>
+          </div>
+        </div>
+
+        <div class="unified-projects-grid" id="unified-projects-grid"></div>
+
+        <div class="platform-rail">
+          <div class="rail-left">
+            <span class="rail-tag">Open Source · @guymdls</span>
+            <span>All 5 modules and the 121-term SuiteKit glossary run statically with zero build step and are linked from <code class="mono">js/profile-data.js</code>.</span>
+          </div>
+          <div class="rail-links">
+            <a href="./glossary/index.html" class="btn btn-secondary btn-sm">
+              <span>Glossary (121)</span>
+            </a>
+            <a href="https://github.com/guymdls" class="btn btn-dark btn-sm" target="_blank" rel="noopener noreferrer">
+              <span>github.com/guymdls</span>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 15L15 5M15 5H7.5M15 5V12.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -401,6 +467,7 @@
         <a href="https://guymdls.github.io/speclab/" target="_blank" rel="noopener noreferrer">SpecLab</a>
         <a href="https://guymdls.github.io/aistack/" target="_blank" rel="noopener noreferrer">AIStack</a>
         <a href="./ssd-3d/index.html">NVMe 3D Lab</a>
+        <a href="./glossary/index.html">Glossary</a>
         <a href="https://github.com/guymdls" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/guy-medalsi-a78334125/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
@@ -408,6 +475,10 @@
   </footer>
 
   <script src="js/profile-data.js"></script>
+  <script src="kit/diagrams.js"></script>
+  <script src="kit/glossary-data.js"></script>
+  <script src="kit/suite-index.js"></script>
+  <script src="kit/suite-kit.js"></script>
   <script src="js/site.js"></script>
 </body>
 </html>

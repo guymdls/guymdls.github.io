@@ -10,6 +10,13 @@ window.ATLAS_DATA = {
     edition: "23 interactive plates · L1–L4"
   },
 
+  tracks: [
+    { id: 'all',          label: 'All Architecture',              short: 'All',          count: 23, accent: '#0F172A', primerId: 'suite-overview' },
+    { id: 'classic',      label: 'Classic Computer Architecture', short: 'Classic Arch', count: 7,  accent: '#2563EB', primerId: 'arch-classic' },
+    { id: 'ai-hw',        label: 'Data-Center & AI Hardware',     short: 'AI & DC HW',   count: 9,  accent: '#0D9488', primerId: 'arch-ai-hw' },
+    { id: 'nvme-storage', label: 'NVMe Storage & Topologies',     short: 'NVMe Storage', count: 7,  accent: '#4F46E5', primerId: 'arch-nvme-storage' }
+  ],
+
   layers: [
     {
       id: 'high-level',
@@ -91,6 +98,7 @@ window.ATLAS_DATA = {
        ====================================================================== */
     {
       id: 'ocp-rack',
+      track: 'ai-hw',
       layer: 'high-level',
       number: '01',
       acronym: 'OCP',
@@ -154,6 +162,7 @@ window.ATLAS_DATA = {
 
     {
       id: 'server-motherboard',
+      track: 'classic',
       layer: 'high-level',
       number: '02',
       acronym: 'HPM / SYS',
@@ -217,6 +226,7 @@ window.ATLAS_DATA = {
 
     {
       id: 'fullstack-os-hw',
+      track: 'classic',
       layer: 'high-level',
       number: '03',
       acronym: 'STACK',
@@ -229,7 +239,7 @@ window.ATLAS_DATA = {
       ],
       imagePath: 'assets/images/03-fullstack-os-hw.png',
       accentColor: '#059669',
-      whatItDoes: 'Modern desktop and data center machines operate as a disciplined six-stratum vertical stack translating high-level application intent into physical voltage transitions across billions of transistors. User-space runtimes (PyTorch, CUDA, databases) cross the System Call / ABI boundary into the OS Kernel for protected scheduling, virtual memory, and I/O—or engage kernel-bypass queues (SPDK, io_uring, RDMA) for sub-microsecond paths—while UEFI/ACPI/BMC firmware initializes and attests physical hardware. Standardized wire protocols (PCIe 6.0, CXL 3.1, NVMe 2.1, ONFI 6.0) decouple software evolution from underlying CMOS, 1T1C DRAM, and 3D NAND silicon.',
+      whatItDoes: 'Modern desktop and data center machines operate as a disciplined six-stratum vertical stack translating high-level application intent into physical voltage transitions across billions of transistors. User-space runtimes (PyTorch, CUDA, databases) cross the System Call / ABI boundary into the OS Kernel for protected scheduling, virtual memory, and I/O—or engage kernel-bypass queues (SPDK, io_uring, RDMA) for sub-microsecond paths—while UEFI/ACPI/BMC firmware initializes and attests physical hardware. Standardized wire protocols (PCIe 6.0, CXL 3.1, NVMe 2.x, ONFI 6.0) decouple software evolution from underlying CMOS, 1T1C DRAM, and 3D NAND silicon.',
       example: 'When a PyTorch inference worker loads a 64 MB weight shard and executes a matrix multiply, `io_uring` submits an asynchronous read that crosses the Linux VFS and `blk-mq` NVMe driver (or bypasses the kernel via SPDK/GPUDirect Storage), triggering PCIe Gen5 DMA from ONFI 5.2 flash channels straight into pinned memory in 4.6 ms. Next, the CUDA user-mode runtime writes a command packet into a mapped ring buffer and rings a GPU MMIO doorbell over PCIe without a kernel trap, launching 160 SMs that complete the FP8 GEMM kernel in 380 µs.',
       fields: [
         'Systems Software',
@@ -240,7 +250,7 @@ window.ATLAS_DATA = {
       specs: [
         { label: 'User/Kernel Crossing', value: 'SYSCALL ~45–90 ns · Kernel-Bypass Doorbell ~150 ns' },
         { label: 'Firmware Handoff', value: 'RoT → UEFI / Coreboot → ACPI/SMBIOS → OS Boot' },
-        { label: 'Transport Protocols', value: 'PCIe 6.0 · CXL 3.1 · NVMe 2.1 · RoCEv2 · ONFI 6.0' },
+        { label: 'Transport Protocols', value: 'PCIe 6.0 · CXL 3.1 · NVMe 2.x · RoCEv2 · ONFI 6.0' },
         { label: 'Silicon Substrates', value: '2–3 nm GAAFET Logic · 3D HBM/HBF · 1T1C DDR5' }
       ],
       submodules: [
@@ -283,6 +293,7 @@ window.ATLAS_DATA = {
        ====================================================================== */
     {
       id: 'pcie-fabric',
+      track: 'classic',
       layer: 'lower-level',
       number: '04',
       acronym: 'PCIe',
@@ -338,13 +349,14 @@ window.ATLAS_DATA = {
       connections: [
         { targetId: 'cxl-pooling', relation: 'Provides the physical 64 GT/s PAM4 electrical layer and 256B FLIT framing leveraged by CXL 3.1' },
         { targetId: 'gpu-internals', relation: 'Connects host CPUs to GPU DMA/Copy Engines and peer-to-peer accelerator domains' },
-        { targetId: 'nvme-essd-onfi', relation: 'Transports NVMe 2.1 Submission/Completion Queue DMAs and MSI-X interrupts over x4/x8 lanes' },
+        { targetId: 'nvme-essd-onfi', relation: 'Transports NVMe 2.x Submission/Completion Queue DMAs and MSI-X interrupts over x4/x8 lanes' },
         { targetId: 'mmu-tlb', relation: 'Uses IOMMU I/O page tables and IOTLBs to sandbox peripheral DMA into authorized physical frames' }
       ]
     },
 
     {
       id: 'cxl-pooling',
+      track: 'ai-hw',
       layer: 'lower-level',
       number: '05',
       acronym: 'CXL',
@@ -408,6 +420,7 @@ window.ATLAS_DATA = {
 
     {
       id: 'memory-hierarchy',
+      track: 'ai-hw',
       layer: 'lower-level',
       number: '06',
       acronym: 'MEM TIERS',
@@ -470,6 +483,7 @@ window.ATLAS_DATA = {
 
     {
       id: 'bmc-ocp-dcscm',
+      track: 'ai-hw',
       layer: 'lower-level',
       number: '07',
       acronym: 'BMC / DC-SCM',
@@ -533,6 +547,7 @@ window.ATLAS_DATA = {
 
     {
       id: 'tcg-security',
+      track: 'ai-hw',
       layer: 'lower-level',
       number: '08',
       acronym: 'TCG / RoT',
@@ -596,6 +611,7 @@ window.ATLAS_DATA = {
 
     {
       id: 'nic-dpu-fabric',
+      track: 'ai-hw',
       layer: 'lower-level',
       number: '09',
       acronym: 'DPU / NVLink',
@@ -661,6 +677,7 @@ window.ATLAS_DATA = {
        ====================================================================== */
     {
       id: 'cpu-internals',
+      track: 'classic',
       layer: 'per-module',
       number: '10',
       acronym: 'CPU',
@@ -724,6 +741,7 @@ window.ATLAS_DATA = {
 
     {
       id: 'mmu-tlb',
+      track: 'classic',
       layer: 'per-module',
       number: '11',
       acronym: 'MMU / TLB',
@@ -787,6 +805,7 @@ window.ATLAS_DATA = {
 
     {
       id: 'gpu-internals',
+      track: 'ai-hw',
       layer: 'per-module',
       number: '12',
       acronym: 'GPU',
@@ -850,6 +869,7 @@ window.ATLAS_DATA = {
 
     {
       id: 'hbm-stack',
+      track: 'ai-hw',
       layer: 'per-module',
       number: '13',
       acronym: 'HBM',
@@ -913,6 +933,7 @@ window.ATLAS_DATA = {
 
     {
       id: 'dram-dimm',
+      track: 'classic',
       layer: 'per-module',
       number: '14',
       acronym: 'DRAM',
@@ -976,6 +997,7 @@ window.ATLAS_DATA = {
 
     {
       id: 'hbf-stack',
+      track: 'ai-hw',
       layer: 'per-module',
       number: '15',
       acronym: 'HBF',
@@ -1039,19 +1061,20 @@ window.ATLAS_DATA = {
 
     {
       id: 'nvme-essd-onfi',
+      track: 'nvme-storage',
       layer: 'per-module',
       number: '16',
       acronym: 'NVMe / ONFI',
       title: 'NVMe Enterprise SSD (eSSD) & ONFI Flash Bus Internals',
-      subtitle: 'PCIe Gen5/6 NVMe 2.1 64K Queues, ARM FTL Controller, PLP Capacitors & ONFI (Open NAND Flash Interface — sometimes transposed as OFNI) 5.2/6.0 Bus',
+      subtitle: 'PCIe Gen5/6 NVMe 2.x 64K Queues, ARM FTL Controller, PLP Capacitors & ONFI (Open NAND Flash Interface — sometimes transposed as OFNI) 5.2/6.0 Bus',
       aliases: [
-        'NVMe', 'NVMe 2.1', 'eSSD', 'Enterprise SSD', 'SSD', 'ONFI', 'OFNI',
+        'NVMe', 'NVMe 2.x', 'eSSD', 'Enterprise SSD', 'SSD', 'ONFI', 'OFNI',
         'ONFI 5.2', 'ONFI 6.0', 'Open NAND Flash Interface', 'FTL', 'L2P',
         'PLP', 'Power-Loss Protection', '3D NAND', 'TLC', 'QLC', 'SCA', 'E3.S', 'TCG Opal'
       ],
       imagePath: 'assets/images/16-nvme-essd-onfi.png',
       accentColor: '#DC2626',
-      whatItDoes: 'An NVMe Enterprise SSD (eSSD) delivers multi-million-IOPS persistent storage in data center E3.S/E1.S/U.2 form factors using NVMe 2.1 over PCIe Gen5/Gen6 with up to 64K lock-free Submission and Completion Queue pairs mapped directly to CPU cores. Inside the drive, a multi-core ARM Controller SoC runs the Flash Translation Layer (FTL)—maintaining a gigabyte-scale DRAM Logical-to-Physical (L2P) mapping table, wear-leveling, garbage collection, and inline TCG Opal AES-256-XTS encryption—guarded by Power-Loss Protection (PLP) holdup capacitors that flush in-flight writes during sudden outages. Between the controller and dozens of 3D TLC/QLC NAND flash packages runs an 8- to 16-channel ONFI (Open NAND Flash Interface — sometimes transposed as OFNI) 5.2/6.0 bus operating at 3,600–4,800 MT/s per pin with NV-LPDDR4 signaling, Separate Command Address (SCA), and FFE/DFE equalization.',
+      whatItDoes: 'An NVMe Enterprise SSD (eSSD) delivers multi-million-IOPS persistent storage in data center E3.S/E1.S/U.2 form factors using NVMe 2.x over PCIe Gen5/Gen6 with up to 64K lock-free Submission and Completion Queue pairs mapped directly to CPU cores. Inside the drive, a multi-core ARM Controller SoC runs the Flash Translation Layer (FTL)—maintaining a gigabyte-scale DRAM Logical-to-Physical (L2P) mapping table, wear-leveling, garbage collection, and inline TCG Opal AES-256-XTS encryption—guarded by Power-Loss Protection (PLP) holdup capacitors that flush in-flight writes during sudden outages. Between the controller and dozens of 3D TLC/QLC NAND flash packages runs an 8- to 16-channel ONFI (Open NAND Flash Interface — sometimes transposed as OFNI) 5.2/6.0 bus operating at 3,600–4,800 MT/s per pin with NV-LPDDR4 signaling, Separate Command Address (SCA), and FFE/DFE equalization.',
       example: 'On an E3.S PCIe Gen5 x4 15.36 TB eSSD rated at 14.8 GB/s sequential and 3.4M 4K random IOPS, a database thread submits a 4 KB read into NVMe Submission Queue 8 and rings its PCIe doorbell. The 12-core ARM SSD controller fetches the 64-byte SQE via DMA, translates the LBA in its 16 GB DRAM L2P table in 110 ns, dispatches a read command over ONFI 5.2 Channel 11 at 3,600 MT/s (waiting 40 µs for 3D TLC cell sensing and 1.2 µs for wire transfer), corrects 16 raw bit errors in the LDPC decoder, decrypts AES-256-XTS inline, DMAs the 4 KB page to host memory, and posts an MSI-X completion in ~52 µs total.',
       fields: [
         'Storage Systems',
@@ -1060,14 +1083,14 @@ window.ATLAS_DATA = {
         'Hardware Security & Cryptography'
       ],
       specs: [
-        { label: 'Host Protocol & Queues', value: 'NVMe 2.1 over PCIe Gen5/6 x4 · 64K SQ/CQ · 14–28 GB/s' },
+        { label: 'Host Protocol & Queues', value: 'NVMe 2.x over PCIe Gen5/6 x4 · 64K SQ/CQ · 14–28 GB/s' },
         { label: 'Flash Bus (ONFI / OFNI)', value: '8–16× ONFI 5.2 / 6.0 Channels · 3,600–4,800 MT/s · SCA' },
         { label: 'Controller & Protection', value: 'Multi-Core ARM FTL + DRAM L2P + Tantalum PLP Capacitors' },
         { label: 'Media & Security', value: '200+ Layer 3D TLC/QLC NAND · LDPC + TCG Opal AES-256-XTS' }
       ],
       submodules: [
         {
-          name: 'NVMe 2.1 Host Front-End (64K SQ/CQ)',
+          name: 'NVMe 2.x Host Front-End (64K SQ/CQ)',
           role: 'PCIe Gen5/6 DMA engine managing lockless per-core Submission/Completion ring buffers, namespaces, and MSI-X',
           color: '#DC2626'
         },
@@ -1102,6 +1125,7 @@ window.ATLAS_DATA = {
 
     {
       id: 'os-kernel',
+      track: 'classic',
       layer: 'per-module',
       number: '17',
       acronym: 'OS KERNEL',
@@ -1159,7 +1183,7 @@ window.ATLAS_DATA = {
         { targetId: 'fullstack-os-hw', relation: 'Forms the central privileged software orchestration stratum uniting applications with hardware buses' },
         { targetId: 'mmu-tlb', relation: 'Populates radix page tables read by the Hardware PTW, flushes TLBs via shootdowns, and services #PF faults' },
         { targetId: 'cpu-internals', relation: 'Schedules threads onto physical cores and responds to timer, syscall, and MSI-X hardware exceptions' },
-        { targetId: 'nvme-essd-onfi', relation: 'Submits lock-free blk-mq and io_uring block requests directly into NVMe 2.1 Submission Queue rings' }
+        { targetId: 'nvme-essd-onfi', relation: 'Submits lock-free blk-mq and io_uring block requests directly into NVMe 2.x Submission Queue rings' }
       ]
     }
   ]

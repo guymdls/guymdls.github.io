@@ -79,9 +79,9 @@
     ],
 
     /**
-     * Unified 4-Module Engineering Suite (Single Source of Truth)
-     * Renders in Overview (2x2 Suite) and Projects & Labs (Unified Showcase)
-     * Filter categories: 'architecture-ai' | 'specs' | '3d-labs'
+     * Unified 5-Module Engineering Suite (Single Source of Truth)
+     * Renders in Explore (All 5 Modules Showcase, filterable by pillar)
+     * Filter categories: 'classic-ai-hw' | 'io-path' | 'specs' | 'ai-stack'
      */
     projects: [
       {
@@ -91,8 +91,8 @@
         badge: 'Live App · Built-In',
         badgeTone: 'cobalt',
         statTag: '23 Plates · L1–L4',
-        categories: ['architecture-ai'],
-        categoryLabel: 'Architecture & AI',
+        categories: ['classic-ai-hw', 'io-path'],
+        categoryLabel: 'Classic & AI HW · NVMe',
         previewType: 'archstack',
         featured: true,
         featuredRank: 1,
@@ -135,7 +135,7 @@
           'Specification-focused 3D cutaway explorer strictly separated into NVM Express Base Specification Rev. 2.4, OCP HBF Architecture v0.7.0, and OCP Datacenter NVMe SSD Specification v2.7 — 25 labeled 3D cutaway models detailing end-to-end fleet architecture, queues, log pages, telemetry, NVMe-MI, and SPDM/TCG security.',
         highlights: [
           'Three strict specification tracks: NVMe Base Rev. 2.4, OCP HBF v0.7.0 & OCP DSSD v2.7',
-          '25 labeled 3D cutaway models from big-picture fleet architecture down to C0h–C9h logs',
+          '25 labeled 3D cutaway models from big-picture fleet architecture down to C0h–CAh logs',
           'Deep inspection of SQ/CQ rings, Latency Monitor, MMIO registers, NVMe-MI & SPDM/TCG'
         ],
         tags: ['NVMe Rev. 2.4', 'OCP HBF v0.7.0', 'OCP DSSD v2.7', '25 3D Models'],
@@ -157,8 +157,8 @@
         badge: 'Live App · 3D & AI Data Paths',
         badgeTone: 'violet',
         statTag: '12 Plates · 6 3D Models',
-        categories: ['architecture-ai'],
-        categoryLabel: 'Architecture & AI',
+        categories: ['ai-stack'],
+        categoryLabel: 'AI Stack',
         previewType: 'aistack',
         featured: true,
         featuredRank: 3,
@@ -190,8 +190,8 @@
         badge: 'Live 3D WebGL · Dual Layout',
         badgeTone: 'crimson',
         statTag: '2 Interactive 3D Views',
-        categories: ['3d-labs'],
-        categoryLabel: '3D Hardware Labs',
+        categories: ['io-path'],
+        categoryLabel: 'Host-to-NAND & 3D',
         previewType: 'nvme3d',
         featured: true,
         featuredRank: 4,
@@ -230,8 +230,8 @@
         badge: 'Live 3D Simulation · Flagship',
         badgeTone: 'indigo',
         statTag: '10 Step-by-Step Scenarios',
-        categories: ['3d-labs', 'specs'],
-        categoryLabel: '3D Simulation',
+        categories: ['io-path'],
+        categoryLabel: 'Host-to-NAND & 3D',
         previewType: 'iopath',
         featured: true,
         featuredRank: 0.5,

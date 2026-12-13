@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering Glossary — Guy Medalsi (@guymdls)</title>
+  <meta name="description" content="Full-depth clickable technical glossary spanning Flash/FTL, NVMe 2.4, OCP DSSD 2.7, Classic & AI Computer Architecture, HBF, CXL, and the 7-Layer AI Stack.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230F172A'/%3E%3Crect x='48' y='10' width='8' height='8' rx='2' fill='%232563EB'/%3E%3Ctext x='30' y='41' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='25' fill='%23FFFFFF'%3EGM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../kit/suite-kit.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+      background: #F8FAFC;
+      color: #0F172A;
+      line-height: 1.5;
+    }
+    .g-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .g-header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .g-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #0F172A;
+    }
+    .g-brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+    }
+    .g-brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .g-brand-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #64748B;
+      display: block;
+    }
+    .g-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .g-nav a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid #E2E8F0;
+      background: #FFFFFF;
+    }
+    .g-nav a:hover { border-color: #2563EB; color: #1D4ED8; }
+    .g-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    .g-hero {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    .g-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #2563EB;
+    }
+    .g-hero h1 {
+      margin: 4px 0 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+    .g-hero p {
+      margin: 0;
+      color: #475569;
+      max-width: 78ch;
+      font-size: 14px;
+    }
+    .g-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0 18px;
+    }
+    .g-search {
+      flex: 1 1 260px;
+      padding: 9px 13px;
+      font-family: inherit;
+      font-size: 14px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: #0F172A;
+    }
+    .g-search:focus { outline: 2px solid #93C5FD; border-color: #2563EB; }
+    .g-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .g-pill {
+      appearance: none;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .g-pill.is-active {
+      background: #0F172A;
+      border-color: #0F172A;
+      color: #FFFFFF;
+    }
+    .g-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #64748B;
+      margin-bottom: 12px;
+    }
+    .g-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 12px;
+    }
+    .g-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
+    }
+    .g-card:hover {
+      border-color: #2563EB;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      transform: translateY(-1px);
+    }
+    .g-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .g-card-term {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .g-card-full {
+      font-size: 12px;
+      color: #64748B;
+      margin-top: -4px;
+    }
+    .g-card-one {
+      font-size: 13px;
+      color: #334155;
+      margin: 0;
+      flex: 1;
+    }
+    .g-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #64748B;
+      padding-top: 8px;
+      border-top: 1px solid #F1F5F9;
+    }
+    .g-card-cta { color: #2563EB; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="g-header">
+    <div class="g-header-inner">
+      <a class="g-brand" href="../index.html">
+        <span class="g-brand-mark">GM</span>
+        <span>
+          <span class="g-brand-title">Engineering Glossary</span>
+          <span class="g-brand-sub">Single Source of Truth · All 5 Modules</span>
+        </span>
+      </a>
+      <nav class="g-nav" aria-label="Suite navigation">
+        <a href="../index.html">← Hub</a>
+        <a href="../archstack/index.html">ArchStack</a>
+        <a href="https://guymdls.github.io/speclab/">SpecLab</a>
+        <a href="https://guymdls.github.io/aistack/">AIStack</a>
+        <a href="https://guymdls.github.io/iopath/">IOPath</a>
+        <a href="../ssd-3d/index.html">3D Lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="g-main">
+    <section class="g-hero">
+      <div class="g-kicker">Full-Depth Technical Reference</div>
+      <h1>Systems, Storage, NVMe, OCP &amp; AI Engineering Glossary</h1>
+      <p>Every term includes a plain-English one-liner, the big picture, step-by-step mechanics, a worked example with numbers consistent across all 5 apps, engineering trade-offs, related terms, and direct links to where it appears in the suite. Click any card to open the full explainer.</p>
+    </section>
+
+    <div class="g-controls">
+      <input type="search" id="g-search" class="g-search" placeholder="Search terms, acronyms, opcodes (e.g. WAF, FDP, C3h, HBF, KV-Cache, IOMMU)..." aria-label="Search glossary terms">
+      <div class="g-filters" id="g-filters" role="group" aria-label="Filter by domain">
+        <button type="button" class="g-pill is-active" data-domain="all">All</button>
+        <button type="button" class="g-pill" data-domain="flash">Flash &amp; FTL</button>
+        <button type="button" class="g-pill" data-domain="nvme">NVMe Protocol</button>
+        <button type="button" class="g-pill" data-domain="system">System &amp; Interconnect</button>
+        <button type="button" class="g-pill" data-domain="ai">AI Stack &amp; Serving</button>
+        <button type="button" class="g-pill" data-domain="ocp">OCP &amp; Reliability</button>
+      </div>
+    </div>
+
+    <div class="g-count" id="g-count"></div>
+    <div class="g-grid" id="g-grid"></div>
+  </main>
+
+  <script src="../kit/diagrams.js"></script>
+  <script src="../kit/glossary-data.js"></script>
+  <script src="../kit/suite-index.js"></script>
+  <script src="../kit/suite-kit.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var activeDomain = 'all';
+      var query = '';
+      var grid = document.getElementById('g-grid');
+      var countEl = document.getElementById('g-count');
+      var searchEl = document.getElementById('g-search');
+      var filtersEl = document.getElementById('g-filters');
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function render() {
+        var terms = (window.SuiteKit && window.SuiteKit.getAllTerms()) || [];
+        var idx = window.SUITE_INDEX || {};
+        var q = query.trim().toLowerCase();
+        var filtered = terms.filter(function (t) {
+          if (activeDomain !== 'all' && t.domain !== activeDomain) return false;
+          if (!q) return true;
+          var hay = [t.term, t.fullName || '', (t.aliases || []).join(' '), t.oneLine || '', t.bigPicture || '', t.example || ''].join(' ').toLowerCase();
+          return hay.indexOf(q) !== -1;
+        }).sort(function (a, b) {
+          return a.term.localeCompare(b.term);
+        });
+
+        countEl.textContent = 'Showing ' + filtered.length + ' of ' + terms.length + ' full-depth engineering terms';
+        var html = '';
+        for (var i = 0; i < filtered.length; i++) {
+          var t = filtered[i];
+          var appCount = (idx.termAppearances && idx.termAppearances[t.id]) ? idx.termAppearances[t.id].length : 0;
+          var domLabel = (window.SuiteKit && window.SuiteKit.DOMAIN_LABELS[t.domain]) || t.domain;
+          html += '<button type="button" class="g-card" data-sk-term="' + esc(t.id) + '">';
+          html += '  <div class="g-card-top"><span class="g-card-term">' + esc(t.term) + '</span><span class="sk-badge sk-badge-' + esc(t.domain) + '">' + esc(domLabel) + '</span></div>';
+          if (t.fullName && t.fullName !== t.term) {
+            html += '  <div class="g-card-full">' + esc(t.fullName) + '</div>';
+          }
+          html += '  <p class="g-card-one">' + esc(t.oneLine) + '</p>';
+          html += '  <div class="g-card-foot"><span>' + (appCount ? 'Appears in ' + appCount + ' suite views' : 'Core concept') + (t.diagram ? ' · Diagram' : '') + '</span><span class="g-card-cta">Full explainer →</span></div>';
+          html += '</button>';
+        }
+        grid.innerHTML = html || '<p style="color:#64748B;">No terms match your filter.</p>';
+      }
+
+      searchEl.addEventListener('input', function () {
+        query = searchEl.value || '';
+        render();
+      });
+
+      filtersEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('.g-pill');
+        if (!btn) return;
+        activeDomain = btn.getAttribute('data-domain') || 'all';
+        filtersEl.querySelectorAll('.g-pill').forEach(function (b) {
+          b.classList.toggle('is-active', b === btn);
+        });
+        render();
+      });
+
+      document.addEventListener('DOMContentLoaded', render);
+      if (document.readyState !== 'loading') render();
+    })();
+  </script>
+</body>
+</html>

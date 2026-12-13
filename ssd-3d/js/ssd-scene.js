@@ -2515,6 +2515,17 @@
   // ============================================================================
   // 8. INSPECTOR PANEL, BOM PILLS & 3D-TO-2D CALLOUT PINS
   // ============================================================================
+  function linkProse(str) {
+    var html = String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+      .replace(/`([^`]+)`/g, '<code>$1</code>');
+    return window.SuiteKit ? window.SuiteKit.linkify(html) : html;
+  }
+
   function selectComponent(compId, focusCamera) {
     var comp = COMP_BY_ID[compId];
     if (!comp) return;
@@ -2552,12 +2563,12 @@
       dom.partSpecs.appendChild(card);
     }
 
-    dom.partRole.textContent = comp.role;
+    dom.partRole.innerHTML = linkProse(comp.role);
 
     dom.partValidation.innerHTML = '';
     for (var v = 0; v < comp.validationNotes.length; v++) {
       var li = document.createElement('li');
-      li.textContent = comp.validationNotes[v];
+      li.innerHTML = linkProse(comp.validationNotes[v]);
       dom.partValidation.appendChild(li);
     }
 
@@ -2908,8 +2919,23 @@
       partValidation: document.getElementById('part-validation')
     };
 
-    // Renderer Setup
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    // Mount SuiteKit & BOM UI first so inspector remains usable even if WebGL is unavailable
+    if (window.SuiteKit) {
+      window.SuiteKit.mountHeaderTools(document.querySelector('.camera-presets'));
+      window.SuiteKit.mountContinue(document.getElementById('sk-continue-slot'), 'ssd3d', 'device');
+    }
+
+    // Renderer Setup (graceful fallback if WebGL unavailable)
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch (webglErr) {
+      buildUiLists();
+      selectComponent('nvme-controller', false);
+      if (dom.viewportHint) {
+        dom.viewportHint.textContent = '3D WebGL viewport requires GPU acceleration — browse all 12 hardware assemblies and clickable engineering specs on the right.';
+      }
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
     if ('outputColorSpace' in renderer && THREE.SRGBColorSpace) {

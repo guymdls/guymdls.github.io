@@ -11,6 +11,7 @@
   var VALID_TABS = {
     overview: 'overview',
     projects: 'projects',
+    explore: 'projects',
     labs: 'projects',
     profile: 'profile',
     career: 'profile',
@@ -19,7 +20,37 @@
     resume: 'profile'
   };
 
+  var CURATED_TOPICS = [
+    { label: 'WAF', termId: 'waf' },
+    { label: 'FDP', termId: 'fdp' },
+    { label: 'HBF', termId: 'hbf' },
+    { label: 'CXL', termId: 'cxl' },
+    { label: 'KV-Cache', termId: 'kv-cache' },
+    { label: 'NVMe KV', termId: 'nvme-kv' },
+    { label: 'PLP', termId: 'plp' },
+    { label: 'NVMe-MI', termId: 'nvme-mi' },
+    { label: 'GDS', termId: 'gds' },
+    { label: 'ZNS', termId: 'zns' },
+    { label: 'IOMMU', termId: 'iommu' },
+    { label: 'Latency Monitor', termId: 'latency-monitor' },
+    { label: 'MLPerf', termId: 'mlperf' },
+    { label: 'SQ/CQ', termId: 'sq-cq' }
+  ];
+
+  var APP_META = {
+    iopath:    { label: 'IOPath',      tone: 'indigo',  order: 1 },
+    archstack: { label: 'ArchStack',   tone: 'cobalt',  order: 2 },
+    speclab:   { label: 'SpecLab',     tone: 'emerald', order: 3 },
+    aistack:   { label: 'AIStack',     tone: 'violet',  order: 4 },
+    ssd3d:     { label: 'NVMe 3D Lab', tone: 'crimson', order: 5 }
+  };
+
   var currentProjectFilter = 'all';
+  var topicFinderState = {
+    query: '',
+    activeTermId: '',
+    expanded: false
+  };
 
   function esc(str) {
     return String(str == null ? '' : str)
@@ -28,6 +59,52 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function linkifySafe(str, opts) {
+    var escaped = esc(str);
+    if (global.SuiteKit && typeof global.SuiteKit.linkify === 'function') {
+      return global.SuiteKit.linkify(escaped, opts);
+    }
+    return escaped;
+  }
+
+  function resolveSuiteLink(url) {
+    if (!url) return { href: '#', external: false };
+    var str = String(url);
+    var hostPrefix = 'https://guymdls.github.io/';
+    if (str.indexOf(hostPrefix + 'archstack/') === 0) {
+      var restArch = str.slice((hostPrefix + 'archstack/').length);
+      if (!restArch || restArch.charAt(0) === '?') {
+        return { href: './archstack/index.html' + restArch, external: false };
+      }
+      return { href: './archstack/' + restArch, external: false };
+    }
+    if (str.indexOf(hostPrefix + 'ssd-3d/') === 0) {
+      var restSsd = str.slice((hostPrefix + 'ssd-3d/').length);
+      if (!restSsd || restSsd.charAt(0) === '?') {
+        return { href: './ssd-3d/index.html' + restSsd, external: false };
+      }
+      return { href: './ssd-3d/' + restSsd, external: false };
+    }
+    if (str.indexOf(hostPrefix + 'glossary/') === 0) {
+      var restGloss = str.slice((hostPrefix + 'glossary/').length);
+      if (!restGloss || restGloss.charAt(0) === '?') {
+        return { href: './glossary/index.html' + restGloss, external: false };
+      }
+      return { href: './glossary/' + restGloss, external: false };
+    }
+    var isExt = /^https?:\/\//i.test(str);
+    return { href: str, external: isExt };
+  }
+
+  function buildJourneyHref(url, journeyId, stepNum) {
+    var resolved = resolveSuiteLink(url);
+    var sep = resolved.href.indexOf('?') !== -1 ? '&' : '?';
+    return {
+      href: resolved.href + sep + 'journey=' + encodeURIComponent(journeyId) + '&j=' + stepNum,
+      external: resolved.external
+    };
   }
 
   function arrowUpRightSvg() {
@@ -297,49 +374,561 @@
   }
 
   /**
-   * TAB 1: Balanced 2x2 4-Module Engineering Suite Grid
+   * TAB 1: Compact 5-Pillar Stack Map (2-Column Vertical Stack + Full-Height Specs Rail)
+   * Symmetrical architecture map with zero orphan cards + Bottom Learning Path Bar.
    */
   function renderOverviewSuite() {
     var container = doc.getElementById('overview-suite-grid');
     if (!container) return;
 
-    var items = PROFILE.projects
-      .filter(function (p) { return p.featured; })
-      .sort(function (a, b) { return (a.featuredRank || 99) - (b.featuredRank || 99); });
+    var extAttrs = ' target="_blank" rel="noopener noreferrer"';
 
-    container.innerHTML = items
-      .map(function (proj) {
-        var chipsHtml = (proj.tags || [])
-          .slice(0, 3)
-          .map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; })
+    var bandsHtml =
+      /* Pillar 5: AI Workloads & Lifecycle (Violet) */
+      '<article class="pillar-band is-violet">' +
+      '  <div class="pillar-band-main">' +
+      '    <div class="pillar-band-head">' +
+      '      <span class="pillar-code-badge is-violet">PILLAR 5</span>' +
+      '      <h3 class="pillar-band-title">AI Workloads &amp; Lifecycle</h3>' +
+      '      <span class="pillar-band-count">AIStack · 12 plates (6 3D + 6 SVG)</span>' +
+      '    </div>' +
+      '    <p class="pillar-band-desc">' +
+             linkifySafe('7-layer AI stack, 6 lifecycle phases, PyTorch DCP checkpoints, vLLM PagedAttention & KV-Cache tiering, RAG, DiskANN & MLPerf.') +
+      '    </p>' +
+      '  </div>' +
+      '  <div class="pillar-band-actions">' +
+      '    <a href="https://guymdls.github.io/aistack/" class="btn btn-violet btn-sm"' + extAttrs + '>' +
+      '      <span>Launch AIStack</span>' + arrowUpRightSvg() +
+      '    </a>' +
+      '    <a href="https://guymdls.github.io/aistack/?plate=ai-7layer-stack" class="pillar-pill-link is-violet"' + extAttrs + '>7-Layer Stack ↗</a>' +
+      '    <a href="https://guymdls.github.io/aistack/?plate=ai-vllm-serving-path" class="pillar-pill-link is-violet"' + extAttrs + '>vLLM KV-Cache ↗</a>' +
+      '  </div>' +
+      '</article>' +
+
+      /* Pillar 4: Storage I/O Path: Host to NAND (Indigo) */
+      '<article class="pillar-band is-indigo">' +
+      '  <div class="pillar-band-main">' +
+      '    <div class="pillar-band-head">' +
+      '      <span class="pillar-code-badge is-indigo">PILLAR 4</span>' +
+      '      <h3 class="pillar-band-title">Storage I/O Path: Host to NAND</h3>' +
+      '      <span class="pillar-band-count">IOPath (10 3D) · 3D Lab (2) · ArchStack NVMe (7)</span>' +
+      '    </div>' +
+      '    <p class="pillar-band-desc">' +
+             linkifySafe('Trace live host commands across io_uring, SQ/CQ, IOMMU, PCIe DMA, FTL/L2P, GC/FDP/ZNS/NVMe KV, PLP & 3D NAND hardware.') +
+      '    </p>' +
+      '  </div>' +
+      '  <div class="pillar-band-actions">' +
+      '    <a href="https://guymdls.github.io/iopath/" class="btn btn-indigo btn-sm"' + extAttrs + '>' +
+      '      <span>IOPath (10 3D sims)</span>' + arrowUpRightSvg() +
+      '    </a>' +
+      '    <a href="./ssd-3d/index.html" class="pillar-pill-link is-crimson">NVMe 3D Lab (2 WebGL) →</a>' +
+      '    <a href="./archstack/index.html?track=nvme-storage" class="pillar-pill-link is-indigo">ArchStack NVMe Storage (7) →</a>' +
+      '  </div>' +
+      '</article>' +
+
+      /* Pillar 3: Data-Center & AI Hardware (Teal) */
+      '<article class="pillar-band is-teal">' +
+      '  <div class="pillar-band-main">' +
+      '    <div class="pillar-band-head">' +
+      '      <span class="pillar-code-badge is-teal">PILLAR 3</span>' +
+      '      <h3 class="pillar-band-title">Data-Center &amp; AI Hardware</h3>' +
+      '      <span class="pillar-band-count">ArchStack AI Hardware Track · 9 plates</span>' +
+      '    </div>' +
+      '    <p class="pillar-band-desc">' +
+             linkifySafe('GPU, HBM, HBF, CXL 3.1 coherent pooling, SmartNIC/RDMA fabrics, OCP Rack power/cooling, BMC DC-SCM & hardware Root of Trust.') +
+      '    </p>' +
+      '  </div>' +
+      '  <div class="pillar-band-actions">' +
+      '    <a href="./archstack/index.html?track=ai-hw" class="btn btn-teal btn-sm">' +
+      '      <span>AI Hardware Track (9)</span>' + arrowUpRightSvg() +
+      '    </a>' +
+      '    <a href="./archstack/index.html?track=ai-hw&plate=memory-hierarchy" class="pillar-pill-link is-teal">Memory Tiers →</a>' +
+      '    <a href="./archstack/index.html?track=ai-hw&plate=cxl-pooling" class="pillar-pill-link is-teal">CXL 3.1 Pooling →</a>' +
+      '  </div>' +
+      '</article>' +
+
+      /* Pillar 2: Classic Computer Architecture (Cobalt + START HERE) */
+      '<article class="pillar-band is-cobalt">' +
+      '  <div class="pillar-band-main">' +
+      '    <div class="pillar-band-head">' +
+      '      <span class="pillar-code-badge is-cobalt">PILLAR 2</span>' +
+      '      <span class="pillar-start-badge">START HERE</span>' +
+      '      <h3 class="pillar-band-title">Classic Computer Architecture</h3>' +
+      '      <span class="pillar-band-count">ArchStack Classic Track · 7 plates</span>' +
+      '    </div>' +
+      '    <p class="pillar-band-desc">' +
+             linkifySafe('CPU chiplets, MMU/TLB address translation, DDR5 DRAM channels, PCIe 6.0 FLIT interconnect & Linux OS Kernel I/O stack.') +
+      '    </p>' +
+      '  </div>' +
+      '  <div class="pillar-band-actions">' +
+      '    <a href="./archstack/index.html?track=classic" class="btn btn-primary btn-sm">' +
+      '      <span>Classic Track (7)</span>' + arrowUpRightSvg() +
+      '    </a>' +
+      '    <a href="./archstack/index.html?track=classic&plate=fullstack-os-hw" class="pillar-pill-link is-cobalt">HW-to-OS Stack →</a>' +
+      '    <a href="./archstack/index.html?track=classic&plate=pcie-fabric" class="pillar-pill-link is-cobalt">PCIe 6.0 Fabric →</a>' +
+      '  </div>' +
+      '</article>';
+
+    var specsRailHtml =
+      '<aside class="specs-rail-card" aria-label="Industry Specifications Rail — SpecLab">' +
+      '  <div class="specs-rail-top">' +
+      '    <div class="specs-rail-kicker-row">' +
+      '      <span class="pillar-code-badge is-emerald">SPECS RAIL</span>' +
+      '      <span class="specs-rail-span-tag">Spans All 4 Layers</span>' +
+      '    </div>' +
+      '    <h3 class="specs-rail-title">Industry Specifications Rail</h3>' +
+      '    <div class="specs-rail-sub">SpecLab · 25 Interactive 3D Plates</div>' +
+      '    <p class="specs-rail-desc">' +
+             linkifySafe('Normative wire, queue, register & fleet contracts: 64B SQE/CQE, PRP/SGL, LID C0h–CAh, Latency Monitor, NVMe-MI, SPDM & UCIe/AXI HBF.') +
+      '    </p>' +
+      '    <div class="specs-rail-tracks">' +
+      '      <a href="https://guymdls.github.io/speclab/?spec=nvme" class="specs-track-btn"' + extAttrs + '>' +
+      '        <span class="specs-track-info">' +
+      '          <span class="specs-track-name">NVMe Base Rev. 2.4</span>' +
+      '          <span class="specs-track-meta">Queues · SQE/CQE · PRP/SGL · FDP</span>' +
+      '        </span>' +
+      '        <span class="specs-track-count">8 ↗</span>' +
+      '      </a>' +
+      '      <a href="https://guymdls.github.io/speclab/?spec=ocp" class="specs-track-btn"' + extAttrs + '>' +
+      '        <span class="specs-track-info">' +
+      '          <span class="specs-track-name">OCP DSSD v2.7</span>' +
+      '          <span class="specs-track-meta">C0h–CAh · Lat Mon · PLP · NVMe-MI</span>' +
+      '        </span>' +
+      '        <span class="specs-track-count">9 ↗</span>' +
+      '      </a>' +
+      '      <a href="https://guymdls.github.io/speclab/?spec=hbf" class="specs-track-btn"' + extAttrs + '>' +
+      '        <span class="specs-track-info">' +
+      '          <span class="specs-track-name">OCP HBF v0.7.0</span>' +
+      '          <span class="specs-track-meta">16-Hi NAND · UCIe/AXI · REDCAP</span>' +
+      '        </span>' +
+      '        <span class="specs-track-count">8 ↗</span>' +
+      '      </a>' +
+      '    </div>' +
+      '  </div>' +
+      '  <div class="specs-rail-bottom">' +
+      '    <a href="https://guymdls.github.io/speclab/" class="btn btn-emerald btn-sm specs-rail-launch"' + extAttrs + '>' +
+      '      <span>Open SpecLab (25 3D)</span>' + arrowUpRightSvg() +
+      '    </a>' +
+      '    <a href="./glossary/index.html" class="specs-rail-glossary">' +
+      '      <span>121-Term Technical Glossary</span>' +
+      '      <span class="specs-rail-glossary-arrow" aria-hidden="true">→</span>' +
+      '    </a>' +
+      '  </div>' +
+      '</aside>';
+
+    var learningBarHtml =
+      '<div class="learning-path-bar" role="region" aria-label="Recommended Bottom-Up Learning Flow">' +
+      '  <div class="learning-flow-wrap">' +
+      '    <span class="learning-flow-label">Start Here</span>' +
+      '    <div class="learning-flow-steps">' +
+      '      <a href="./archstack/index.html?track=classic" class="learning-step-chip is-cobalt"><span class="l-dot"></span>2 Classic Arch</a>' +
+      '      <span class="learning-step-arrow" aria-hidden="true">→</span>' +
+      '      <a href="./archstack/index.html?track=ai-hw" class="learning-step-chip is-teal"><span class="l-dot"></span>3 AI Hardware</a>' +
+      '      <span class="learning-step-arrow" aria-hidden="true">→</span>' +
+      '      <a href="https://guymdls.github.io/iopath/" class="learning-step-chip is-indigo"' + extAttrs + '><span class="l-dot"></span>4 Host-to-NAND Path</a>' +
+      '      <span class="learning-step-arrow" aria-hidden="true">→</span>' +
+      '      <a href="https://guymdls.github.io/aistack/" class="learning-step-chip is-violet"' + extAttrs + '><span class="l-dot"></span>5 AI Stack</a>' +
+      '      <span class="learning-specs-note"><span class="l-dot"></span>Specs Rail at every step</span>' +
+      '    </div>' +
+      '  </div>' +
+      '  <button type="button" class="btn btn-dark btn-sm learning-explore-btn" data-tab-link="projects">' +
+      '    <span>Explore Journeys &amp; Topic Finder →</span>' +
+      '  </button>' +
+      '</div>';
+
+    container.innerHTML =
+      '<div class="pillar-stack-map">' +
+      '  <div class="pillar-bands-col">' + bandsHtml + '</div>' +
+         specsRailHtml +
+      '</div>' +
+      learningBarHtml;
+  }
+
+  /**
+   * TAB 2 (EXPLORE) · Section 1: Big Picture Suite Primer (SuiteKit)
+   */
+  function initExplorePrimer() {
+    var primerEl = doc.getElementById('hub-suite-primer');
+    if (!primerEl || !global.SuiteKit || typeof global.SuiteKit.mountPrimer !== 'function') return;
+    global.SuiteKit.mountPrimer(primerEl, 'suite-overview', { defaultCollapsed: false });
+  }
+
+  /**
+   * TAB 2 (EXPLORE) · Section 2: Cross-Suite Topic Finder
+   */
+  function searchGlossaryAndSuite(rawQuery, forcedTermId) {
+    var terms = (global.SuiteKit && global.SuiteKit.getAllTerms) ? global.SuiteKit.getAllTerms() : (global.SUITE_GLOSSARY_TERMS || []);
+    var idx = global.SUITE_INDEX || { items: [], itemsByKey: {}, termAppearances: {} };
+    var q = String(rawQuery || '').trim();
+    var qLow = q.toLowerCase();
+
+    var termHits = [];
+    if (forcedTermId) {
+      var forced = null;
+      for (var fi = 0; fi < terms.length; fi++) {
+        if (terms[fi].id === forcedTermId) { forced = terms[fi]; break; }
+      }
+      if (forced) {
+        termHits.push({ entry: forced, score: 200 });
+      }
+    }
+
+    if (qLow) {
+      for (var i = 0; i < terms.length; i++) {
+        var entry = terms[i];
+        if (!entry || (forcedTermId && entry.id === forcedTermId)) continue;
+        var score = 0;
+        var termLow = (entry.term || '').toLowerCase();
+        var idLow = (entry.id || '').toLowerCase();
+        var fullLow = (entry.fullName || '').toLowerCase();
+        var aliases = Array.isArray(entry.aliases) ? entry.aliases : [];
+
+        if (idLow === qLow || termLow === qLow) {
+          score = 120;
+        } else {
+          for (var a = 0; a < aliases.length; a++) {
+            var al = String(aliases[a] || '').toLowerCase();
+            if (al === qLow) { score = Math.max(score, 115); break; }
+            if (al.indexOf(qLow) === 0) score = Math.max(score, 80);
+            else if (al.indexOf(qLow) !== -1) score = Math.max(score, 58);
+          }
+          if (score < 115) {
+            if (termLow.indexOf(qLow) === 0) score = Math.max(score, 85);
+            else if (fullLow.indexOf(qLow) === 0) score = Math.max(score, 72);
+            else if (termLow.indexOf(qLow) !== -1 || fullLow.indexOf(qLow) !== -1) score = Math.max(score, 56);
+            else if ((entry.oneLine || '').toLowerCase().indexOf(qLow) !== -1) score = Math.max(score, 30);
+            else if (qLow.length >= 3 && (entry.bigPicture || '').toLowerCase().indexOf(qLow) !== -1) score = Math.max(score, 15);
+          }
+        }
+
+        if (score > 0) {
+          termHits.push({ entry: entry, score: score });
+        }
+      }
+    }
+
+    termHits.sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      return (a.entry.term || '').localeCompare(b.entry.term || '');
+    });
+
+    // When clicking a curated pill, show the exact term (and closely matching aliases) without noisy substring clutter
+    var strongTerms = termHits.filter(function (h) { return h.score >= 56; });
+    var visibleTerms = forcedTermId
+      ? termHits.filter(function (h) { return h.score >= 80; }).slice(0, 4)
+      : (strongTerms.length ? strongTerms.slice(0, 6) : termHits.slice(0, 5));
+
+    // Gather matching suite items via termAppearances + direct search across SUITE_INDEX.items
+    var suiteScoreByKey = {};
+    var appearances = idx.termAppearances || {};
+    var itemsByKey = idx.itemsByKey || {};
+
+    var appearanceSources = forcedTermId
+      ? visibleTerms.slice(0, 1)
+      : visibleTerms.filter(function (h) { return h.score >= 56; }).slice(0, 4);
+
+    for (var s = 0; s < appearanceSources.length; s++) {
+      var tHit = appearanceSources[s];
+      var refKeys = appearances[tHit.entry.id] || [];
+      for (var rk = 0; rk < refKeys.length; rk++) {
+        var key = refKeys[rk];
+        if (!itemsByKey[key]) continue;
+        suiteScoreByKey[key] = Math.max(suiteScoreByKey[key] || 0, tHit.score >= 115 ? 95 : 65);
+      }
+    }
+
+    if (qLow) {
+      var allItems = idx.items || [];
+      for (var j = 0; j < allItems.length; j++) {
+        var it = allItems[j];
+        var hayTitle = (it.title || '').toLowerCase();
+        var hayCode = (it.code || '').toLowerCase();
+        var hayId = (it.id || '').toLowerCase();
+        var hayTrack = (it.track || '').toLowerCase();
+        var hayApp = ((APP_META[it.app] && APP_META[it.app].label) || it.app || '').toLowerCase();
+        var itemScore = 0;
+        if (hayCode === qLow || hayId === qLow) itemScore = 110;
+        else if (hayTitle.indexOf(qLow) !== -1) itemScore = 100;
+        else if (hayTrack.indexOf(qLow) !== -1 || hayApp.indexOf(qLow) !== -1 || hayId.indexOf(qLow) !== -1) itemScore = 70;
+        if (itemScore > 0) {
+          suiteScoreByKey[it.key] = Math.max(suiteScoreByKey[it.key] || 0, itemScore);
+        }
+      }
+    }
+
+    var suiteHits = Object.keys(suiteScoreByKey).map(function (k) {
+      return { item: itemsByKey[k], score: suiteScoreByKey[k] };
+    });
+
+    suiteHits.sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      var oa = (APP_META[a.item.app] && APP_META[a.item.app].order) || 9;
+      var ob = (APP_META[b.item.app] && APP_META[b.item.app].order) || 9;
+      if (oa !== ob) return oa - ob;
+      return (a.item.code || '').localeCompare(b.item.code || '');
+    });
+
+    return {
+      terms: visibleTerms.map(function (h) { return h.entry; }),
+      items: suiteHits.map(function (h) { return h.item; })
+    };
+  }
+
+  function renderTopicFinderResults() {
+    var resultsEl = doc.getElementById('topic-finder-results');
+    var clearBtn = doc.getElementById('topic-finder-clear');
+    if (!resultsEl) return;
+
+    var q = (topicFinderState.query || '').trim();
+    if (clearBtn) clearBtn.hidden = !q;
+
+    if (!q && !topicFinderState.activeTermId) {
+      resultsEl.innerHTML =
+        '<div class="topic-default-prompt">' +
+        '  <span class="topic-prompt-dot" aria-hidden="true"></span>' +
+        '  <span>Select any topic pill above or type a term (e.g. <strong>WAF</strong>, <strong>FDP</strong>, <strong>HBF</strong>, <strong>KV-Cache</strong>, <strong>Latency Monitor</strong>) to inspect its glossary explainer and jump straight to every matching plate, spec, and 3D simulation across all 5 apps.</span>' +
+        '</div>';
+      return;
+    }
+
+    var res = searchGlossaryAndSuite(q, topicFinderState.activeTermId);
+    var domainLabels = (global.SuiteKit && global.SuiteKit.DOMAIN_LABELS) || {};
+
+    if (!res.terms.length && !res.items.length) {
+      resultsEl.innerHTML =
+        '<div class="topic-empty-state">' +
+        '  <span>No glossary terms or suite plates matched <strong>“' + esc(q) + '”</strong>. Try WAF, FDP, HBF, CXL, KV-Cache, PLP, NVMe-MI, or SQ/CQ.</span>' +
+        '  <button type="button" class="btn btn-secondary btn-sm" data-topic-reset>Reset search</button>' +
+        '</div>';
+      return;
+    }
+
+    var termsHtml = '';
+    if (res.terms.length) {
+      termsHtml = res.terms
+        .map(function (entry) {
+          var domLabel = domainLabels[entry.domain] || entry.domain || 'Glossary';
+          return (
+            '<div class="topic-term-card">' +
+            '  <div class="topic-term-head">' +
+            '    <div class="topic-term-titles">' +
+            '      <span class="topic-term-name">' + esc(entry.term) + '</span>' +
+            (entry.fullName && entry.fullName !== entry.term
+              ? '<span class="topic-term-full">' + esc(entry.fullName) + '</span>'
+              : '') +
+            '    </div>' +
+            '    <span class="sk-badge sk-badge-' + esc(entry.domain || 'system') + '">' + esc(domLabel) + '</span>' +
+            '  </div>' +
+            '  <p class="topic-term-one">' + esc(entry.oneLine || '') + '</p>' +
+            '  <div class="topic-term-foot">' +
+            '    <button type="button" class="topic-explainer-btn" data-sk-term="' + esc(entry.id) + '">' +
+            '      Open Full Explainer →' +
+            '    </button>' +
+            '  </div>' +
+            '</div>'
+          );
+        })
+        .join('');
+    } else {
+      termsHtml = '<div class="topic-col-empty">No direct glossary term — see matching suite views alongside.</div>';
+    }
+
+    var maxVisible = topicFinderState.expanded ? res.items.length : 10;
+    var shownItems = res.items.slice(0, maxVisible);
+    var itemsHtml = '';
+
+    if (shownItems.length) {
+      itemsHtml =
+        '<div class="topic-hit-list">' +
+        shownItems
+          .map(function (it) {
+            var meta = APP_META[it.app] || { label: it.app, tone: 'slate' };
+            var link = resolveSuiteLink(it.url);
+            var extAttr = link.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+            return (
+              '<a class="topic-hit-item" href="' + esc(link.href) + '"' + extAttr + '>' +
+              '  <span class="topic-app-badge is-' + esc(meta.tone) + '">' + esc(meta.label) + '</span>' +
+              (it.code ? '<span class="topic-hit-code">' + esc(it.code) + '</span>' : '') +
+              '  <span class="topic-hit-title">' + esc(it.title) + '</span>' +
+              '  <span class="topic-hit-arrow" aria-hidden="true">' + (link.external ? '↗' : '→') + '</span>' +
+              '</a>'
+            );
+          })
+          .join('') +
+        '</div>' +
+        (res.items.length > maxVisible
+          ? '<button type="button" class="topic-show-more" data-topic-expand>Show all ' + res.items.length + ' cross-suite matches ▾</button>'
+          : '');
+    } else {
+      itemsHtml = '<div class="topic-col-empty">No matching plates or simulations indexed for this query yet.</div>';
+    }
+
+    resultsEl.innerHTML =
+      '<div class="topic-results-meta">' +
+      '  <span class="mono">Results for <strong>“' + esc(q) + '”</strong></span>' +
+      '  <span class="topic-results-counts">' +
+           res.terms.length + ' glossary ' + (res.terms.length === 1 ? 'explainer' : 'explainers') +
+      '    · ' + res.items.length + ' cross-suite ' + (res.items.length === 1 ? 'match' : 'matches') +
+      '  </span>' +
+      '</div>' +
+      '<div class="topic-results-grid">' +
+      '  <div class="topic-results-col">' +
+      '    <div class="topic-col-kicker">Glossary Explainers (' + res.terms.length + ')</div>' +
+      '    <div class="topic-term-list">' + termsHtml + '</div>' +
+      '  </div>' +
+      '  <div class="topic-results-col">' +
+      '    <div class="topic-col-kicker">Matching Plates, Specs, Sims &amp; 3D Views (' + res.items.length + ')</div>' +
+           itemsHtml +
+      '  </div>' +
+      '</div>';
+  }
+
+  function syncTopicPillStates() {
+    var pillsBar = doc.getElementById('topic-finder-pills');
+    if (!pillsBar) return;
+    var qLow = (topicFinderState.query || '').trim().toLowerCase();
+    var btns = pillsBar.querySelectorAll('.topic-quick-pill');
+    for (var i = 0; i < btns.length; i++) {
+      var termId = btns[i].getAttribute('data-topic-id');
+      var labelLow = (btns[i].getAttribute('data-topic-label') || '').toLowerCase();
+      var active = (topicFinderState.activeTermId && topicFinderState.activeTermId === termId) || (qLow && qLow === labelLow);
+      btns[i].classList.toggle('is-active', !!active);
+      btns[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+  }
+
+  function initTopicFinder() {
+    var pillsBar = doc.getElementById('topic-finder-pills');
+    var inputEl = doc.getElementById('topic-finder-input');
+    var clearBtn = doc.getElementById('topic-finder-clear');
+    var resultsEl = doc.getElementById('topic-finder-results');
+    if (!pillsBar || !inputEl || !resultsEl) return;
+
+    pillsBar.innerHTML = CURATED_TOPICS
+      .map(function (t) {
+        return (
+          '<button type="button" class="topic-quick-pill" data-topic-id="' + esc(t.termId) + '" data-topic-label="' + esc(t.label) + '" aria-pressed="false">' +
+          esc(t.label) +
+          '</button>'
+        );
+      })
+      .join('');
+
+    pillsBar.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('.topic-quick-pill');
+      if (!btn) return;
+      var termId = btn.getAttribute('data-topic-id') || '';
+      var label = btn.getAttribute('data-topic-label') || '';
+      if (topicFinderState.activeTermId === termId && topicFinderState.query === label) {
+        topicFinderState.activeTermId = '';
+        topicFinderState.query = '';
+        inputEl.value = '';
+      } else {
+        topicFinderState.activeTermId = termId;
+        topicFinderState.query = label;
+        inputEl.value = label;
+      }
+      topicFinderState.expanded = false;
+      syncTopicPillStates();
+      renderTopicFinderResults();
+    });
+
+    inputEl.addEventListener('input', function () {
+      var val = inputEl.value || '';
+      topicFinderState.query = val;
+      topicFinderState.activeTermId = '';
+      topicFinderState.expanded = false;
+      // Match exact curated pill if user typed it
+      var low = val.trim().toLowerCase();
+      for (var i = 0; i < CURATED_TOPICS.length; i++) {
+        if (CURATED_TOPICS[i].label.toLowerCase() === low) {
+          topicFinderState.activeTermId = CURATED_TOPICS[i].termId;
+          break;
+        }
+      }
+      syncTopicPillStates();
+      renderTopicFinderResults();
+    });
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        topicFinderState.query = '';
+        topicFinderState.activeTermId = '';
+        topicFinderState.expanded = false;
+        inputEl.value = '';
+        syncTopicPillStates();
+        renderTopicFinderResults();
+        inputEl.focus();
+      });
+    }
+
+    resultsEl.addEventListener('click', function (ev) {
+      if (ev.target.closest('[data-topic-expand]')) {
+        topicFinderState.expanded = true;
+        renderTopicFinderResults();
+        return;
+      }
+      if (ev.target.closest('[data-topic-reset]')) {
+        topicFinderState.query = '';
+        topicFinderState.activeTermId = '';
+        topicFinderState.expanded = false;
+        inputEl.value = '';
+        syncTopicPillStates();
+        renderTopicFinderResults();
+        inputEl.focus();
+      }
+    });
+
+    renderTopicFinderResults();
+  }
+
+  /**
+   * TAB 2 (EXPLORE) · Section 3: 4 Guided Cross-App Journeys (2x2 Grid)
+   */
+  function renderJourneys() {
+    var gridEl = doc.getElementById('hub-journeys-grid');
+    if (!gridEl || !global.SUITE_INDEX || !Array.isArray(global.SUITE_INDEX.journeys)) return;
+
+    gridEl.innerHTML = global.SUITE_INDEX.journeys
+      .map(function (journey) {
+        var steps = journey.steps || [];
+        var accent = journey.accent || '#2563EB';
+        var firstStep = steps[0];
+        var startLink = firstStep ? buildJourneyHref(firstStep.url, journey.id, 1) : { href: '#', external: false };
+        var startExt = startLink.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+
+        var stepsHtml = steps
+          .map(function (st, idx) {
+            var num = idx + 1;
+            var stepLink = buildJourneyHref(st.url, journey.id, num);
+            var stExt = stepLink.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+            var tooltip = st.label + (st.note ? ' — ' + st.note : '');
+            return (
+              '<a class="journey-step-pill" href="' + esc(stepLink.href) + '"' + stExt + ' title="' + esc(tooltip) + '">' +
+              '  <span class="journey-step-num">' + num + '.</span>' +
+              '  <span>' + esc(st.short || st.label) + '</span>' +
+              '</a>' +
+              (idx < steps.length - 1 ? '<span class="journey-step-arrow" aria-hidden="true">→</span>' : '')
+            );
+          })
           .join('');
 
         return (
-          '<article class="suite-card' + toneCardClass(proj.badgeTone) + (proj.wide ? ' is-wide' : '') + '">' +
-          '  <div class="suite-preview">' +
-          '    <span class="preview-stat-tag">' + esc(proj.statTag) + '</span>' +
-               buildPreviewSvg(proj.previewType, true) +
+          '<article class="journey-card" style="--journey-accent:' + esc(accent) + '">' +
+          '  <div class="journey-card-top">' +
+          '    <div class="journey-meta-row">' +
+          '      <span class="journey-level-badge">' + esc(journey.level) + '</span>' +
+          '      <span class="badge badge-slate">' + steps.length + ' Steps</span>' +
+          '    </div>' +
+          '    <h3 class="journey-title">' + esc(journey.title) + '</h3>' +
+          '    <p class="journey-summary">' + linkifySafe(journey.summary) + '</p>' +
+          '    <div class="journey-steps-flow" aria-label="Journey steps">' + stepsHtml + '</div>' +
           '  </div>' +
-          '  <div class="suite-body">' +
-          '    <div>' +
-          '      <div class="feature-meta-row">' +
-          '        <span class="badge badge-' + esc(proj.badgeTone) + '">' +
-          '          <span class="live-dot" aria-hidden="true"></span>' + esc(proj.badge) +
-          '        </span>' +
-          '      </div>' +
-          '      <h3 class="suite-title">' + esc(proj.title) + '</h3>' +
-          '      <p class="suite-desc">' + esc(proj.overviewSummary) + '</p>' +
-          '    </div>' +
-          '    <div class="suite-footer">' +
-          '      <div class="chip-row">' + chipsHtml + '</div>' +
-          '      <div class="feature-actions">' +
-                   renderPrimaryActionButtons(proj.primaryLinks, true) +
-          (proj.repoUrl
-            ? '<a href="' + esc(proj.repoUrl) + '" class="btn btn-secondary btn-sm btn-repo-compact" target="_blank" rel="noopener noreferrer">' +
-              githubIconSvg() + '<span>Repo</span></a>'
-            : '') +
-          '      </div>' +
-          '    </div>' +
+          '  <div class="journey-footer">' +
+          '    <span class="journey-start-note">Begins at Step 1 · ' + esc(firstStep ? firstStep.short : '') + '</span>' +
+          '    <a href="' + esc(startLink.href) + '" class="btn btn-sm btn-journey"' + startExt + '>' +
+          '      <span>Start Journey →</span>' +
+          '    </a>' +
           '  </div>' +
           '</article>'
         );
@@ -348,7 +937,7 @@
   }
 
   /**
-   * TAB 2: Unified Projects & Labs Showcase (Zero Duplication)
+   * TAB 2 (EXPLORE) · Section 4: All 5 Modules Grouped & Filterable (with SuiteKit Linkify)
    */
   function renderUnifiedProjects(filter) {
     var container = doc.getElementById('unified-projects-grid');
@@ -359,17 +948,20 @@
       return proj.categories && proj.categories.indexOf(filter) !== -1;
     }).sort(function (a, b) { return (a.featuredRank || 99) - (b.featuredRank || 99); });
 
+    container.classList.toggle('is-single-result', items.length === 1);
+
     container.innerHTML = items
       .map(function (proj) {
         var highlightsHtml = (proj.highlights || [])
-          .map(function (h) { return '<li>' + esc(h) + '</li>'; })
+          .map(function (h) { return '<li>' + linkifySafe(h) + '</li>'; })
           .join('');
         var tagsHtml = (proj.tags || [])
           .map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; })
           .join('');
+        var isWideCard = proj.wide || items.length === 1;
 
         return (
-          '<article class="project-card' + toneCardClass(proj.badgeTone) + (proj.wide ? ' is-wide' : '') + '">' +
+          '<article class="project-card' + toneCardClass(proj.badgeTone) + (isWideCard ? ' is-wide' : '') + '">' +
           '  <div class="project-preview-banner">' +
           '    <span class="preview-stat-tag">' + esc(proj.statTag) + '</span>' +
                buildPreviewSvg(proj.previewType, false) +
@@ -384,7 +976,7 @@
           '      </div>' +
           '      <h3 class="project-title">' + esc(proj.title) + '</h3>' +
           '      <p class="project-subtitle">' + esc(proj.subtitle) + '</p>' +
-          '      <p class="project-desc">' + esc(proj.description) + '</p>' +
+          '      <p class="project-desc">' + linkifySafe(proj.description) + '</p>' +
           '      <ul class="highlights-list">' + highlightsHtml + '</ul>' +
           '    </div>' +
           '    <div class="project-body-bottom">' +
@@ -667,10 +1259,16 @@
   }
 
   function init() {
+    if (global.SuiteKit && global.SUITE_GLOSSARY_TERMS && !global.SuiteKit.getAllTerms().length) {
+      global.SuiteKit.compileGlossary(global.SUITE_GLOSSARY_TERMS);
+    }
     initAvatars();
     updateNavCounts();
     renderCareerStrip();
     renderOverviewSuite();
+    initExplorePrimer();
+    initTopicFinder();
+    renderJourneys();
     renderUnifiedProjects(currentProjectFilter);
     renderProfileSection();
     initHeroSchematic();

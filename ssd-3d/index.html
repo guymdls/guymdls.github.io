@@ -6,6 +6,13 @@
   <title>NVMe eSSD · Full 3D Hardware Model | Guy Medalsi</title>
   <meta name="description" content="Interactive 3D WebGL engineering cutaway and exploded hardware model of an Enterprise NVMe Gen5/Gen6 eSSD (E3.S / U.2 15.36 TB) with live 4KB Read, PLP Power-Loss Flush, and Thermal telemetry simulations." />
   <link rel="stylesheet" href="css/ssd3d.css" />
+  <link rel="stylesheet" href="../kit/suite-kit.css" />
+  <style>
+    .camera-presets .sk-hdr-tools { margin-left: 4px; padding-left: 6px; border-left: 1px solid var(--border); }
+    .camera-presets .sk-hdr-btn { padding: 4px 7px; font-size: 10.5px; }
+    #sk-continue-slot .sk-continue { margin-top: 2px; }
+    #sk-continue-slot .sk-continue-grid { grid-template-columns: 1fr; }
+  </style>
 </head>
 <body>
   <!-- Top Engineering Header Bar -->
@@ -16,17 +23,18 @@
         <a class="nav-link" href="../archstack/index.html">ArchStack</a>
         <a class="nav-link" href="https://guymdls.github.io/speclab/" target="_blank" rel="noopener">SpecLab ↗</a>
         <a class="nav-link" href="https://guymdls.github.io/aistack/" target="_blank" rel="noopener">AIStack ↗</a>
+        <a class="nav-link" href="https://guymdls.github.io/iopath/" target="_blank" rel="noopener">IOPath ↗</a>
       </nav>
       <div class="header-divider" aria-hidden="true"></div>
       <h1 class="sr-only">NVMe eSSD · Full 3D Hardware Model</h1>
       <nav class="layout-switcher" aria-label="3D CAD layout switcher">
         <a class="layout-tab active" href="index.html" aria-current="page">
           <span class="layout-step">1</span>
-          <span>eSSD Device Cutaway</span>
+          <span>eSSD Cutaway</span>
         </a>
         <a class="layout-tab layout-tab-system" href="system.html">
           <span class="layout-step">2</span>
-          <span>System Host ↔ eSSD &amp; NVMe-MI</span>
+          <span>System &amp; NVMe-MI</span>
         </a>
       </nav>
     </div>
@@ -161,6 +169,8 @@
           <h3 class="detail-heading">Validation &amp; Performance Engineering Notes</h3>
           <ul id="part-validation" class="val-list"></ul>
         </div>
+
+        <div id="sk-continue-slot"></div>
       </div>
     </aside>
   </main>
@@ -169,6 +179,10 @@
   <script src="js/vendor/three.min.js"></script>
   <script src="js/vendor/OrbitControls.js"></script>
   <script src="js/ssd-components-data.js"></script>
+  <script src="../kit/diagrams.js"></script>
+  <script src="../kit/glossary-data.js"></script>
+  <script src="../kit/suite-index.js"></script>
+  <script src="../kit/suite-kit.js"></script>
   <script src="js/ssd-scene.js"></script>
 </body>
 </html>
