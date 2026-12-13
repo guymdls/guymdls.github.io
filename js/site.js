@@ -163,31 +163,34 @@
 
     if (type === 'speclab') {
       return (
-        '<svg viewBox="0 0 240 112" width="100%" height="' + heightAttr + '" role="img" aria-label="SpecLab three-track industry specification explorer for NVMe Rev 2.4, OCP HBF v0.7.0, and OCP DSSD v2.7">' +
+        '<svg viewBox="0 0 240 112" width="100%" height="' + heightAttr + '" role="img" aria-label="SpecLab four-track industry specification explorer for NVMe 2.4, OCP HBF v0.7.0, OCP DSSD v2.7, and NVMe FDP Live Simulator">' +
         '  <rect x="8" y="8" width="224" height="96" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>' +
-        '  <!-- Track 1: NVMe 2.4 (Crimson) -->' +
-        '  <rect x="16" y="16" width="64" height="58" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.1"/>' +
-        '  <text x="48" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#DC2626">NVMe 2.4</text>' +
-        '  <polygon points="48,33 65,40 48,47 31,40" fill="#DC2626" opacity="0.9"/>' +
-        '  <polygon points="31,40 48,47 48,54 31,47" fill="#B91C1C"/>' +
-        '  <polygon points="65,40 48,47 48,54 65,47" fill="#991B1B"/>' +
-        '  <text x="48" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.6" fill="#334155">SQ/CQ · FDP</text>' +
-        '  <!-- Track 2: OCP HBF v0.7.0 (Amber) -->' +
-        '  <rect x="88" y="16" width="64" height="58" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.1"/>' +
-        '  <text x="120" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#D97706">HBF 0.7.0</text>' +
-        '  <polygon points="120,33 137,40 120,47 103,40" fill="#D97706" opacity="0.9"/>' +
-        '  <polygon points="103,40 120,47 120,54 103,47" fill="#B45309"/>' +
-        '  <polygon points="137,40 120,47 120,54 137,47" fill="#92400E"/>' +
-        '  <text x="120" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.6" fill="#334155">16-HI · UCIe</text>' +
-        '  <!-- Track 3: OCP DSSD v2.7 (Emerald) -->' +
-        '  <rect x="160" y="16" width="64" height="58" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="1.1"/>' +
-        '  <text x="192" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#059669">OCP v2.7</text>' +
-        '  <polygon points="192,33 209,40 192,47 175,40" fill="#059669" opacity="0.9"/>' +
-        '  <polygon points="175,40 192,47 192,54 175,47" fill="#047857"/>' +
-        '  <polygon points="209,40 192,47 192,54 209,47" fill="#065F46"/>' +
-        '  <text x="192" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.6" fill="#334155">C0h · SPDM</text>' +
-        '  <rect x="16" y="80" width="208" height="16" rx="3" fill="#0F172A"/>' +
-        '  <text x="120" y="90.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="600" fill="#A7F3D0">25 3D CUTAWAY MODELS · 3 SPEC TRACKS</text>' +
+        '  <rect x="14" y="16" width="50" height="58" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.1"/>' +
+        '  <text x="39" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.1" font-weight="700" fill="#DC2626">NVMe 2.4</text>' +
+        '  <polygon points="39,34 52,40 39,46 26,40" fill="#DC2626" opacity="0.9"/>' +
+        '  <polygon points="26,40 39,46 39,53 26,47" fill="#B91C1C"/>' +
+        '  <polygon points="52,40 39,46 39,53 52,47" fill="#991B1B"/>' +
+        '  <text x="39" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.2" fill="#334155">SQ / PRP</text>' +
+        '  <rect x="68" y="16" width="50" height="58" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.1"/>' +
+        '  <text x="93" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.1" font-weight="700" fill="#D97706">HBF 0.7</text>' +
+        '  <polygon points="93,34 106,40 93,46 80,40" fill="#D97706" opacity="0.9"/>' +
+        '  <polygon points="80,40 93,46 93,53 80,47" fill="#B45309"/>' +
+        '  <polygon points="106,40 93,46 93,53 106,47" fill="#92400E"/>' +
+        '  <text x="93" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.2" fill="#334155">16-HI · AXI</text>' +
+        '  <rect x="122" y="16" width="50" height="58" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="1.1"/>' +
+        '  <text x="147" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.1" font-weight="700" fill="#059669">OCP v2.7</text>' +
+        '  <polygon points="147,34 160,40 147,46 134,40" fill="#059669" opacity="0.9"/>' +
+        '  <polygon points="134,40 147,46 147,53 134,47" fill="#047857"/>' +
+        '  <polygon points="160,40 147,46 147,53 160,47" fill="#065F46"/>' +
+        '  <text x="147" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.2" fill="#334155">C0h · SPDM</text>' +
+        '  <rect x="176" y="16" width="50" height="58" rx="4" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.1"/>' +
+        '  <text x="201" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.1" font-weight="700" fill="#6D28D9">NVMe FDP</text>' +
+        '  <polygon points="201,34 214,40 201,46 188,40" fill="#7C3AED" opacity="0.9"/>' +
+        '  <polygon points="188,40 201,46 201,53 188,47" fill="#6D28D9"/>' +
+        '  <polygon points="214,40 201,46 201,53 214,47" fill="#5B21B6"/>' +
+        '  <text x="201" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.2" fill="#334155">RU · GC SIM</text>' +
+        '  <rect x="14" y="80" width="212" height="16" rx="3" fill="#0F172A"/>' +
+        '  <text x="120" y="90.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="600" fill="#A7F3D0">30 3D PLATES + LIVE FDP GC SIM · 4 TRACKS</text>' +
         '</svg>'
       );
     }
@@ -477,15 +480,15 @@
       '      <span class="specs-rail-span-tag">Spans All 4 Layers</span>' +
       '    </div>' +
       '    <h3 class="specs-rail-title">Industry Specifications Rail</h3>' +
-      '    <div class="specs-rail-sub">SpecLab · 25 Interactive 3D Plates</div>' +
+      '    <div class="specs-rail-sub">SpecLab · 30 Interactive Plates + FDP Sim</div>' +
       '    <p class="specs-rail-desc">' +
-             linkifySafe('Normative wire, queue, register & fleet contracts: 64B SQE/CQE, PRP/SGL, LID C0h–CAh, Latency Monitor, NVMe-MI, SPDM & UCIe/AXI HBF.') +
+             linkifySafe('Normative wire, queue, register & fleet contracts: 64B SQE/CQE, PRP/SGL, LID C0h–CAh, Latency Monitor, NVMe-MI, SPDM, UCIe/AXI HBF & NVMe FDP RU/RUH/GC.') +
       '    </p>' +
       '    <div class="specs-rail-tracks">' +
       '      <a href="https://guymdls.github.io/speclab/?spec=nvme" class="specs-track-btn"' + extAttrs + '>' +
       '        <span class="specs-track-info">' +
       '          <span class="specs-track-name">NVMe Base Rev. 2.4</span>' +
-      '          <span class="specs-track-meta">Queues · SQE/CQE · PRP/SGL · FDP</span>' +
+      '          <span class="specs-track-meta">Queues · SQE/CQE · PRP/SGL · ANA</span>' +
       '        </span>' +
       '        <span class="specs-track-count">8 ↗</span>' +
       '      </a>' +
@@ -503,14 +506,21 @@
       '        </span>' +
       '        <span class="specs-track-count">8 ↗</span>' +
       '      </a>' +
+      '      <a href="https://guymdls.github.io/speclab/?spec=fdp" class="specs-track-btn"' + extAttrs + '>' +
+      '        <span class="specs-track-info">' +
+      '          <span class="specs-track-name">NVMe FDP + Live GC Sim</span>' +
+      '          <span class="specs-track-meta">RU · RUH · PH · PID · Live GC WAF</span>' +
+      '        </span>' +
+      '        <span class="specs-track-count">5+Sim ↗</span>' +
+      '      </a>' +
       '    </div>' +
       '  </div>' +
       '  <div class="specs-rail-bottom">' +
       '    <a href="https://guymdls.github.io/speclab/" class="btn btn-emerald btn-sm specs-rail-launch"' + extAttrs + '>' +
-      '      <span>Open SpecLab (25 3D)</span>' + arrowUpRightSvg() +
+      '      <span>Open SpecLab (30 Plates + FDP Sim)</span>' + arrowUpRightSvg() +
       '    </a>' +
       '    <a href="./glossary/index.html" class="specs-rail-glossary">' +
-      '      <span>121-Term Technical Glossary</span>' +
+      '      <span>122-Term Technical Glossary</span>' +
       '      <span class="specs-rail-glossary-arrow" aria-hidden="true">→</span>' +
       '    </a>' +
       '  </div>' +

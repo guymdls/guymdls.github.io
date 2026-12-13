@@ -120,25 +120,25 @@
       {
         id: 'speclab',
         title: 'SpecLab',
-        subtitle: 'Industry Specification 3D Explorer · NVMe 2.4, OCP HBF v0.7.0 & OCP DSSD v2.7',
-        badge: 'Live App · Industry Specs',
+        subtitle: 'Industry Specification 3D Explorer · NVMe 2.4, OCP HBF v0.7.0, OCP DSSD v2.7 & NVMe FDP Live GC Sim',
+        badge: 'Live App · Industry Specs + FDP Sim',
         badgeTone: 'emerald',
-        statTag: '25 3D Cutaway Models',
+        statTag: '30 Plates + Live FDP Sim',
         categories: ['specs'],
         categoryLabel: 'Industry Specs',
         previewType: 'speclab',
         featured: true,
         featuredRank: 2,
         overviewSummary:
-          'Dedicated 3D cutaway specification explorer covering NVM Express Base Spec Rev. 2.4, OCP HBF v0.7.0, and OCP Datacenter NVMe SSD v2.7 across 25 interactive hardware models.',
+          'Dedicated specification explorer covering NVM Express Base 2.4, OCP HBF v0.7.0, OCP DSSD v2.7, and a dedicated NVMe FDP section with an interactive Host-to-NAND & live GC WAF simulator.',
         description:
-          'Specification-focused 3D cutaway explorer strictly separated into NVM Express Base Specification Rev. 2.4, OCP HBF Architecture v0.7.0, and OCP Datacenter NVMe SSD Specification v2.7 — 25 labeled 3D cutaway models detailing end-to-end fleet architecture, queues, log pages, telemetry, NVMe-MI, and SPDM/TCG security.',
+          'Specification-focused 3D explorer separated into NVM Express Base Rev. 2.4, OCP HBF v0.7.0, OCP Datacenter NVMe SSD v2.7, and NVMe Flexible Data Placement (FDP) — 30 labeled models plus a live Host-to-NAND & Garbage Collection simulator comparing FDP WAF (~1.00x) vs Conventional FTL (~3.2x).',
         highlights: [
-          'Three strict specification tracks: NVMe Base Rev. 2.4, OCP HBF v0.7.0 & OCP DSSD v2.7',
-          '25 labeled 3D cutaway models from big-picture fleet architecture down to C0h–CAh logs',
-          'Deep inspection of SQ/CQ rings, Latency Monitor, MMIO registers, NVMe-MI & SPDM/TCG'
+          'Four specification tracks: NVMe Base 2.4, OCP HBF v0.7.0, OCP DSSD v2.7 & dedicated NVMe FDP',
+          'Live NVMe FDP Host-to-NAND & GC Simulator breaking down RU, RUH, PH, PID, RUAMW, II vs PI & LID 22h/23h',
+          '30 labeled plates spanning SQ/CQ rings, Latency Monitor, MMIO registers, NVMe-MI, SPDM/TCG & CacheLib/Linux FDP'
         ],
-        tags: ['NVMe Rev. 2.4', 'OCP HBF v0.7.0', 'OCP DSSD v2.7', '25 3D Models'],
+        tags: ['NVMe Rev. 2.4', 'OCP HBF v0.7.0', 'OCP DSSD v2.7', 'NVMe FDP + GC Sim'],
         primaryLinks: [
           {
             label: 'Launch SpecLab',
@@ -146,6 +146,13 @@
             href: 'https://guymdls.github.io/speclab/',
             external: true,
             style: 'btn-emerald'
+          },
+          {
+            label: 'NVMe FDP + GC Sim',
+            overviewLabel: 'FDP + GC Sim',
+            href: 'https://guymdls.github.io/speclab/?spec=fdp',
+            external: true,
+            style: 'btn-secondary'
           }
         ],
         repoUrl: 'https://github.com/guymdls/speclab'

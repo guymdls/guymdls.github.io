@@ -74,7 +74,7 @@
       learningOrder: 5,
       code: 'SPECS RAIL',
       title: 'Industry Specifications',
-      subtitle: 'Normative Wire & Register Contracts · NVMe Base 2.4 · OCP DSSD 2.7 · OCP HBF 0.7',
+      subtitle: 'Normative Wire & Register Contracts · NVMe Base 2.4 · OCP DSSD 2.7 · OCP HBF 0.7 · NVMe FDP + Sim',
       accent: '#059669',
       apps: ['speclab'],
       primerId: 'pillar-specs',
@@ -193,17 +193,18 @@
 
     'pillar-specs': {
       kicker: 'Cross-Cutting Specs Rail',
-      title: 'Industry Specifications: NVMe Base 2.4, OCP DSSD 2.7 & OCP HBF v0.7.0',
+      title: 'Industry Specifications: NVMe Base 2.4, OCP DSSD 2.7, OCP HBF v0.7.0 & NVMe FDP',
       pillar: 'specs',
-      summary: 'Architecture concepts become interoperable data-center silicon only when codified into wire-level specifications. SpecLab separates three foundational standards so you can inspect exact byte offsets, opcodes, log pages, MMIO registers, and security protocols.',
+      summary: 'Architecture concepts become interoperable data-center silicon only when codified into wire-level specifications. SpecLab separates four foundational standards — including a dedicated NVMe FDP section with a live Host-to-NAND + GC simulator — so you can inspect exact byte offsets, opcodes, log pages, MMIO registers, and placement handles.',
       flow: [
-        'NVMe Base Rev. 2.4 defines the universal transport model (PCIe & Fabrics), 64B SQE / 16B CQE, PRP/SGL, Admin/I/O commands, FDP, ANA, and Live Migration.',
+        'NVMe Base Rev. 2.4 defines the universal transport model (PCIe & Fabrics), 64B SQE / 16B CQE, PRP/SGL, Admin/I/O commands, ANA, and Live Migration.',
         'OCP Datacenter NVMe SSD v2.7 layers hyperscale fleet contracts atop NVMe: EDSFF form factors, LID C0h–CAh logs, Latency Monitor, Telemetry FIFOs, PLP, NVMe-MI, and SPDM/TCG.',
-        'OCP HBF v0.7.0 defines the new 16-Hi 3D NAND memory tier: UCIe/AXI base die, 16 independent channels, ECC status codes, MMIO 0x14C REDCAP, and LTT/STT/CATTRIP thermal ladders.'
+        'OCP HBF v0.7.0 defines the new 16-Hi 3D NAND memory tier: UCIe/AXI base die, 16 independent channels, ECC status codes, MMIO 0x14C REDCAP, and LTT/STT/CATTRIP thermal ladders.',
+        'NVMe FDP + Live GC Sim breaks down EG -> RG -> RU -> RUH -> PH -> PID, II vs PI isolation, LID 20h–23h, and Linux/CacheLib telemetry while simulating live GC WAF.'
       ],
-      keyTerms: ['sqe', 'prp', 'fdp', 'ocp-dssd', 'latency-monitor', 'nvme-mi', 'spdm', 'hbf'],
-      startLabel: 'Start with OCP Big Picture (O01)',
-      startUrl: BASE.speclab + '?plate=ocp-00',
+      keyTerms: ['sqe', 'prp', 'fdp', 'ruh', 'placement-id', 'ocp-dssd', 'nvme-mi', 'hbf'],
+      startLabel: 'Launch FDP Live Simulator',
+      startUrl: BASE.speclab + '?spec=fdp',
       connectsTo: [
         { label: 'Watch Specs Execute in IOPath', url: BASE.iopath + '?scenario=telemetry' },
         { label: 'Inspect Physical OOB Bus (3D Lab)', url: BASE.ssd3d + 'system.html' }
@@ -266,7 +267,7 @@
     },
 
     'spec-nvme': {
-      kicker: 'SpecLab · Track 1 of 3 (NVM Express Base Spec Rev. 2.4)',
+      kicker: 'SpecLab · Track 1 of 4 (NVM Express Base Spec Rev. 2.4)',
       title: 'The Universal NVMe Protocol Contract: Queues, Commands, FDP & Cloud Mobility',
       pillar: 'specs',
       summary: 'Eight 3D cutaway plates distilling the ratified NVMe Base Rev. 2.4 specification — from PCIe vs. Fabrics transports and subsystem hierarchy down to 64B SQEs, PRP/SGL data pointers, FDP/ANA, and Live Migration.',
@@ -282,7 +283,7 @@
     },
 
     'spec-hbf': {
-      kicker: 'SpecLab · Track 2 of 3 (OCP HBF Architecture Spec v0.7.0)',
+      kicker: 'SpecLab · Track 2 of 4 (OCP HBF Architecture Spec v0.7.0)',
       title: 'High Bandwidth Flash: Bridging HBM Bandwidth and 3D NAND Capacity',
       pillar: 'specs',
       summary: 'Eight 3D cutaway plates covering the OCP HBF v0.7.0 architecture — 16-Hi 3D NAND CBA stacks, TSVs, UCIe/AXI chiplet attach, 16 independent host channels, ECC/REDCAP registers, and thermal protection.',
@@ -298,7 +299,7 @@
     },
 
     'spec-ocp': {
-      kicker: 'SpecLab · Track 3 of 3 (OCP Datacenter NVMe SSD v2.7)',
+      kicker: 'SpecLab · Track 3 of 4 (OCP Datacenter NVMe SSD v2.7)',
       title: 'Hyperscale Fleet SSD Contract: Logs, Latency Monitor, PLP, NVMe-MI & Zero-Trust',
       pillar: 'specs',
       summary: 'Nine 3D cutaway plates breaking down the 253-page OCP DSSD v2.7 specification — starting with the O01 End-to-End Fleet Contract Big Picture down through EDSFF, C0h–CAh logs, Latency Monitor, Telemetry, PLP, NVMe-MI, and SPDM/TCG.',
@@ -313,6 +314,25 @@
       connectsTo: [
         { label: 'Simulate Tail-Latency Spike (IOPath)', url: BASE.iopath + '?scenario=telemetry' },
         { label: 'Inspect OOB Bus (NVMe 3D Lab)', url: BASE.ssd3d + 'system.html' }
+      ]
+    },
+
+    'spec-fdp': {
+      kicker: 'SpecLab · Track 4 of 4 (NVMe FDP Deep Dive + Live Host-to-NAND GC Simulator)',
+      title: 'Flexible Data Placement: RU, RUH, PH, PID, II vs PI & Live Garbage Collection WAF',
+      pillar: 'specs',
+      summary: 'Interactive Host-to-NAND + live Garbage Collection simulator paired with 5 architectural cutaway plates covering every FDP entity, 16-bit PID splitting, FID 1Dh/1Eh, LID 20h–23h telemetry, OCP Single-RG/Die-Placement profiles, and Linux io_uring_cmd / CacheLib Navy workloads.',
+      flow: [
+        'Use the interactive Simulator above to click entities (EG, RG, RU, RUH, PH, PID, RUAMW), trigger TRIM (09h) & Force GC, and race FDP (~1.0x WAF) side-by-side against Conventional FTL (~2.5–3.2x).',
+        'Switch to 3D Spec Plates F01–F03 to inspect hierarchy, RGIF bit splitting, II (01h) vs PI (02h) isolation, LID 20h–23h, and I/O Mgmt 12h/1Dh.',
+        'Finish with F04–F05 for zero-copy GC math and Meta CacheLib Navy / FIO io_uring_cmd / QEMU v8.0+ enablement.'
+      ],
+      keyTerms: ['fdp', 'ruh', 'placement-id', 'waf', 'gc', 'trim-deallocate', 'endurance-group', 'ocp-dssd'],
+      startLabel: 'Explore F01 · FDP Entity Hierarchy',
+      startUrl: BASE.speclab + '?plate=fdp-01',
+      connectsTo: [
+        { label: 'Compare 3D GC Standard vs FDP (IOPath)', url: BASE.iopath + '?scenario=gc-fdp' },
+        { label: 'AI Checkpoint Burst Loop (AIStack)', url: BASE.aistack + '?plate=ai-checkpoint-storage-loop' }
       ]
     },
 
@@ -523,6 +543,27 @@
     'speclab:ocp-07': [
       { app: 'ssd3d',     id: 'system',           why: 'Inspect the physical BMC ↔ eSSD SMBus/I3C OOB bus' },
       { app: 'iopath',    id: 'telemetry',        why: 'Watch an OOB MCTP / NVMe-MI health poll in action' }
+    ],
+    'speclab:fdp-01': [
+      { app: 'iopath',    id: 'fdp-write',        why: 'Watch FDP 3-stream write packets cross Host, FTL & NAND live' },
+      { app: 'archstack', id: 'nvme-zns-fdp-cs',  why: 'Compare FDP entity abstractions against ZNS & NVMe KV' }
+    ],
+    'speclab:fdp-02': [
+      { app: 'iopath',    id: 'fdp-write',        why: 'Step through SQE CDW12.DTYPE=02h & CDW13.DSPEC PID decoding' },
+      { app: 'iopath',    id: 'gc-fdp',           why: 'Observe GC skipping relocation under clean FDP isolation' }
+    ],
+    'speclab:fdp-03': [
+      { app: 'iopath',    id: 'gc-fdp',           why: 'Inspect live LID 22h HBMW/MBMW counters during FDP GC' },
+      { app: 'iopath',    id: 'telemetry',        why: 'Explore OCP fleet telemetry alongside FDP event logging' }
+    ],
+    'speclab:fdp-04': [
+      { app: 'iopath',    id: 'gc-std',           why: 'Compare steady-state Conventional GC (WAF 2.50) step-by-step' },
+      { app: 'iopath',    id: 'gc-fdp',           why: 'Verify zero-copy FDP GC (WAF 1.00) in 3D' },
+      { app: 'aistack',   id: 'ai-checkpoint-storage-loop', why: 'See AI checkpoints driving 3.2x vs 1.0x SSD WAF' }
+    ],
+    'speclab:fdp-05': [
+      { app: 'iopath',    id: 'fdp-write',        why: 'Trace io_uring_cmd SQE submission into an FDP NVMe controller' },
+      { app: 'archstack', id: 'os-kernel',        why: 'Review Linux io_uring, VFS & blk-mq host layers' }
     ],
     'iopath:std-write': [
       { app: 'speclab',   id: 'nvme-03',          why: 'Check the NVMe 2.4 SQ/CQ & BAR0 doorbell spec' },
