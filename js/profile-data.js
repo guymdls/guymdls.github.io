@@ -270,6 +270,39 @@
           }
         ],
         repoUrl: 'https://github.com/guymdls/iopath'
+      },
+      {
+        id: 'onestoragewiki',
+        title: 'OneStorageWiki',
+        subtitle: 'Isometric Engineering Architecture & Protocol Atlas · Host OS, PCIe, NVMe, FDP, SSD FTL/NAND, OCP HBF/DSSD & OOB Security',
+        badge: 'Live App · Spec-Grounded Atlas',
+        badgeTone: 'cobalt',
+        statTag: '8 Subsystems · Step-by-Step Flows',
+        categories: ['specs', 'io-path'],
+        categoryLabel: 'Industry Specs · Host-to-NAND',
+        previewType: 'onestoragewiki',
+        featured: true,
+        featuredRank: 5,
+        overviewSummary:
+          'Isometric, spec-grounded atlas of the storage stack — Host OS, PCIe, NVMe controller & queues, namespaces/FDP, SSD SoC/FTL/NAND, OCP HBF, OCP DSSD telemetry and OOB/NVMe-MI security — with step-by-step protocol flows and bit-level micro views.',
+        description:
+          'Interactive isometric architecture atlas that maps every block of the storage data path across eight subsystems and replays protocol flows step by step, with an inspector drawer, global search, and micro views of ring buffers, mapping tables, NAND cell matrices and register bitfields — grounded in NVMe, PCIe and OCP specifications.',
+        highlights: [
+          '8 subsystems: Host OS, PCIe, NVMe Controller & Queues, Namespaces & FDP, SSD SoC/FTL/NAND, OCP HBF, OCP DSSD Telemetry & OOB/NVMe-MI Security',
+          'Step-by-step protocol flows with a timeline scrubber, flow picker and per-entity inspector drawer',
+          'Micro views: SQ/CQ ring buffers, L2P mapping tables, NAND cell matrices & register bitfield strips'
+        ],
+        tags: ['Isometric Atlas', 'NVMe · PCIe · OCP', 'FDP · FTL · NAND', 'Spec-Grounded'],
+        primaryLinks: [
+          {
+            label: 'Launch OneStorageWiki',
+            overviewLabel: 'Launch OneStorageWiki',
+            href: 'https://guymdls.github.io/onestoragewiki/',
+            external: true,
+            style: 'btn-primary'
+          }
+        ],
+        repoUrl: 'https://github.com/guymdls/onestoragewiki'
       }
     ],
 

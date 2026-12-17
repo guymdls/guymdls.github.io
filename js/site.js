@@ -259,6 +259,36 @@
       );
     }
 
+    if (type === 'onestoragewiki') {
+      return (
+        '<svg viewBox="0 0 240 112" width="100%" height="' + heightAttr + '" role="img" aria-label="OneStorageWiki isometric map of Host OS, PCIe, NVMe controller, FTL and NAND subsystems with OCP and OOB side channels">' +
+        '  <rect x="8" y="8" width="224" height="96" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>' +
+        '  <!-- Isometric layer stack: HOST / PCIe / NVMe / FTL-NAND -->' +
+        '  <polygon points="70,16 116,26 70,36 24,26" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>' +
+        '  <text x="70" y="28.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#2563EB">HOST OS</text>' +
+        '  <polygon points="70,31 116,41 70,51 24,41" fill="#F8FAFC" stroke="#475569" stroke-width="1.1"/>' +
+        '  <text x="70" y="43.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0F172A">PCIe</text>' +
+        '  <polygon points="70,46 116,56 70,66 24,56" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.1"/>' +
+        '  <text x="70" y="58.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#4338CA">NVMe · FDP</text>' +
+        '  <polygon points="70,61 116,71 70,81 24,71" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.1"/>' +
+        '  <text x="70" y="73.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#DC2626">FTL · NAND</text>' +
+        '  <!-- Side channels: OCP HBF / DSSD / OOB -->' +
+        '  <rect x="134" y="18" width="88" height="16" rx="3" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>' +
+        '  <text x="178" y="28.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#059669">OCP HBF · DSSD</text>' +
+        '  <rect x="134" y="40" width="88" height="16" rx="3" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1"/>' +
+        '  <text x="178" y="50.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#6D28D9">OOB · NVMe-MI · SPDM</text>' +
+        '  <rect x="134" y="62" width="88" height="16" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>' +
+        '  <text x="178" y="72.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="600" fill="#334155">SQ/CQ · L2P · CELLS</text>' +
+        '  <line x1="116" y1="26" x2="134" y2="26" stroke="#059669" stroke-width="1" stroke-dasharray="2 2"/>' +
+        '  <line x1="116" y1="56" x2="134" y2="48" stroke="#7C3AED" stroke-width="1" stroke-dasharray="2 2"/>' +
+        '  <line x1="116" y1="71" x2="134" y2="70" stroke="#94A3B8" stroke-width="1" stroke-dasharray="2 2"/>' +
+        '  <!-- Bottom Strip -->' +
+        '  <rect x="16" y="86" width="208" height="12" rx="3" fill="#0F172A"/>' +
+        '  <text x="120" y="94.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="600" fill="#BFDBFE">ONESTORAGEWIKI · 8 SUBSYSTEMS · STEP FLOWS</text>' +
+        '</svg>'
+      );
+    }
+
     // nvme3d — Dual-Layout (Device Cutaway + System Host & NVMe-MI OOB)
     return (
       '<svg viewBox="0 0 240 112" width="100%" height="' + heightAttr + '" role="img" aria-label="NVMe 3D Hardware Lab dual layout showing eSSD Device Cutaway and System Host with NVMe-MI OOB">' +
@@ -1131,6 +1161,8 @@
   function updateNavCounts() {
     var projectsCount = doc.getElementById('nav-count-projects');
     if (projectsCount) projectsCount.textContent = String(PROFILE.projects.length);
+    var allFilterPill = doc.querySelector('.filter-pill[data-filter="all"]');
+    if (allFilterPill) allFilterPill.textContent = 'All (' + PROFILE.projects.length + ')';
   }
 
   function activateTab(tabId, updateHash) {
